@@ -1,0 +1,200 @@
+# Benefits Agent — Massachusetts rules config
+#
+# Eligibility is decided by code from these numbers. AI never decides.
+#
+# Every block carries:
+#   valid_from / valid_until  — results are flagged as "may be out of date" after valid_until
+#   verification              — checked        : read on the official source in this session
+#                               user_provided  : numbers given by the team (2026 research), source link not yet opened
+#                               needs_verify   : derived or assumed; check before launch
+#   sources                   — links shown to the user on the program page
+#
+# Money is whole US dollars. Income limits are monthly unless the key says _annual.
+
+meta:
+  state: MA
+  rules_version: "2026-12-01"
+  notes: >
+    Built for a guided helper. Results are estimates shown as ranges. The agency decides.
+
+fpl:
+  year: 2026
+  base_annual: 15960          # 1 person
+  per_extra_person_annual: 5680
+  valid_from: 2026-01-15
+  valid_until: 2027-02-28
+  verification: user_provided
+  sources:
+    - https://www.mass.gov/doc/2026-masshealth-income-standards-and-federal-poverty-guidelines-0/download
+
+programs:
+
+  snap:
+    name_code: snap                # UI label: "Food money (SNAP)"
+    fiscal_year: FY2027
+    valid_from: 2026-10-01
+    valid_until: 2027-09-30
+    verification: user_provided
+    gross_limit_pct_fpl: 200       # MA broad-based categorical eligibility: no net or asset test
+    earned_income_deduction_pct: 20
+    benefit_reduction_pct: 30
+    min_benefit_small_household: 25
+    min_benefit_max_size: 2
+    shelter_cap: 769
+    shelter_excess_pct: 50
+    max_benefit:                   # by household size
+      1: 306
+      2: 562
+      3: 808
+      4: 1023
+      5: 1217
+      6: 1463
+      7: 1616
+      8: 1841
+    standard_deduction:
+      1: 217
+      2: 217
+      3: 217
+      4: 229
+      5: 268
+      6: 308                       # 6 or more
+    needs_verify:
+      - earned_income_deduction_pct   # federal rule, not in team's list
+      - shelter_cap                    # confirm FY2027 cap with DTA
+    sources:
+      - https://www.fns.usda.gov/snap/allotment/cola
+      - https://www.mass.gov/snap-benefits-formerly-food-stamps
+    apply_url: https://dtaconnect.eohhs.mass.gov/
+
+  wic:
+    name_code: wic                 # "Food for moms and young kids (WIC)"
+    valid_from: 2026-07-01
+    valid_until: 2027-06-30
+    verification: user_provided
+    income_limit_pct_fpl: 185
+    child_under_age: 5
+    adjunctive_programs: [snap, masshealth, tafdc]
+    count_unborn: true
+    sources:
+      - https://www.mass.gov/orgs/women-infants-children-nutrition-program
+
+  masshealth:
+    name_code: masshealth          # "Health coverage (MassHealth)"
+    valid_from: 2026-03-01
+    valid_until: 2027-02-28
+    verification: checked
+    disregard_pct_fpl: 5
+    count_unborn: true
+    parent_limit_pct_fpl: 133
+    pregnant_limit_pct_fpl: 200
+    child_standard_limit_pct_fpl: 150
+    child_family_assistance_limit_pct_fpl: 300
+    infant_limit_pct_fpl: 200      # children under 1
+    connectorcare_limit_pct_fpl: 500
+    needs_verify:
+      - infant_limit_pct_fpl
+      - connectorcare_limit_pct_fpl
+    sources:
+      - https://www.mass.gov/doc/2026-masshealth-income-standards-and-federal-poverty-guidelines-0/download
+    apply_url: https://www.mahealthconnector.org/
+
+  childcare:
+    name_code: childcare           # "Child care help"
+    fiscal_year: FY2027
+    valid_from: 2026-10-01
+    valid_until: 2027-09-30
+    verification: checked
+    child_under_age: 13
+    eligible_pct_smi: 85
+    priority_pct_smi: 50
+    qualifying_activities: [working, school, training]
+    # Monthly gross income at 85% of SMI, FY2027 EEC chart (effective 2026-10-01).
+    limit_85_monthly:
+      2: 8273
+      3: 10219
+      4: 12166
+      5: 14112
+      6: 16059
+      7: 16424
+      8: 16789
+      9: 17153
+      10: 17518
+      11: 17883
+      12: 18248
+    needs_verify:
+      - limit_85_monthly sizes 7-12 (column labels were garbled in the PDF; inferred from the pattern)
+    sources:
+      - https://www.mass.gov/doc/fy27-smi-chart/download
+      - https://www.mass.gov/how-to/apply-for-funds-to-help-pay-for-child-care
+    apply_url: https://childcare.mass.gov/families/login
+
+  eitc_federal:
+    name_code: eitc_federal        # "Tax refund for working families (federal EITC)"
+    tax_year: 2026
+    valid_from: 2026-01-01
+    valid_until: 2027-10-15
+    verification: user_provided
+    qualifying_child_max_age: 18   # under 19; full-time students under 24 also count
+    max_children_counted: 3
+    investment_income_limit: 12200
+    max_credit: {0: 664, 1: 4427, 2: 7316, 3: 8231}
+    phase_in_pct: {0: 7.65, 1: 34, 2: 40, 3: 45}
+    phaseout_start: {single: 23890, married: 31160}       # with children
+    phaseout_end_single: {1: 51593, 2: 58629, 3: 62974}
+    married_end_addition: 7270
+    needs_verify:
+      - phase_in_pct (statutory rates; earned-income amounts derived as max / rate)
+      - childless thresholds (not provided; no estimate computed)
+    sources:
+      - https://www.irs.gov/credits-deductions/individuals/earned-income-tax-credit-eitc
+
+  ma_eitc:
+    name_code: ma_eitc             # "Massachusetts tax refund (MA EITC)"
+    tax_year: 2026
+    valid_from: 2026-01-01
+    valid_until: 2027-10-15
+    verification: user_provided
+    pct_of_federal: 40
+    sources:
+      - https://www.mass.gov/topics/taxes
+
+  ma_cftc:
+    name_code: ma_cftc             # "Massachusetts child credit"
+    tax_year: 2026
+    valid_from: 2026-01-01
+    valid_until: 2027-10-15
+    verification: user_provided
+    per_child: 440
+    child_under_age: 13
+    sources:
+      - https://www.mass.gov/topics/taxes
+
+  heating:
+    name_code: heating             # "Heating help (HEAP)"
+    fiscal_year: FY2027
+    valid_from: 2026-10-01
+    valid_until: 2027-09-30
+    verification: checked
+    pct_smi: 60
+    season: {start: "11-01", end: "04-30", application_opens: "10-01"}
+    # Annual gross income maximums by household size, FY2027 (mass.gov HEAP page).
+    limit_annual:
+      1: 53585
+      2: 70073
+      3: 86561
+      4: 103049
+      5: 119536
+      6: 136024
+      7: 139116
+      8: 142207
+      9: 145299
+      10: 148390
+    sources:
+      - https://www.mass.gov/info-details/learn-about-home-energy-assistance-heap
+      - https://www.mass.gov/how-to/apply-for-home-heating-and-energy-assistance
+    apply_url: https://toapply.org/MassLIHEAP
+
+job_benefits:
+  dependent_care_fsa:
+    verification: needs_verify
+    note_code: dcfsa_pay_child_care_pretax

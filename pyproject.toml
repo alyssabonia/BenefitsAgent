@@ -1,0 +1,10 @@
+[project]
+name = "benefits-agent"
+version = "0.1.0"
+description = "Guided helper for Massachusetts working moms to find and apply for benefits"
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+pythonpath = ["."]

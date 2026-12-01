@@ -1,0 +1,4 @@
+pyyaml>=6.0
+# App (added when the UI is built): reflex, google-genai
+# Dev
+pytest>=8.0
