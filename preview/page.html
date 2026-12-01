@@ -1,0 +1,393 @@
+<title>Benefits Agent</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday: a calm helper for a busy mom
+   IDEA the Benefits Agent app itself, as in the team's Figma
+   PICTURE the program cards with her real estimates
+   COLOUR soft grey ground, plum ink and buttons, pink start, word pills
+   TYPE Newsreader display + Inter
+   LAYOUT one phone-width column; two card columns past 900px */
+:root{color-scheme:light dark;
+--bg:light-dark(#F4F3F4,#17121A);--card:light-dark(#FFFFFF,#221B25);--line:light-dark(#E7E2E5,#3A3040);
+--ink:light-dark(#2A1420,#F3E9EF);--muted:light-dark(#6A5D64,#B9AAB3);--plum:light-dark(#3B0B22,#F7C6EC);
+--on-plum:light-dark(#FFFFFF,#2A0A1A);--pink:light-dark(#F7C6EC,#4A2440);--pink-soft:light-dark(#FCE7F6,#2E2030);
+--good-bg:light-dark(#E4EEDC,#22341F);--good:light-dark(#2F5A2B,#B7DDAE);--warn-bg:light-dark(#FBEFC8,#3A3014);--warn:light-dark(#6E4E00,#F2D58A);
+--info-bg:light-dark(#E6E6F8,#26264A);--info:light-dark(#34348A,#C9C9F5);--bad-bg:light-dark(#F9DDE2,#45202A);--bad:light-dark(#8C1F3A,#F5B9C6);
+--mbg:light-dark(#ECE9EB,#2E2631);--serif:"Newsreader",Georgia,serif;--sans:"Inter",system-ui,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 var(--sans);overflow-x:clip}
+body.pinkbg{background:var(--pink)}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:inherit}
+.wrap{max-width:560px;margin:0 auto;padding:0 max(5vw,16px,env(safe-area-inset-right,0px)) 150px max(5vw,16px,env(safe-area-inset-left,0px))}
+.wrap.wide{max-width:800px}
+.prev{font-size:13px;color:var(--muted);text-align:center;padding:8px 16px 0}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0 8px}
+.brand{font:400 22px var(--serif);text-decoration:none;background:none;border:0;padding:0;cursor:pointer}
+.lang{font-size:13px;font-weight:600;border:1px solid var(--line);background:var(--card);border-radius:99px;padding:6px 13px;cursor:pointer}
+.dtabs{display:none;gap:20px}.dtabs button{background:none;border:0;font-weight:600;font-size:14px;color:var(--muted);cursor:pointer;padding:4px 0}
+.dtabs button.on{color:var(--ink);text-decoration:underline;text-underline-offset:6px}
+h1{font:400 clamp(30px,6vw,38px)/1.1 var(--serif);letter-spacing:-.01em;margin:10px 0 12px}
+h1.hero{font-size:clamp(36px,8vw,46px);margin:20px 0 14px}
+h2{font:400 23px/1.2 var(--serif);margin:28px 0 10px}
+h3{font-size:16px;margin:22px 0 8px}
+.sub{color:var(--muted);margin:0 0 14px}.small{font-size:13px;color:var(--muted)}
+.back{background:none;border:0;padding:0;color:var(--muted);font-size:15px;cursor:pointer;margin-top:4px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;margin:12px 0}
+.card.tight{padding:2px 18px}
+.pname{font:400 25px/1.2 var(--serif);margin:6px 0 2px}.blurb{color:var(--muted);margin:0 0 10px;font-size:15px}
+.get{font-weight:700;font-size:18px;margin:4px 0 0;white-space:nowrap}.getsub{font-size:13px;color:var(--muted);margin:2px 0 10px}
+.facts{border-top:1px solid var(--line);margin-top:6px}
+.fact{display:flex;justify-content:space-between;gap:12px;padding:7px 0;font-size:14px}
+.fact span:first-child{color:var(--muted)}.fact span:last-child{font-weight:600;text-align:right}
+.more{display:flex;justify-content:space-between;width:calc(100% + 36px);margin:6px -18px -18px;padding:14px 18px;border:0;border-top:1px solid var(--line);background:none;font-weight:700;font-size:14px;cursor:pointer;border-radius:0 0 20px 20px;text-align:left}
+.more:hover{background:var(--pink-soft)}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;border-radius:99px;padding:4px 11px;white-space:nowrap}
+.pill::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.good{background:var(--good-bg);color:var(--good)}.warn{background:var(--warn-bg);color:var(--warn)}.info{background:var(--info-bg);color:var(--info)}
+.bad{background:var(--bad-bg);color:var(--bad)}.muted{background:var(--mbg);color:var(--muted)}
+.start{display:inline-block;background:var(--pink);color:light-dark(#3B0B22,#FCE7F6);font-size:12px;font-weight:700;padding:4px 11px;border-radius:99px}
+.chead{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.band{background:linear-gradient(180deg,var(--pink-soft),var(--bg));border-radius:0 0 24px 24px;padding:4px 18px 12px;margin:0 -18px}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:54px;border-radius:99px;border:0;background:var(--plum);color:var(--on-plum);font-weight:600;font-size:16px;cursor:pointer;padding:0 22px;text-decoration:none}
+.btn:disabled{opacity:.4;cursor:default}.btn.sm{width:auto;min-height:40px;font-size:14px;padding:0 16px;white-space:nowrap;flex:none}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}.btn.danger{background:var(--bad);color:#fff}
+.link{background:none;border:0;padding:0;font-weight:600;font-size:15px;text-decoration:underline;cursor:pointer}
+.sticky{position:fixed;left:0;right:0;bottom:calc(58px + env(safe-area-inset-bottom,0px));padding:14px max(5vw,16px) 12px;background:linear-gradient(transparent,var(--bg) 35%);z-index:4}
+.sticky>div{max-width:520px;margin:0 auto}.notabs .sticky{bottom:0;padding-bottom:calc(18px + env(safe-area-inset-bottom,0px))}
+.stepbar{display:flex;justify-content:space-between;font-size:14px;color:var(--muted);margin-top:6px}
+.track{height:4px;background:var(--line);border-radius:4px;margin:10px 0 14px}.track i{display:block;height:100%;background:var(--plum);border-radius:4px;transition:width .25s}
+.opt{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin:10px 0;cursor:pointer}
+.opt.on{outline:2px solid var(--plum);outline-offset:-2px;font-weight:600}
+.dot,.box{width:20px;height:20px;flex:none;border:1.5px solid var(--muted);border-radius:50%}.box{border-radius:5px}
+.on>.dot{border:6px solid var(--plum)}.on>.box{background:var(--plum);border-color:var(--plum);box-shadow:inset 0 0 0 3px var(--card)}
+.need{background:var(--mbg);border-radius:16px;padding:14px 16px;font-size:14.5px;color:var(--muted);margin:16px 0}.need b{color:var(--ink);display:block;margin-bottom:4px}
+.field{display:block;margin:12px 0}.field>span{display:block;font-size:14px;color:var(--muted);margin-bottom:6px}
+.input{width:100%;min-height:50px;border:1px solid var(--line);border-radius:14px;padding:0 16px;font-size:16px;background:var(--card)}
+.money{position:relative}.money::before{content:"$";position:absolute;left:16px;top:50%;transform:translateY(-50%);color:var(--muted)}.money .input{padding-left:30px}
+.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1 1 140px}
+.stepper{display:flex;align-items:center;gap:16px}.stepper button{width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--card);font-size:22px;cursor:pointer}
+.stepper b{font:400 30px var(--serif);min-width:40px;text-align:center}
+.kid{display:flex;gap:10px;align-items:center;margin:8px 0}.kid select{flex:1}
+.x{border:0;background:none;color:var(--muted);text-decoration:underline;cursor:pointer;font-size:14px}
+.seg{display:flex;gap:4px;background:var(--mbg);padding:4px;border-radius:99px;margin:8px 0 4px}
+.seg button{flex:1;border:0;background:none;border-radius:99px;padding:9px 4px;font-weight:600;font-size:14px;color:var(--muted);cursor:pointer}
+.seg button.on{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.triad{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.triad small{display:block;color:var(--muted);font-size:13px}.triad b{font-size:15px}
+.reason{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid var(--line);font-size:15px}.reason:last-child{border:0}
+.steps{list-style:none;padding:0;margin:0;counter-reset:s}.steps li{counter-increment:s;display:flex;gap:14px;padding:9px 0}
+.steps li::before{content:counter(s);flex:none;width:28px;height:28px;border-radius:50%;background:var(--mbg);display:grid;place-items:center;font-weight:700;font-size:13px}
+.notes{margin:0;padding-left:20px;color:var(--muted);font-size:15px}.notes li{margin:6px 0}
+.src{display:block;font-size:13px;color:var(--muted);overflow-wrap:anywhere;margin:4px 0}
+.banner{background:var(--pink-soft);border-radius:16px;padding:14px 16px;font-size:15px;margin:12px 0}
+.warnbox{border-radius:14px;padding:12px 14px;font-size:14.5px;margin:10px 0}
+.check{display:flex;gap:12px;align-items:flex-start;width:100%;padding:12px 0;border:0;border-bottom:1px solid var(--line);background:none;text-align:left;cursor:pointer;font-size:15px}
+.check:last-child{border-bottom:0}.check .box{margin-top:2px}.check.on span:last-child{color:var(--muted);text-decoration:line-through}
+.copyrow{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}.copyrow:last-child{border:0}
+.copyrow small{display:block;color:var(--muted);font-size:13px}
+.copy{border:1px solid var(--line);background:var(--bg);border-radius:99px;padding:6px 12px;font-weight:600;font-size:13px;cursor:pointer}
+.trow{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 0;border-bottom:1px solid var(--line);width:100%;background:none;border-left:0;border-right:0;border-top:0;text-align:left;cursor:pointer}
+.trow:last-child{border-bottom:0}.trow b{display:block}
+.editbox{background:var(--bg);border-radius:14px;padding:4px 12px 12px;margin:0 0 12px}
+.date{display:flex;gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}.date:last-child{border:0}
+.date .d{font-weight:700;font-size:13px;text-align:center;min-width:58px;color:var(--warn)}
+.callout{display:flex;justify-content:space-between;align-items:center;gap:14px}
+details{border-bottom:1px solid var(--line);padding:14px 0}details:last-child{border:0}summary{font-weight:600;cursor:pointer}details p{color:var(--muted);margin:8px 0 0}
+.setrow{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}.setrow:last-child{border:0}
+.switch{width:50px;height:30px;border-radius:99px;border:0;background:var(--line);position:relative;cursor:pointer;flex:none}
+.switch::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:left .2s}
+.switch.on{background:var(--plum)}.switch.on::after{left:23px}
+.upload{display:block;border:2px dashed var(--line);border-radius:20px;padding:22px;text-align:center;background:var(--card);cursor:pointer}
+textarea.input{min-height:120px;padding:12px 16px;resize:vertical}
+.tabs{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:space-around;background:var(--card);border-top:1px solid var(--line);padding:9px 0 calc(10px + env(safe-area-inset-bottom,0px));z-index:5}
+.tabs button{background:none;border:0;font-size:13.5px;color:var(--muted);padding:6px 8px;cursor:pointer}.tabs button.on{color:var(--ink);font-weight:700}
+.toast{position:fixed;top:14px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:99px;font-size:14px;z-index:9}
+.big{font-size:19px}.big .small{font-size:15px}
+:focus-visible{outline:3px solid #C77DB5;outline-offset:2px}
+@media(min-width:900px){.tabs{display:none}.dtabs{display:flex}.sticky{bottom:0}.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px}.grid2 .card{margin:8px 0}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<div id="app"></div>
+<script>
+/*__DATA__*/
+/*__LOGIC__*/
+</script>
+<script>
+{
+const P = BA.PROGRAMS, L = BA.DATA.lists, TODAY = new Date().toISOString().slice(0, 10);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const blank = () => ({ household_size: 1, kids_ages: [], pregnant: false, pay_type: "", income_mode: "amount", income: "", income_low: "", income_high: "",
+  activities: [], current_benefits: [], job_benefits: [], rent: "", child_care_cost: "", married: "", immigration_choice: "", done: false });
+const AWA = Object.assign(blank(), { household_size: 3, kids_ages: [7, 3], pay_type: "cash_tips", income: "2140", activities: ["working"],
+  job_benefits: ["dependent_care_fsa"], done: true });
+let S = { a: blank(), apps: {}, step: 1, view: "start", pid: "", docs: [], editing: "", large: false, confirm: false, deleted: false };
+try { const s = JSON.parse(localStorage.getItem("ba_preview") || "null"); if (s) { S.a = Object.assign(blank(), s.a); S.apps = s.apps || {}; S.large = !!s.large; } } catch (e) {}
+const save = () => { try { localStorage.setItem("ba_preview", JSON.stringify({ a: S.a, apps: S.apps, large: S.large })); } catch (e) {} };
+const answers = () => Object.assign({}, S.a, { household_size: Math.max(S.a.household_size, 1 + S.a.kids_ages.length),
+  immigration: { yes: true, no: false }[S.a.immigration_choice] ?? null });
+const screenNow = () => BA.screen(answers(), TODAY);
+const PAY_NEED = { one_job: "Your last 4 weeks of pay stubs. A phone photo is fine.", more_jobs: "Recent pay stubs from each job. A phone photo is fine.",
+  cash_tips: "Cash or tips: a signed note from whoever pays you, or your own written estimate. A phone photo is fine.",
+  not_sure: "That's okay. A rough guess or a range works. You can change it later." };
+const TRACK_KIND = { approved: "good", need_more_info: "warn", on_waitlist: "info", not_approved: "bad", submitted: "info", in_person: "warn", started: "muted", not_started: "muted" };
+const TABS = [["Programs", "programs"], ["My applications", "applications"], ["Help", "help"], ["Settings", "settings"]];
+const applyName = (n) => (n.startsWith("Massachusetts") || !(n.length > 1 && n[1] === n[1].toLowerCase() && n.includes(" ")) ? n : n[0].toLowerCase() + n.slice(1));
+
+const pill = (t, k) => `<span class="pill ${k}">${esc(t)}</span>`;
+const fact = (a, b) => `<div class="fact"><span>${esc(a)}</span><span>${esc(b)}</span></div>`;
+const top = (active) => `<div class="top"><button class="brand" data-go="start">Benefits Agent</button>
+  <nav class="dtabs">${TABS.map(([t, v]) => `<button data-go="${v}" class="${t === active ? "on" : ""}">${t}</button>`).join("")}</nav>
+  <button class="lang" data-go="settings" aria-label="Language: English">English ▾</button></div>`;
+const tabs = (active) => `<nav class="tabs" aria-label="Main">${TABS.map(([t, v]) => `<button data-go="${v}" class="${t === active ? "on" : ""}">${t}</button>`).join("")}</nav>`;
+const PREVIEW_NOTE = `<p class="prev">Preview: runs in your browser with the app's real rules. Nothing leaves this page.</p>`;
+const frame = (body, active, o = {}) => `${PREVIEW_NOTE}<div class="wrap${o.wide ? " wide" : ""}">${top(active)}${body}</div>${o.notabs ? "" : tabs(active)}`;
+
+// ---------- screens ----------
+function vStart() {
+  return `${PREVIEW_NOTE}<div class="wrap" style="padding-bottom:40px">${top("")}
+  <h1 class="hero">Help you've earned. We find it, and walk you through the forms.</h1>
+  <p class="sub" style="font-size:17px">Answer 6 quick questions, about 3 minutes, to see what you may qualify for. No account needed.</p>
+  <div class="card" aria-hidden="true"><div class="callout">${pill("Child care help", "info")}<span class="small">Checking…</span></div>
+  <div class="facts" style="margin-top:12px">${fact("Your child is under 13", "Yes")}${fact("You're working", "Yes")}${fact("Your income is within the limit", "Yes")}</div>
+  <p class="small" style="margin:8px 0 0">Estimates come from the state's published rules. The agency makes the final decision.</p></div>
+  ${S.a.done ? `<button class="btn ghost" data-go="programs" style="margin:16px 0 0">See my programs</button>` : ""}
+  <button class="btn" data-act="begin" style="margin-top:12px">I'm ready</button>
+  <button class="link" data-act="awa" style="display:block;margin:16px auto 0">Or try it as Awa (sample: 2 kids, $2,140 a month in cash and tips)</button>
+  <p class="small" style="text-align:center;margin-top:14px">Free and private · <button class="link" style="font-size:13px" data-go="help">How we protect your data</button></p></div>`;
+}
+const opt = (label, on, act, val, multi) => `<button class="opt${on ? " on" : ""}" data-act="${act}" data-v="${esc(val)}" role="${multi ? "checkbox" : "radio"}" aria-checked="${on}"><span class="${multi ? "box" : "dot"}"></span><span>${esc(label)}</span></button>`;
+const moneyIn = (key, label) => `<label class="field"><span>${esc(label)}</span><div class="money"><input class="input" inputmode="numeric" data-in="${key}" id="in-${key}" value="${esc(S.a[key])}" placeholder="0" aria-label="${esc(label)}"></div></label>`;
+const segBtns = (key, opts) => `<div class="seg" role="group">${opts.map(([v, t]) => `<button class="${S.a[key] === v ? "on" : ""}" data-act="seg" data-k="${key}" data-v="${v}">${t}</button>`).join("")}</div>`;
+function stepBody() {
+  const a = S.a;
+  switch (S.step) {
+    case 1: return `<h1>Who lives with you?</h1><p class="sub">Count yourself, your kids, and anyone you share money or food with.</p>
+      <h3>Your children</h3>${a.kids_ages.map((age, i) => `<div class="kid"><select class="input" data-kid="${i}" aria-label="Child's age">
+      ${["Under 1", ...Array.from({ length: 21 }, (_, k) => String(k + 1))].map((t, v) => `<option value="${v}"${v === age ? " selected" : ""}>${t}</option>`).join("")}</select>
+      <span class="small">years old</span><button class="x" data-act="rmkid" data-v="${i}">Remove</button></div>`).join("")}
+      <button class="btn ghost sm" data-act="addkid">+ Add a child</button>
+      <h3>Everyone in your household, including you</h3><div class="stepper"><button data-act="size" data-v="-1" aria-label="One fewer person">−</button>
+      <b aria-live="polite">${Math.max(a.household_size, 1 + a.kids_ages.length)}</b><button data-act="size" data-v="1" aria-label="One more person">+</button></div>
+      <div style="margin-top:18px">${opt("I'm pregnant", a.pregnant, "preg", "", true)}</div>`;
+    case 2: return `<h1>How do you usually get paid?</h1>${L.pay.map(([v, t]) => opt(t, a.pay_type === v, "pay", v)).join("")}
+      ${a.pay_type ? `<div class="need"><b>What you'll need</b>${esc(PAY_NEED[a.pay_type])}</div>` : ""}`;
+    case 3: return `<h1>About how much do you get in a month?</h1><p class="sub">Before taxes. Cash and tips count. A rough guess is fine.</p>
+      ${segBtns("income_mode", [["amount", "About the same"], ["range", "It changes"], ["skip", "I'm not sure"]])}
+      ${a.income_mode === "amount" ? moneyIn("income", "In a usual month") : a.income_mode === "range" ? `<div class="row">${moneyIn("income_low", "In a slow month")}${moneyIn("income_high", "In a busy month")}</div>`
+        : `<div class="need"><b>That's okay</b>We'll show programs that don't depend on income, and you can add a guess any time to see the rest.</div>`}`;
+    case 4: return `<h1>Are you working or in school?</h1><p class="sub">Pick all that fit.</p>${L.act.map(([v, t]) => opt(t, a.activities.includes(v), "act", v, true)).join("")}`;
+    case 5: return `<h1>Do you get any of these now?</h1><p class="sub">Pick all that fit, or skip.</p>${L.cur.map(([v, t]) => opt(t, a.current_benefits.includes(v), "cur", v, true)).join("")}`;
+    case 6: return `<h1>Does your job offer any of these?</h1><p class="sub">Some jobs have benefits that help with child care costs.</p>${L.job.map(([v, t]) => opt(t, a.job_benefits.includes(v), "job", v, true)).join("")}`;
+    default: return `<h1>A few more, if you like</h1><p class="sub">These make your estimates closer. Skip any of them.</p>
+      ${moneyIn("rent", "Rent or mortgage plus utilities, a month")}${moneyIn("child_care_cost", "What you pay for child care, a month")}
+      <h3>Are you married and filing taxes together?</h3>${segBtns("married", [["no", "No"], ["yes", "Yes"], ["", "Not sure"]])}
+      <h3>Is anyone in your home not a U.S. citizen?</h3><p class="small" style="margin:0 0 4px">This only adds tips for your family. It never changes your results.</p>
+      ${segBtns("immigration_choice", [["no", "No"], ["yes", "Yes"], ["skip", "Prefer not to say"]])}`;
+  }
+}
+function stepOk() {
+  const a = S.a;
+  if (S.step === 2) return !!a.pay_type;
+  if (S.step === 3) return a.income_mode === "skip" || (a.income_mode === "amount" ? a.income !== "" : a.income_low !== "" || a.income_high !== "");
+  if (S.step === 4) return a.activities.length > 0;
+  return true;
+}
+function vQuestions() {
+  return `${PREVIEW_NOTE}<div class="wrap notabs">${top("")}<div class="stepbar"><button class="link" style="text-decoration:none" data-act="backstep">‹ Back</button>
+  <span>${S.step > 6 ? "Optional" : `Step ${S.step} of 6`} · <button class="link" style="font-size:14px" data-act="saveexit">Save &amp; exit</button></span></div>
+  <div class="track" role="progressbar" aria-label="Progress"><i style="width:${Math.min(S.step, 6) * 100 / 6}%"></i></div>
+  ${stepBody()}
+  <div class="sticky"><div><button class="btn" data-act="next" id="next"${stepOk() ? "" : " disabled"}>${S.step > 6 ? "See my programs" : "Continue"}</button>
+  ${S.step === 6 ? `<button class="link" data-act="finish" style="display:block;margin:12px auto 0">Skip extras and see my programs</button>` : ""}</div></div></div>`;
+}
+const progCard = (c) => `<div class="card"><div class="chead">${c.start_here ? `<span class="start">Start here</span>` : ""}${pill(c.status_text, c.status_kind)}</div>
+  <div class="pname">${esc(c.name)}</div><p class="blurb">${esc(c.blurb)}</p><p class="get">${esc(c.you_get)}</p><p class="getsub">${esc(c.you_get_sub)}</p>
+  <div class="facts">${fact("Your time", c.your_time)}${fact("Apply by", c.apply_by)}${fact("You'll still do", c.still_do)}</div>
+  <button class="more" data-go="program" data-pid="${c.id}" aria-label="See details for ${esc(c.name)}"><span>See details</span><span>›</span></button></div>`;
+const smallRow = (c) => `<button class="trow" data-go="program" data-pid="${c.id}"><span><b>${esc(c.name)}</b><span class="small">${esc(c.status_text)}</span></span><span>›</span></button>`;
+function vPrograms() {
+  if (!S.a.done) return frame(`<h1>Let's see what you may qualify for</h1><p class="sub">Answer 6 quick questions first. It takes about 3 minutes.</p>
+    <button class="btn" data-act="begin">Start</button><button class="link" data-act="awa" style="display:block;margin:14px auto">Try it as Awa (sample)</button>`, "Programs");
+  const r = BA.results(screenNow());
+  return frame(`<div class="band"><h1>${esc(r.headline)}</h1><p class="sub">${esc(r.summary)}</p><button class="link" data-act="edit">Change my answers</button></div>
+    ${r.monthly.length ? `<div class="grid2">${r.monthly.map(progCard).join("")}</div>` : ""}
+    ${r.tax.length ? `<h2>At tax time</h2><p class="sub">Paid once a year when you file. Free tax helpers can file for you.</p><div class="grid2">${r.tax.map(progCard).join("")}</div>` : ""}
+    ${r.job_hints.length ? `<h2>From your job</h2>${r.job_hints.map(([t, b]) => `<div class="card"><span class="start">From your job</span><div class="pname">${esc(t)}</div><p class="blurb">${esc(b)}</p>
+      <p class="get">Lowers your taxes</p><div class="facts">${fact("Your time", "~5 min")}${fact("Sign up", "Open enrollment or a life change")}${fact("You'll still do", "Ask your employer")}</div></div>`).join("")}` : ""}
+    ${r.need_info.length ? `<h2>Need a bit more to tell</h2><p class="sub">Add a rough monthly income to check these.</p><div class="card tight">${r.need_info.map(smallRow).join("")}</div>` : ""}
+    ${r.already.length ? `<h2>You already get</h2><div class="card tight">${r.already.map(smallRow).join("")}</div>` : ""}
+    ${r.not_now.length ? `<details style="margin-top:18px"><summary>Probably not right now (${r.not_now.length})</summary><p>Things change. If your pay or family changes, check again.</p><div class="card tight">${r.not_now.map(smallRow).join("")}</div></details>` : ""}
+    <p class="small" style="margin-top:24px">These are estimates from the state's published rules, not a decision. Each program decides when you apply.</p>`, "Programs", { wide: true });
+}
+function vDetail() {
+  const p = P[S.pid], d = BA.detail(screenNow(), S.pid);
+  const lab = p.group === "tax" ? "How to get it" : "Apply for " + applyName(p.name);
+  return frame(`<button class="back" data-go="programs">‹ All programs</button><h1>${esc(p.name)}</h1><p class="sub">${esc(p.agency)}</p>
+    ${S.a.done ? pill(d.status_text, d.status_kind) : ""}
+    <div class="card"><div class="triad"><div><small>You get</small><b>${esc(d.you_get)}</b></div><div><small>Your time</small><b>${esc(p.your_time)}</b></div><div><small>Wait</small><b>${esc(p.wait)}</b></div></div></div>
+    <p>${esc(p.blurb)}</p>
+    ${S.a.done ? `<h2>Why</h2><div class="card tight">${d.reasons.map((x) => `<div class="reason"><span>${esc(x.text)}</span>${pill(x.pill, x.kind)}</div>`).join("")}</div>
+      ${d.notes.length ? `<h3>Good to know</h3><ul class="notes">${d.notes.map((n) => `<li>${esc(n)}</li>`).join("")}</ul>` : ""}
+      ${d.out_of_date ? `<div class="warnbox warn">These rules may be out of date. Check the source links below.</div>` : ""}` : ""}
+    <h2>What you'll need</h2><div class="card"><ul class="notes">${p.documents.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div>
+    <h2>What happens next</h2><div class="card"><ol class="steps">
+      <li><span><b>Get your documents ready</b><br><span class="small">A phone photo is fine</span></span></li>
+      <li><span><b>Copy your answers into ${esc(p.site_name)}</b><br><span class="small">We walk you through each part</span></span></li>
+      <li><span><b>You review and submit</b><br><span class="small">On the real site. We never submit for you</span></span></li>
+      <li><span><b>Track it here</b><br><span class="small">${esc(p.after[0])}</span></span></li></ol></div>
+    <h3>Where these rules come from</h3>${d.sources.map((s) => `<a class="src" href="${esc(s)}" target="_blank" rel="noopener">${esc(s)}</a>`).join("")}
+    <p class="small">Questions? ${esc(p.phone)}</p>
+    <div class="sticky"><div>${d.can_apply ? `<button class="btn" data-go="apply" data-pid="${S.pid}">${esc(lab)}</button>` : `<button class="btn" data-act="trackhave">Track it in My applications</button>`}</div></div>`, "Programs");
+}
+function vApply() {
+  const p = P[S.pid], monthly = p.group === "monthly", rows = BA.prefill(answers(), S.pid);
+  return frame(`<button class="back" data-go="program" data-pid="${S.pid}">‹ ${esc(p.name)}</button>
+    <h1>${monthly ? "Apply for " + esc(applyName(p.name)) : "How to get your " + esc(applyName(p.name))}</h1>
+    <div class="banner"><b>You stay in control.</b> ${monthly ? `You fill in and submit the form on ${esc(p.site_name)} yourself.` : "You or a free tax helper file your return."} We never send anything for you, and we don't keep your documents.</div>
+    <h2>1. Get these ready</h2><div class="card tight">${p.documents.map((x, i) => { const on = S.docs.includes(i); return `<button class="check${on ? " on" : ""}" data-act="doc" data-v="${i}" role="checkbox" aria-checked="${on}"><span class="box"></span><span>${esc(x)}</span></button>`; }).join("")}</div>
+    <p class="small">${S.docs.length} of ${p.documents.length} ready</p>
+    <h2>2. Your answers, ready to copy</h2><p class="sub">From what you told us. Check each one before you use it.</p>
+    ${S.a.done ? `<div class="card tight">${rows.map(([k, v]) => `<div class="copyrow"><span><small>${esc(k)}</small><b>${esc(v)}</b></span><button class="copy" data-act="copy" data-v="${esc(v)}">Copy</button></div>`).join("")}</div>` : `<div class="need">Answer the quick questions to fill these in.</div>`}
+    <h2>3. ${monthly ? "On " + esc(p.site_name) : "Filing"}</h2><div class="card"><ol class="steps">${p.site_steps.map((x) => `<li><span>${esc(x)}</span></li>`).join("")}</ol></div>
+    <p class="small">Sites change, so it may look a little different. Stuck? ${esc(p.phone)}</p>
+    <a class="btn ghost" href="${esc(p.site_url)}" target="_blank" rel="noopener" data-act="opened" style="margin:14px 0">Open ${esc(p.site_name)} ↗</a>
+    <h2>4. After you ${monthly ? "submit" : "file"}</h2><div class="card"><ul class="notes">${p.after.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div>
+    <button class="btn" data-act="submitted" style="margin-top:16px">${monthly ? "I submitted it" : "I filed"}</button>
+    <button class="link" data-act="later" style="display:block;margin:14px auto">I'll finish later</button>`, "Programs");
+}
+function vApps() {
+  const rows = Object.entries(S.apps).sort((x, y) => (y[1].t || 0) - (x[1].t || 0));
+  const soon = rows.filter(([, a]) => a.date).sort((x, y) => (x[1].date < y[1].date ? -1 : 1));
+  const fmt = (d) => { const t = new Date(d + "T12:00"); return isNaN(t) ? d : t.toLocaleDateString("en-US", { month: "short", day: "numeric" }).toUpperCase(); };
+  return frame(`<h1>My applications</h1>
+    <div class="card callout"><span><b>Got a letter from a program?</b><br><span class="small">Take a photo and we'll explain it in plain words and help with next steps.</span></span><button class="btn sm" data-go="letter">Add a letter</button></div>
+    <h2>Your applications</h2>
+    ${rows.length ? `<div class="card tight">${rows.map(([pid, a]) => `<div class="trow" style="cursor:default"><span><b>${esc(P[pid].name)}</b>${a.note ? `<span class="small">${esc(a.note)}</span>` : ""}</span>
+      <span style="display:flex;align-items:center;gap:10px">${pill(BA.TRACK_WORDS[a.status], TRACK_KIND[a.status])}<button class="link" data-act="editapp" data-v="${pid}" aria-label="Update ${esc(P[pid].name)}">${S.editing === pid ? "Done" : "Update"}</button></span></div>
+      ${S.editing === pid ? `<div class="editbox"><label class="field"><span>Where it stands</span><select class="input" data-app="${pid}" data-f="status" id="st-${pid}">${BA.DATA.track.map(([v, t]) => `<option value="${v}"${v === a.status ? " selected" : ""}>${t}</option>`).join("")}</select></label>
+        <label class="field"><span>Next date (interview, due date, visit)</span><input type="date" class="input" data-app="${pid}" data-f="date" id="dt-${pid}" value="${esc(a.date || "")}"></label>
+        <label class="field"><span>Note to yourself</span><input class="input" data-app="${pid}" data-f="note" id="nt-${pid}" maxlength="200" placeholder="e.g. Rent proof" value="${esc(a.note || "")}"></label>
+        <div style="display:flex;justify-content:space-between"><button class="link" data-go="program" data-pid="${pid}">Program page</button><button class="x" data-act="rmapp" data-v="${pid}">Remove</button></div></div>` : ""}`).join("")}</div>`
+      : `<div class="card"><p style="margin:0 0 12px">Nothing here yet. When you start an application, it shows up here so you can keep track of what's next.</p><button class="btn sm" data-go="programs">See my programs</button></div>`}
+    ${soon.length ? `<h2>Coming up</h2><div class="card tight">${soon.map(([pid, a]) => `<div class="date"><span class="d">${esc(fmt(a.date))}</span><span><b>${esc(P[pid].name)}</b><br><span class="small">${esc(a.note || BA.TRACK_WORDS[a.status])}</span></span></div>`).join("")}</div>` : ""}
+    <p class="small" style="margin-top:18px">In this preview, everything stays in your browser.</p>`, "My applications");
+}
+function vLetter() {
+  return frame(`<button class="back" data-go="applications">‹ My applications</button><h1>Explain my letter</h1>
+    <p class="sub">Take a photo of a letter from SNAP, MassHealth, child care or another program. We'll say what it means in plain words and what to do next.</p>
+    <div class="upload" aria-disabled="true"><b>Take or choose a photo</b><br><span class="small">All pages in one photo if you can. Make sure dates are readable.</span></div>
+    <div class="warnbox info">This part uses Gemini on the app's server, so it's off in this preview. In the full app, your photo is read and then thrown away.</div>
+    <h3>What you'd get back</h3><div class="card"><span class="start">SNAP</span><h2 style="margin-top:10px">What it means</h2>
+    <p>SNAP needs one more paper before they can decide: proof of your rent. Your application is still open.</p>
+    <div class="warnbox warn"><b>Important date:</b> Send rent proof by December 12.</div>
+    <h3>What to do next</h3><ol class="steps"><li><span>Take a photo of your lease or a rent receipt.</span></li><li><span>Upload it in the DTA Connect app, or mail it to the address on the letter.</span></li>
+    <li><span>Call 2-1-1 (Mass 211) for free help with this letter, any day.</span></li></ol>
+    <p class="small">Sample explanation, for a made-up letter.</p></div>`, "My applications");
+}
+const FAQ = [["Does this app apply for me?", "No. We help you find programs, get your papers ready and walk you through the real state site. You submit it yourself, so nothing happens without you."],
+  ["Is this the government?", "No. Benefits Agent is a student project. The state programs decide who qualifies. Our estimates come from their published rules, with links to each source."],
+  ["What if I get paid in cash or tips?", "Cash and tips count as income. A signed note from whoever pays you, or your own written estimate, is usually accepted as proof."],
+  ["Will applying affect my immigration case?", "For most families, using programs like WIC, SNAP for your kids, or health coverage does not count against you. Rules can be complicated, so ask a free legal aid group before you apply if you're worried."],
+  ["I was denied. What now?", "Use “Explain my letter” in My applications. Most programs let you appeal by a date on the letter, and you can reapply if things change. You can also call 2-1-1."]];
+function vHelp() {
+  return frame(`<h1>Help</h1>
+    <div class="card callout"><span><b>Talk to a person</b><br><span class="small">Mass 211 is free, 24 hours, in many languages. Dial 2-1-1.</span></span><a class="btn sm" href="tel:211">Call 2-1-1</a></div>
+    <div class="card callout"><span><b>Got a letter?</b><br><span class="small">We'll explain it in plain words.</span></span><button class="btn sm ghost" data-go="letter">Explain a letter</button></div>
+    <h2>Questions</h2><div class="card tight">${FAQ.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("")}</div>
+    <h2>Your privacy</h2><div class="card"><ul class="notes"><li>No account and no name. Your answers are saved under a random code on this device.</li>
+    <li>We never store your documents or letter photos.</li><li>We don't share or sell anything.</li><li>Delete everything anytime in Settings.</li></ul></div>`, "Help");
+}
+function vSettings() {
+  const sw = (on, act, label) => `<button class="switch${on ? " on" : ""}" data-act="${act}" role="switch" aria-checked="${on}" aria-label="${label}"></button>`;
+  return frame(`<h1>Settings and privacy</h1>
+    <h2>Language</h2><div class="card tight"><div class="setrow"><span>English</span>${pill("On", "good")}</div><div class="setrow"><span>Português</span>${pill("Coming soon", "muted")}</div><div class="setrow"><span>Español</span>${pill("Coming soon", "muted")}</div></div>
+    <h2>Reading</h2><div class="card tight"><div class="setrow"><span>Larger text</span>${sw(S.large, "large", "Larger text")}</div></div>
+    <h2>Use on another device</h2><div class="card"><p class="small" style="margin:0">In the full app, a private link opens your answers on another phone or computer. It isn't available in this preview.</p></div>
+    <h2>Your data</h2><div class="card"><p class="small" style="margin-top:0">Deletes your answers and your applications list. This can't be undone.</p>
+    ${S.deleted ? `<div class="banner" role="status">Done. Everything is deleted.</div>` : ""}
+    ${S.confirm ? `<button class="btn danger" data-act="delete">Yes, delete everything</button><button class="link" data-act="askdel" style="display:block;margin:12px auto 0">Cancel</button>` : `<button class="btn ghost" data-act="askdel">Delete my data</button>`}</div>
+    <p class="small">Text message reminders are coming soon.</p>`, "Settings");
+}
+
+// ---------- render & actions ----------
+const app = document.getElementById("app");
+function render(keepFocus) {
+  const focusId = keepFocus && document.activeElement && document.activeElement.id, pos = focusId && document.activeElement.selectionStart;
+  const v = S.view;
+  document.body.className = (v === "start" ? "pinkbg" : "") + (S.large ? " big" : "");
+  app.innerHTML = v === "start" ? vStart() : v === "questions" ? vQuestions() : v === "programs" ? vPrograms() : v === "program" ? vDetail()
+    : v === "apply" ? vApply() : v === "applications" ? vApps() : v === "letter" ? vLetter() : v === "help" ? vHelp() : vSettings();
+  if (focusId) { const el = document.getElementById(focusId); if (el) { el.focus(); try { el.setSelectionRange(pos, pos); } catch (e) {} } }
+}
+function go(view, pid, scroll = true) {
+  S.view = view; if (pid) { if (pid !== S.pid) S.docs = []; S.pid = pid; }
+  S.editing = ""; S.confirm = false; if (view !== "settings") S.deleted = false;
+  const h = pid ? `${view}-${pid}` : ["settings", "questions"].includes(view) ? "" : view;
+  if (location.hash.slice(1) !== h) { try { history.replaceState(null, "", "#" + h); } catch (e) {} }
+  render(); if (scroll) window.scrollTo(0, 0);
+}
+function toast(t) { const d = document.createElement("div"); d.className = "toast"; d.textContent = t; d.setAttribute("role", "status"); document.body.appendChild(d); setTimeout(() => d.remove(), 1600); }
+const toggle = (arr, v, excl) => arr.includes(v) ? arr.filter((x) => x !== v) : v === excl ? [v] : [...arr.filter((x) => x !== excl), v];
+function setApp(pid, f) { S.apps[pid] = Object.assign({ status: "not_started", date: "", note: "" }, S.apps[pid], f, { t: Date.now() }); save(); }
+
+document.addEventListener("click", (e) => {
+  const g = e.target.closest("[data-go]");
+  if (g) { go(g.dataset.go, g.dataset.pid); return; }
+  const b = e.target.closest("[data-act]"); if (!b) return;
+  const a = S.a, v = b.dataset.v;
+  switch (b.dataset.act) {
+    case "begin": S.step = 1; go("questions"); return;
+    case "awa": S.a = JSON.parse(JSON.stringify(AWA)); save(); go("programs"); toast("Showing Awa's sample answers"); return;
+    case "addkid": if (a.kids_ages.length < 10) { a.kids_ages.push(0); a.household_size = Math.max(a.household_size, 1 + a.kids_ages.length); } break;
+    case "rmkid": a.kids_ages.splice(+v, 1); break;
+    case "size": a.household_size = Math.max(1 + a.kids_ages.length, Math.min(12, Math.max(a.household_size, 1 + a.kids_ages.length) + (+v))); break;
+    case "preg": a.pregnant = !a.pregnant; break;
+    case "pay": a.pay_type = v; if (v === "not_sure" && !a.income) a.income_mode = "range"; break;
+    case "seg": a[b.dataset.k] = v; break;
+    case "act": a.activities = toggle(a.activities, v, "none"); break;
+    case "cur": a.current_benefits = toggle(a.current_benefits, v); break;
+    case "job": a.job_benefits = toggle(a.job_benefits, v, "none"); break;
+    case "next": if (!stepOk()) return; save(); if (S.step > 6) { a.done = true; save(); go("programs"); return; } S.step++; render(); window.scrollTo(0, 0); return;
+    case "backstep": if (S.step <= 1) { go("start"); return; } S.step--; break;
+    case "finish": a.done = true; save(); go("programs"); return;
+    case "saveexit": save(); go("start"); toast("Saved on this device. Come back anytime."); return;
+    case "edit": S.step = 1; go("questions"); return;
+    case "doc": S.docs = toggle(S.docs, +v); break;
+    case "copy": try { navigator.clipboard.writeText(v).then(() => toast("Copied"), () => toast("Couldn't copy here")); } catch (err) { toast("Couldn't copy here"); } return;
+    case "opened": if (!S.apps[S.pid] || S.apps[S.pid].status === "not_started") setApp(S.pid, { status: "started" }); return;
+    case "submitted": setApp(S.pid, { status: S.pid === "childcare" ? "on_waitlist" : "submitted" }); go("applications"); toast("Added to My applications."); return;
+    case "later": if (!S.apps[S.pid]) setApp(S.pid, { status: "started" }); go("applications"); return;
+    case "trackhave": setApp(S.pid, { status: "approved" }); go("applications"); return;
+    case "editapp": S.editing = S.editing === v ? "" : v; break;
+    case "rmapp": delete S.apps[v]; S.editing = ""; save(); break;
+    case "large": S.large = !S.large; save(); break;
+    case "askdel": S.confirm = !S.confirm; break;
+    case "delete": S.a = blank(); S.apps = {}; S.large = false; S.confirm = false; S.deleted = true; try { localStorage.removeItem("ba_preview"); } catch (err) {} break;
+    default: return;
+  }
+  render();
+});
+document.addEventListener("input", (e) => {
+  const t = e.target;
+  if (t.dataset.in) { S.a[t.dataset.in] = t.value.replace(/\D/g, "").slice(0, 7).replace(/^0+(?=\d)/, ""); save(); render(true); }
+  else if (t.dataset.app && t.dataset.f === "note") { setApp(t.dataset.app, { note: t.value.slice(0, 200) }); }
+});
+document.addEventListener("change", (e) => {
+  const t = e.target;
+  if (t.dataset.kid !== undefined) { S.a.kids_ages[+t.dataset.kid] = +t.value; save(); render(); }
+  else if (t.dataset.app && t.dataset.f !== "note") { setApp(t.dataset.app, t.dataset.f === "status" ? { status: t.value } : { date: t.value }); render(); }
+});
+function route() {
+  const h = location.hash.slice(1), m = h.match(/^(program|apply)-([a-z_]+)$/);
+  if (m && P[m[2]]) go(m[1], m[2], false);
+  else if (["programs", "applications", "letter", "help"].includes(h)) go(h, null, false);
+  else if (h === "questions") { S.step = 1; go("questions", null, false); }
+  else go("start", null, false);
+}
+window.addEventListener("hashchange", route);
+route();
+}
+</script>

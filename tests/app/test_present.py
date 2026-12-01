@@ -125,3 +125,17 @@ def test_tracker_words():
 @pytest.mark.parametrize("code", list(C.STATUS))
 def test_status_words_are_words(code):
     assert C.STATUS[code][0].isupper()
+
+
+def test_preview_matches_python_engine():
+    """The in-chat preview runs a JavaScript copy of the engine; it must agree exactly."""
+    import shutil
+    import subprocess
+    import sys
+    from pathlib import Path
+    if not shutil.which("node"):
+        pytest.skip("node isn't installed")
+    root = Path(__file__).resolve().parents[2]
+    subprocess.run([sys.executable, str(root / "tools" / "build_preview.py")], check=True, capture_output=True)
+    out = subprocess.run([sys.executable, str(root / "tools" / "check_preview.py")], capture_output=True, text=True)
+    assert out.returncode == 0, out.stdout[-2000:]

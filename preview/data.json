@@ -1,0 +1,708 @@
+{
+ "rules": {
+  "meta": {
+   "state": "MA",
+   "rules_version": "2026-12-01",
+   "notes": "Built for a guided helper. Results are estimates shown as ranges. The agency decides.\n"
+  },
+  "fpl": {
+   "year": 2026,
+   "base_annual": 15960,
+   "per_extra_person_annual": 5680,
+   "valid_from": "2026-01-15",
+   "valid_until": "2027-02-28",
+   "verification": "user_provided",
+   "sources": [
+    "https://www.mass.gov/doc/2026-masshealth-income-standards-and-federal-poverty-guidelines-0/download"
+   ]
+  },
+  "programs": {
+   "snap": {
+    "name_code": "snap",
+    "fiscal_year": "FY2027",
+    "valid_from": "2026-10-01",
+    "valid_until": "2027-09-30",
+    "verification": "user_provided",
+    "gross_limit_pct_fpl": 200,
+    "earned_income_deduction_pct": 20,
+    "benefit_reduction_pct": 30,
+    "min_benefit_small_household": 25,
+    "min_benefit_max_size": 2,
+    "shelter_cap": 769,
+    "shelter_excess_pct": 50,
+    "max_benefit": {
+     "1": 306,
+     "2": 562,
+     "3": 808,
+     "4": 1023,
+     "5": 1217,
+     "6": 1463,
+     "7": 1616,
+     "8": 1841
+    },
+    "standard_deduction": {
+     "1": 217,
+     "2": 217,
+     "3": 217,
+     "4": 229,
+     "5": 268,
+     "6": 308
+    },
+    "needs_verify": [
+     "earned_income_deduction_pct",
+     "shelter_cap"
+    ],
+    "sources": [
+     "https://www.fns.usda.gov/snap/allotment/cola",
+     "https://www.mass.gov/snap-benefits-formerly-food-stamps"
+    ],
+    "apply_url": "https://dtaconnect.eohhs.mass.gov/"
+   },
+   "wic": {
+    "name_code": "wic",
+    "valid_from": "2026-07-01",
+    "valid_until": "2027-06-30",
+    "verification": "user_provided",
+    "income_limit_pct_fpl": 185,
+    "child_under_age": 5,
+    "adjunctive_programs": [
+     "snap",
+     "masshealth",
+     "tafdc"
+    ],
+    "count_unborn": true,
+    "sources": [
+     "https://www.mass.gov/orgs/women-infants-children-nutrition-program"
+    ]
+   },
+   "masshealth": {
+    "name_code": "masshealth",
+    "valid_from": "2026-03-01",
+    "valid_until": "2027-02-28",
+    "verification": "checked",
+    "disregard_pct_fpl": 5,
+    "count_unborn": true,
+    "parent_limit_pct_fpl": 133,
+    "pregnant_limit_pct_fpl": 200,
+    "child_standard_limit_pct_fpl": 150,
+    "child_family_assistance_limit_pct_fpl": 300,
+    "infant_limit_pct_fpl": 200,
+    "connectorcare_limit_pct_fpl": 500,
+    "needs_verify": [
+     "infant_limit_pct_fpl",
+     "connectorcare_limit_pct_fpl"
+    ],
+    "sources": [
+     "https://www.mass.gov/doc/2026-masshealth-income-standards-and-federal-poverty-guidelines-0/download"
+    ],
+    "apply_url": "https://www.mahealthconnector.org/"
+   },
+   "childcare": {
+    "name_code": "childcare",
+    "fiscal_year": "FY2027",
+    "valid_from": "2026-10-01",
+    "valid_until": "2027-09-30",
+    "verification": "checked",
+    "child_under_age": 13,
+    "eligible_pct_smi": 85,
+    "priority_pct_smi": 50,
+    "qualifying_activities": [
+     "working",
+     "school",
+     "training"
+    ],
+    "limit_85_monthly": {
+     "2": 8273,
+     "3": 10219,
+     "4": 12166,
+     "5": 14112,
+     "6": 16059,
+     "7": 16424,
+     "8": 16789,
+     "9": 17153,
+     "10": 17518,
+     "11": 17883,
+     "12": 18248
+    },
+    "needs_verify": [
+     "limit_85_monthly sizes 7-12 (column labels were garbled in the PDF; inferred from the pattern)"
+    ],
+    "sources": [
+     "https://www.mass.gov/doc/fy27-smi-chart/download",
+     "https://www.mass.gov/how-to/apply-for-funds-to-help-pay-for-child-care"
+    ],
+    "apply_url": "https://childcare.mass.gov/families/login"
+   },
+   "eitc_federal": {
+    "name_code": "eitc_federal",
+    "tax_year": 2026,
+    "valid_from": "2026-01-01",
+    "valid_until": "2027-10-15",
+    "verification": "user_provided",
+    "qualifying_child_max_age": 18,
+    "max_children_counted": 3,
+    "investment_income_limit": 12200,
+    "max_credit": {
+     "0": 664,
+     "1": 4427,
+     "2": 7316,
+     "3": 8231
+    },
+    "phase_in_pct": {
+     "0": 7.65,
+     "1": 34,
+     "2": 40,
+     "3": 45
+    },
+    "phaseout_start": {
+     "single": 23890,
+     "married": 31160
+    },
+    "phaseout_end_single": {
+     "1": 51593,
+     "2": 58629,
+     "3": 62974
+    },
+    "married_end_addition": 7270,
+    "needs_verify": [
+     "phase_in_pct (statutory rates; earned-income amounts derived as max / rate)",
+     "childless thresholds (not provided; no estimate computed)"
+    ],
+    "sources": [
+     "https://www.irs.gov/credits-deductions/individuals/earned-income-tax-credit-eitc"
+    ]
+   },
+   "ma_eitc": {
+    "name_code": "ma_eitc",
+    "tax_year": 2026,
+    "valid_from": "2026-01-01",
+    "valid_until": "2027-10-15",
+    "verification": "user_provided",
+    "pct_of_federal": 40,
+    "sources": [
+     "https://www.mass.gov/topics/taxes"
+    ]
+   },
+   "ma_cftc": {
+    "name_code": "ma_cftc",
+    "tax_year": 2026,
+    "valid_from": "2026-01-01",
+    "valid_until": "2027-10-15",
+    "verification": "user_provided",
+    "per_child": 440,
+    "child_under_age": 13,
+    "sources": [
+     "https://www.mass.gov/topics/taxes"
+    ]
+   },
+   "heating": {
+    "name_code": "heating",
+    "fiscal_year": "FY2027",
+    "valid_from": "2026-10-01",
+    "valid_until": "2027-09-30",
+    "verification": "checked",
+    "pct_smi": 60,
+    "season": {
+     "start": "11-01",
+     "end": "04-30",
+     "application_opens": "10-01"
+    },
+    "limit_annual": {
+     "1": 53585,
+     "2": 70073,
+     "3": 86561,
+     "4": 103049,
+     "5": 119536,
+     "6": 136024,
+     "7": 139116,
+     "8": 142207,
+     "9": 145299,
+     "10": 148390
+    },
+    "sources": [
+     "https://www.mass.gov/info-details/learn-about-home-energy-assistance-heap",
+     "https://www.mass.gov/how-to/apply-for-home-heating-and-energy-assistance"
+    ],
+    "apply_url": "https://toapply.org/MassLIHEAP"
+   }
+  },
+  "job_benefits": {
+   "dependent_care_fsa": {
+    "verification": "needs_verify",
+    "note_code": "dcfsa_pay_child_care_pretax"
+   }
+  }
+ },
+ "programs": {
+  "childcare": {
+   "id": "childcare",
+   "name": "Child care help",
+   "agency": "Child Care Financial Assistance \u00b7 Department of Early Education and Care",
+   "blurb": "Helps pay a licensed provider for daycare or after-school care.",
+   "you_get": "Pays your provider",
+   "you_get_sub": "Parent fee may apply",
+   "your_time": "~15 min",
+   "apply_by": "Anytime (waitlist)",
+   "wait": "Waitlist",
+   "still_do": "Keep your info up to date",
+   "group": "monthly",
+   "site_name": "MyChildCareMA",
+   "site_url": "https://childcare.mass.gov/families/login",
+   "documents": [
+    "Photo ID",
+    "Proof of income: recent pay stubs. Cash or tips: a signed note from whoever pays you, or your own written estimate",
+    "Your work or school schedule",
+    "Each child's birth certificate or other proof of age",
+    "Proof of where you live (a bill or lease)"
+   ],
+   "site_steps": [
+    "Make a MyMassGov account. You'll need an email address.",
+    "Sign in to MyChildCareMA and start a family application.",
+    "Add the people in your household.",
+    "Add your job or school and your income.",
+    "Add your children and the care you need.",
+    "Upload photos of your documents.",
+    "Review and submit."
+   ],
+   "after": [
+    "The state may call to check your details.",
+    "You join the statewide waitlist. When a spot opens, they contact you.",
+    "Update your info if your job, pay or address changes, so you keep your place."
+   ],
+   "prefill": [
+    "household",
+    "kids",
+    "income",
+    "pay_type",
+    "activity",
+    "child_care_cost"
+   ],
+   "phone": "Call 2-1-1 and ask for child care help"
+  },
+  "snap": {
+   "id": "snap",
+   "name": "SNAP",
+   "agency": "Department of Transitional Assistance (DTA)",
+   "blurb": "Monthly money for groceries on an EBT card.",
+   "you_get": "Food money",
+   "you_get_sub": "On an EBT card",
+   "your_time": "~10 min",
+   "apply_by": "No due date",
+   "wait": "Up to 30 days",
+   "still_do": "Phone interview",
+   "group": "monthly",
+   "site_name": "DTA Connect",
+   "site_url": "https://dtaconnect.eohhs.mass.gov/",
+   "documents": [
+    "Photo ID",
+    "Proof of income for the last 4 weeks. Cash or tips: a signed note or your own written estimate",
+    "Rent or mortgage and utility bills (these can raise your amount)",
+    "What you pay for child care, if anything"
+   ],
+   "site_steps": [
+    "Go to DTA Connect and choose to apply for SNAP. You can start without uploading anything.",
+    "Answer the household questions: who lives with you and who buys food together.",
+    "Enter your income, rent and utilities, and child care costs.",
+    "Submit. Even just your name, address and signature saves your start date.",
+    "Upload documents from the DTA Connect app, or send them later."
+   ],
+   "after": [
+    "DTA calls you for a short interview. If you miss it, call DTA to reschedule.",
+    "They decide within 30 days, or faster if your income is very low.",
+    "Your EBT card comes in the mail."
+   ],
+   "prefill": [
+    "household",
+    "income",
+    "pay_type",
+    "rent",
+    "child_care_cost"
+   ],
+   "phone": "DTA Assistance Line: 877-382-2363"
+  },
+  "wic": {
+   "id": "wic",
+   "name": "WIC",
+   "agency": "Women, Infants and Children Nutrition Program",
+   "blurb": "Food, formula and check-ups for you and your kids under 5.",
+   "you_get": "Food package",
+   "you_get_sub": "On a WIC card",
+   "your_time": "~10 min",
+   "apply_by": "No due date",
+   "wait": "About a week",
+   "still_do": "Clinic visit",
+   "group": "monthly",
+   "site_name": "Massachusetts WIC",
+   "site_url": "https://www.mass.gov/orgs/women-infants-children-nutrition-program",
+   "documents": [
+    "ID for you and each child",
+    "Proof of where you live",
+    "Proof of income, or your SNAP or MassHealth card or letter"
+   ],
+   "site_steps": [
+    "Open the Massachusetts WIC page and find your local WIC office, or fill in the interest form.",
+    "WIC contacts you to set up a visit.",
+    "Bring your documents and your kids to the visit."
+   ],
+   "after": [
+    "Your WIC card is loaded at the visit.",
+    "You'll have check-ins every few months."
+   ],
+   "prefill": [
+    "household",
+    "kids",
+    "pregnant",
+    "income",
+    "current_benefits"
+   ],
+   "phone": "WIC: 800-942-1007"
+  },
+  "masshealth": {
+   "id": "masshealth",
+   "name": "MassHealth",
+   "agency": "Massachusetts health coverage",
+   "blurb": "Free or low-cost health insurance for you and your kids.",
+   "you_get": "Health coverage",
+   "you_get_sub": "Doctor, dental, prescriptions",
+   "your_time": "~20 min",
+   "apply_by": "Anytime",
+   "wait": "Varies",
+   "still_do": "Send proof if asked",
+   "group": "monthly",
+   "site_name": "Massachusetts Health Connector",
+   "site_url": "https://www.mahealthconnector.org/",
+   "documents": [
+    "Social Security numbers for people who have them",
+    "Proof of income",
+    "Immigration documents, if they apply to you"
+   ],
+   "site_steps": [
+    "On the Health Connector site, make an account and start an application for health coverage.",
+    "Add the people in your household and who you file taxes with.",
+    "Enter your income.",
+    "Answer the questions about current coverage and submit."
+   ],
+   "after": [
+    "You'll get a letter saying what you qualify for.",
+    "If they ask for proof, send it by the date on the letter."
+   ],
+   "prefill": [
+    "household",
+    "kids",
+    "pregnant",
+    "income"
+   ],
+   "phone": "MassHealth: 800-841-2900"
+  },
+  "heating": {
+   "id": "heating",
+   "name": "Heating help",
+   "agency": "Home Energy Assistance Program (HEAP)",
+   "blurb": "Help with winter heating bills, paid to your fuel company.",
+   "you_get": "Paid to your fuel co.",
+   "you_get_sub": "Season Nov 1 \u2013 Apr 30",
+   "your_time": "~5 min",
+   "apply_by": "Apr 30",
+   "wait": "A few weeks",
+   "still_do": "Intake appointment the first time",
+   "group": "monthly",
+   "site_name": "HEAP application",
+   "site_url": "https://toapply.org/MassLIHEAP",
+   "documents": [
+    "Photo ID",
+    "A list of everyone in your household",
+    "Your heating bill (company name and account number)",
+    "Your lease or mortgage statement",
+    "Proof of income for the last 30 days"
+   ],
+   "site_steps": [
+    "Open the HEAP application, or find your local agency with the Service Provider Locator.",
+    "Enter your household, income and heating company.",
+    "First time? Your agency sets up an intake appointment."
+   ],
+   "after": [
+    "Payments go straight to your heating company.",
+    "Apply again every year."
+   ],
+   "prefill": [
+    "household",
+    "income",
+    "rent"
+   ],
+   "phone": "Cold Relief Heatline: 800-632-8175"
+  },
+  "eitc_federal": {
+   "id": "eitc_federal",
+   "name": "Federal tax refund (EITC)",
+   "agency": "IRS \u00b7 Earned Income Tax Credit",
+   "blurb": "A refund for working families when you file taxes, even if you owe nothing.",
+   "you_get": "Tax refund",
+   "you_get_sub": "Once a year",
+   "your_time": "~1 hr with a tax helper",
+   "apply_by": "Tax day (mid-April)",
+   "wait": "About 3 weeks after filing",
+   "still_do": "File your taxes",
+   "group": "tax",
+   "site_name": "IRS: Earned Income Tax Credit",
+   "site_url": "https://www.irs.gov/credits-deductions/individuals/earned-income-tax-credit-eitc",
+   "documents": [
+    "Photo ID",
+    "Social Security cards for you and your kids",
+    "W-2s, 1099s, or your own record of cash and tips"
+   ],
+   "site_steps": [
+    "Find a free tax site (VITA) or file online for free.",
+    "Bring your documents. The helper adds the credit for you."
+   ],
+   "after": [
+    "Free tax help: call 2-1-1 or search \"VITA Massachusetts\" for a free tax site near you. They file your return for free."
+   ],
+   "prefill": [
+    "household",
+    "kids",
+    "income"
+   ],
+   "phone": "2-1-1"
+  },
+  "ma_eitc": {
+   "id": "ma_eitc",
+   "name": "Massachusetts tax refund",
+   "agency": "Massachusetts Earned Income Tax Credit",
+   "blurb": "Massachusetts adds 40% of your federal credit when you file a state return.",
+   "you_get": "Tax refund",
+   "you_get_sub": "Once a year",
+   "your_time": "Same visit as your federal taxes",
+   "apply_by": "Tax day (mid-April)",
+   "wait": "A few weeks",
+   "still_do": "File a Massachusetts return",
+   "group": "tax",
+   "site_name": "Massachusetts taxes",
+   "site_url": "https://www.mass.gov/topics/taxes",
+   "documents": [
+    "Same documents as your federal return"
+   ],
+   "site_steps": [
+    "File your Massachusetts return at the same time as your federal one."
+   ],
+   "after": [
+    "Free tax help: call 2-1-1 or search \"VITA Massachusetts\" for a free tax site near you. They file your return for free."
+   ],
+   "prefill": [
+    "household",
+    "kids",
+    "income"
+   ],
+   "phone": "2-1-1"
+  },
+  "ma_cftc": {
+   "id": "ma_cftc",
+   "name": "Massachusetts child credit",
+   "agency": "Child and Family Tax Credit",
+   "blurb": "Money for each child under 13 when you file a Massachusetts return. No income needed.",
+   "you_get": "Tax refund",
+   "you_get_sub": "Once a year",
+   "your_time": "Same visit as your taxes",
+   "apply_by": "Tax day (mid-April)",
+   "wait": "A few weeks",
+   "still_do": "File a Massachusetts return",
+   "group": "tax",
+   "site_name": "Massachusetts taxes",
+   "site_url": "https://www.mass.gov/topics/taxes",
+   "documents": [
+    "Your kids' Social Security numbers or ITINs",
+    "Proof of their ages"
+   ],
+   "site_steps": [
+    "File a Massachusetts return, even if you had no income, and list your kids."
+   ],
+   "after": [
+    "Free tax help: call 2-1-1 or search \"VITA Massachusetts\" for a free tax site near you. They file your return for free."
+   ],
+   "prefill": [
+    "household",
+    "kids"
+   ],
+   "phone": "2-1-1"
+  }
+ },
+ "order": [
+  "childcare",
+  "snap",
+  "wic",
+  "masshealth",
+  "heating",
+  "eitc_federal",
+  "ma_eitc",
+  "ma_cftc"
+ ],
+ "track": [
+  [
+   "not_started",
+   "Not started"
+  ],
+  [
+   "started",
+   "Started"
+  ],
+  [
+   "submitted",
+   "Submitted"
+  ],
+  [
+   "need_more_info",
+   "Need more info"
+  ],
+  [
+   "in_person",
+   "In-person visit"
+  ],
+  [
+   "on_waitlist",
+   "On waitlist"
+  ],
+  [
+   "approved",
+   "Approved"
+  ],
+  [
+   "not_approved",
+   "Not approved"
+  ]
+ ],
+ "notes": {
+  "immigration_snap_kids_may_qualify": "If some people in your home aren't citizens, your kids may still qualify. You don't have to give your own status to apply for them.",
+  "immigration_wic_no_status_check": "WIC doesn't ask about immigration status.",
+  "immigration_masshealth_kids_and_pregnancy_covered": "Kids and pregnant people can often get some coverage whatever their status. MassHealth can tell you more.",
+  "immigration_childcare_childs_status": "For child care help, your child's status is what counts.",
+  "immigration_eitc_needs_ssn": "The federal credit needs a Social Security number that's valid for work. A free tax helper can tell you what applies to you.",
+  "immigration_heating_ask_agency": "Ask your local agency what papers they need.",
+  "shelter_cost_unknown_range_wider": "Add your rent and utilities to narrow this down. Higher housing costs mean more food money.",
+  "child_care_cost_can_raise_benefit": "What you pay for child care can raise this amount.",
+  "snap_also_qualifies_wic": "Once you get SNAP, you qualify for WIC on income automatically.",
+  "connectorcare_may_help_parent": "If you're over the MassHealth limit, the Health Connector may have low-cost plans for you.",
+  "cc_dta_or_dcf_referral_path": "If you get TAFDC (cash help) or work with DCF, you may get child care another way. Ask your caseworker.",
+  "cc_priority_group": "Your income puts you in a priority group, which can mean a shorter wait.",
+  "cc_waitlist": "There's a waitlist. You sign up now and they contact you when a spot opens.",
+  "cc_also_use_dcfsa": "Your job's dependent care account can cover costs while you wait.",
+  "eitc_assumed_single_or_hoh": "We assumed you file as single or head of household.",
+  "heating_season": "Heating season is November 1 to April 30. Apply every year.",
+  "heating_renters_qualify": "Renters can apply too, even if heat is included in your rent.",
+  "cftc_no_income_needed_file_ma_return": "You don't need income to get it. You do need to file a Massachusetts tax return."
+ },
+ "job_hints": {
+  "dcfsa_pay_child_care_pretax": [
+   "Dependent care account",
+   "Set aside money from your paycheck before taxes to pay for child care. Ask your employer to sign you up."
+  ]
+ },
+ "labels": {
+  "pay": {
+   "one_job": "A paycheck from one job",
+   "more_jobs": "More than one job",
+   "cash_tips": "Cash or tips",
+   "not_sure": "I'm not sure / it varies"
+  },
+  "act": {
+   "working": "Working",
+   "school": "In school",
+   "training": "In job training",
+   "looking": "Looking for work",
+   "none": "None of these right now"
+  },
+  "cur": {
+   "snap": "SNAP (food money)",
+   "wic": "WIC",
+   "masshealth": "MassHealth",
+   "childcare": "Child care help",
+   "heating": "Heating help",
+   "tafdc": "TAFDC (cash help)"
+  },
+  "job": {
+   "dependent_care_fsa": "Dependent care account (FSA)",
+   "health_insurance": "Health insurance",
+   "none": "None / not sure"
+  }
+ },
+ "lists": {
+  "pay": [
+   [
+    "one_job",
+    "A paycheck from one job"
+   ],
+   [
+    "more_jobs",
+    "More than one job"
+   ],
+   [
+    "cash_tips",
+    "Cash or tips"
+   ],
+   [
+    "not_sure",
+    "I'm not sure / it varies"
+   ]
+  ],
+  "act": [
+   [
+    "working",
+    "Working"
+   ],
+   [
+    "school",
+    "In school"
+   ],
+   [
+    "training",
+    "In job training"
+   ],
+   [
+    "looking",
+    "Looking for work"
+   ],
+   [
+    "none",
+    "None of these right now"
+   ]
+  ],
+  "cur": [
+   [
+    "snap",
+    "SNAP (food money)"
+   ],
+   [
+    "wic",
+    "WIC"
+   ],
+   [
+    "masshealth",
+    "MassHealth"
+   ],
+   [
+    "childcare",
+    "Child care help"
+   ],
+   [
+    "heating",
+    "Heating help"
+   ],
+   [
+    "tafdc",
+    "TAFDC (cash help)"
+   ]
+  ],
+  "job": [
+   [
+    "dependent_care_fsa",
+    "Dependent care account (FSA)"
+   ],
+   [
+    "health_insurance",
+    "Health insurance"
+   ],
+   [
+    "none",
+    "None / not sure"
+   ]
+  ]
+ }
+}
