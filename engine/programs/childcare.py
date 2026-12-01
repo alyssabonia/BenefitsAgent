@@ -33,6 +33,8 @@ def evaluate(a: Answers, rules: dict[str, Any], today: dt.date) -> ProgramResult
         res.reasons.append(Reason("cc_needs_child_under_13", False))
         return res
 
+    res.reasons.append(Reason("cc_child_under_13", True, {"children": len(kids)}))
+
     qualifying = {Activity(x) for x in r["qualifying_activities"]}
     if not (a.activities & qualifying):
         res.status = Status.UNLIKELY

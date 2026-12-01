@@ -5,10 +5,27 @@ A guided helper that shows low-income working moms in Massachusetts which benefi
 ## Status
 
 - [x] Eligibility engine + tests (`engine/`, `tests/engine/`)
-- [ ] Reflex app (screener, programs, program detail, application helper, tracker)
-- [ ] Denial-letter explainer (Gemini)
-- [ ] PWA, Dockerfile for Railway, Playwright tests
+- [x] Reflex app: screener, programs, program detail, application helper, My applications, Help, Settings
+- [x] Letter explainer (Gemini; photo never saved)
+- [x] Installable (PWA), Dockerfile for Railway, browser tests (`tests/e2e`)
 - [ ] Português / Español (written per language)
+- [ ] Text message reminders
+
+## Run it
+
+```bash
+pip install -r requirements.txt
+echo "GEMINI_API_KEY=your-key" > .env     # optional: only the letter explainer needs it
+reflex run                                # http://localhost:3000
+```
+
+Layout:
+- `engine/`: eligibility rules and math. No UI and no AI.
+- `benefits/`: plain-language copy (`copy_en.py`), program pages (`content.py`), what screens show
+  (`present.py`), storage (`store.py`) and the letter explainer (`letters.py`).
+- `benefits_app/`: the Reflex screens. They only display what `benefits/` builds.
+
+Deploying: see `docs/DEPLOY.md`.
 
 ## Eligibility engine
 
@@ -43,5 +60,6 @@ Programs covered:
 
 ```bash
 pip install -r requirements.txt
-pytest
+pytest                                     # engine + app logic
+BENEFITS_E2E=1 pytest tests/e2e            # real browser; needs playwright
 ```

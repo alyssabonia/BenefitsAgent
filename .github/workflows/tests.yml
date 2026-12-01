@@ -1,0 +1,34 @@
+name: tests
+
+# Runs on every push and pull request. No internet or API key needed:
+# the letter explainer's Gemini calls are faked in the tests.
+on: [push, pull_request]
+
+jobs:
+  pytest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - run: pytest -v
+
+  browser:
+    # Starts the real app and clicks through the main flow on a phone and a laptop (tests/e2e).
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt playwright
+      - run: python -m playwright install --with-deps chromium
+      - name: Download the app's web packages (retries if the download stalls)
+        run: |
+          for i in 1 2 3; do timeout 600 reflex export --frontend-only --no-zip && break; echo "retrying ($i)"; sleep 10; done
+      - run: BENEFITS_E2E=1 pytest tests/e2e -v
+      - name: Show the app's output if anything failed
+        if: failure()
+        run: tail -n 200 /tmp/benefits_e2e_app.log || true
