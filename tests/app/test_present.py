@@ -102,7 +102,8 @@ def test_detail_words():
     assert d.status_text == "You likely qualify"
     texts = [x.text for x in d.reasons]
     assert "You're working." in texts
-    assert all(x.pill in ("Yes", "No", "Not sure yet") for x in d.reasons)
+    assert all(x.pill in ("Qualified", "Not a fit", "Not sure yet") for x in d.reasons)
+    assert d.why_title == "Why you qualify"
     assert any("waitlist" in n for n in d.notes)
 
 
@@ -139,3 +140,43 @@ def test_preview_matches_python_engine():
     subprocess.run([sys.executable, str(root / "tools" / "build_preview.py")], check=True, capture_output=True)
     out = subprocess.run([sys.executable, str(root / "tools" / "check_preview.py")], capture_output=True, text=True)
     assert out.returncode == 0, out.stdout[-2000:]
+
+
+def test_answer_rows_grouped_like_figma():
+    rows = P.answer_rows(dict(AWA, rent="1,250"), "snap")
+    heads = [r.text for r in rows if r.kind == "head"]
+    assert heads == ["Household", "Income", "Costs"]
+    income = next(r for r in rows if r.text == "Monthly income before taxes")
+    assert income.value == "$2,140" and income.highlight and income.step == 3
+    assert not next(r for r in P.answer_rows(AWA, "snap", income_ok=True) if r.text.startswith("Monthly")).highlight
+
+
+def test_next_up_skips_what_she_already_started():
+    s = P.screen(AWA, today=TODAY)
+    assert P.next_up(s, {"childcare"}).id == "snap"
+    assert P.next_up(s, {"childcare", "snap", "wic", "masshealth", "heating"}).id == "eitc_federal"
+    assert P.next_up(s, set(ORDER)) is None
+
+
+def test_documents_have_a_title_and_a_note():
+    for p in PROGRAMS.values():
+        for doc in p.documents:
+            assert len(doc) == 2 and all(doc), (p.id, doc)
+        assert p.while_you_wait and p.estimate_note, p.id
+
+
+def test_none_of_these_is_ignored_by_the_engine():
+    a = P.to_answers(dict(AWA, current_benefits=["none"], job_benefits=["none"]))
+    assert a.current_benefits == set() and a.job_benefits == set()
+
+
+def test_preview_page_is_fully_built():
+    import subprocess
+    import sys
+    from pathlib import Path
+    root = Path(__file__).resolve().parents[2]
+    subprocess.run([sys.executable, str(root / "tools" / "build_preview.py")], check=True, capture_output=True)
+    page = (root / "preview" / "index.html").read_text()
+    assert "/*__" not in page                     # every placeholder was filled
+    assert "Little Oaks Learning Center" in page  # the start-screen animation is in
+    assert (root / "assets" / "styles.css").read_text()[:200] in page   # same stylesheet as the app

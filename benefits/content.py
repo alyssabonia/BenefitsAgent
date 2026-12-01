@@ -24,11 +24,13 @@ class Program:
     group: str                      # "monthly" or "tax"
     site_name: str
     site_url: str
-    documents: list[str] = field(default_factory=list)
+    documents: list[tuple[str, str]] = field(default_factory=list)   # (what, a short note)
     site_steps: list[str] = field(default_factory=list)
     after: list[str] = field(default_factory=list)
     prefill: list[str] = field(default_factory=list)   # which answers the form asks for
     phone: str = ""
+    estimate_note: str = "Estimate"          # under the amount on the card
+    while_you_wait: str = ""                 # on the Submitted screen
 
 
 TAX_HELP = ("Free tax help: call 2-1-1 or search \"VITA Massachusetts\" for a free tax site near you. "
@@ -44,11 +46,11 @@ PROGRAMS: dict[str, Program] = {p.id: p for p in [
         still_do="Keep your info up to date", group="monthly",
         site_name="MyChildCareMA", site_url="https://childcare.mass.gov/families/login",
         documents=[
-            "Photo ID",
-            "Proof of income: recent pay stubs. Cash or tips: a signed note from whoever pays you, or your own written estimate",
-            "Your work or school schedule",
-            "Each child's birth certificate or other proof of age",
-            "Proof of where you live (a bill or lease)",
+            ("Photo ID", "A driver's license, state ID or passport"),
+            ("Proof of income", "Recent pay stubs. Cash or tips: a signed note from whoever pays you, or your own written estimate"),
+            ("Your work or school schedule", "From your job, school or training program"),
+            ("Each child's birth certificate", "Or another proof of their age"),
+            ("Proof of where you live", "A bill or your lease"),
         ],
         site_steps=[
             "Make a MyMassGov account. You'll need an email address.",
@@ -66,6 +68,7 @@ PROGRAMS: dict[str, Program] = {p.id: p for p in [
         ],
         prefill=["household", "kids", "income", "pay_type", "activity", "child_care_cost"],
         phone="Call 2-1-1 and ask for child care help",
+        while_you_wait="Update MyChildCareMA if your hours or income change, so you keep your place on the list.",
     ),
     Program(
         id="snap", name="SNAP", agency="Department of Transitional Assistance (DTA)",
@@ -75,10 +78,10 @@ PROGRAMS: dict[str, Program] = {p.id: p for p in [
         still_do="Phone interview", group="monthly",
         site_name="DTA Connect", site_url="https://dtaconnect.eohhs.mass.gov/",
         documents=[
-            "Photo ID",
-            "Proof of income for the last 4 weeks. Cash or tips: a signed note or your own written estimate",
-            "Rent or mortgage and utility bills (these can raise your amount)",
-            "What you pay for child care, if anything",
+            ("Photo ID", "A driver's license, state ID or passport"),
+            ("Proof of income", "The last 4 weeks. Cash or tips: a signed note or your own written estimate"),
+            ("Rent and utility bills", "These can raise your amount"),
+            ("What you pay for child care", "If you pay for any"),
         ],
         site_steps=[
             "Go to DTA Connect and choose to apply for SNAP. You can start without uploading anything.",
@@ -94,6 +97,8 @@ PROGRAMS: dict[str, Program] = {p.id: p for p in [
         ],
         prefill=["household", "income", "pay_type", "rent", "child_care_cost"],
         phone="DTA Assistance Line: 877-382-2363",
+        estimate_note="Estimate · DTA decides the final amount",
+        while_you_wait="DTA will call you for a short interview. Keep your phone close, and call them if you miss it.",
     ),
     Program(
         id="wic", name="WIC", agency="Women, Infants and Children Nutrition Program",
@@ -103,9 +108,9 @@ PROGRAMS: dict[str, Program] = {p.id: p for p in [
         still_do="Clinic visit", group="monthly",
         site_name="Massachusetts WIC", site_url="https://www.mass.gov/orgs/women-infants-children-nutrition-program",
         documents=[
-            "ID for you and each child",
-            "Proof of where you live",
-            "Proof of income, or your SNAP or MassHealth card or letter",
+            ("ID for you and each child", "A birth certificate works for kids"),
+            ("Proof of where you live", "A bill or your lease"),
+            ("Proof of income", "Or your SNAP or MassHealth card or letter"),
         ],
         site_steps=[
             "Open the Massachusetts WIC page and find your local WIC office, or fill in the interest form.",
@@ -115,6 +120,7 @@ PROGRAMS: dict[str, Program] = {p.id: p for p in [
         after=["Your WIC card is loaded at the visit.", "You'll have check-ins every few months."],
         prefill=["household", "kids", "pregnant", "income", "current_benefits"],
         phone="WIC: 800-942-1007",
+        while_you_wait="WIC will contact you to set up a visit. Bring your documents and your kids.",
     ),
     Program(
         id="masshealth", name="MassHealth", agency="Massachusetts health coverage",
@@ -124,9 +130,9 @@ PROGRAMS: dict[str, Program] = {p.id: p for p in [
         still_do="Send proof if asked", group="monthly",
         site_name="Massachusetts Health Connector", site_url="https://www.mahealthconnector.org/",
         documents=[
-            "Social Security numbers for people who have them",
-            "Proof of income",
-            "Immigration documents, if they apply to you",
+            ("Social Security numbers", "For the people who have them"),
+            ("Proof of income", "Pay stubs, or a signed note for cash or tips"),
+            ("Immigration documents", "Only if they apply to you"),
         ],
         site_steps=[
             "On the Health Connector site, make an account and start an application for health coverage.",
@@ -138,6 +144,7 @@ PROGRAMS: dict[str, Program] = {p.id: p for p in [
                "If they ask for proof, send it by the date on the letter."],
         prefill=["household", "kids", "pregnant", "income"],
         phone="MassHealth: 800-841-2900",
+        while_you_wait="Watch your mail. If MassHealth asks for proof, send it by the date on the letter.",
     ),
     Program(
         id="heating", name="Heating help", agency="Home Energy Assistance Program (HEAP)",
@@ -147,11 +154,11 @@ PROGRAMS: dict[str, Program] = {p.id: p for p in [
         still_do="Intake appointment the first time", group="monthly",
         site_name="HEAP application", site_url="https://toapply.org/MassLIHEAP",
         documents=[
-            "Photo ID",
-            "A list of everyone in your household",
-            "Your heating bill (company name and account number)",
-            "Your lease or mortgage statement",
-            "Proof of income for the last 30 days",
+            ("Photo ID", "For the person applying"),
+            ("Everyone in your household", "Names and birthdays"),
+            ("Your heating bill", "The company name and account number"),
+            ("Your lease or mortgage statement", "Shows where you live"),
+            ("Proof of income", "The last 30 days"),
         ],
         site_steps=[
             "Open the HEAP application, or find your local agency with the Service Provider Locator.",
@@ -161,6 +168,7 @@ PROGRAMS: dict[str, Program] = {p.id: p for p in [
         after=["Payments go straight to your heating company.", "Apply again every year."],
         prefill=["household", "income", "rent"],
         phone="Cold Relief Heatline: 800-632-8175",
+        while_you_wait="First time? Your local agency will set up an intake appointment.",
     ),
     Program(
         id="eitc_federal", name="Federal tax refund (EITC)", agency="IRS · Earned Income Tax Credit",
@@ -170,13 +178,16 @@ PROGRAMS: dict[str, Program] = {p.id: p for p in [
         still_do="File your taxes", group="tax",
         site_name="IRS: Earned Income Tax Credit",
         site_url="https://www.irs.gov/credits-deductions/individuals/earned-income-tax-credit-eitc",
-        documents=["Photo ID", "Social Security cards for you and your kids",
-                   "W-2s, 1099s, or your own record of cash and tips"],
+        documents=[("Photo ID", "For you, and your spouse if you file together"),
+                   ("Social Security numbers", "For you and your kids"),
+                   ("Your income for the year", "W-2s, 1099s, or your own record of cash and tips")],
         site_steps=["Find a free tax site (VITA) or file online for free.",
                     "Bring your documents. The helper adds the credit for you."],
         after=[TAX_HELP],
         prefill=["household", "kids", "income"],
         phone="2-1-1",
+        estimate_note="Estimate · paid when you file",
+        while_you_wait="Refunds usually arrive a few weeks after you file.",
     ),
     Program(
         id="ma_eitc", name="Massachusetts tax refund", agency="Massachusetts Earned Income Tax Credit",
@@ -185,11 +196,13 @@ PROGRAMS: dict[str, Program] = {p.id: p for p in [
         your_time="Same visit as your federal taxes", apply_by="Tax day (mid-April)", wait="A few weeks",
         still_do="File a Massachusetts return", group="tax",
         site_name="Massachusetts taxes", site_url="https://www.mass.gov/topics/taxes",
-        documents=["Same documents as your federal return"],
+        documents=[("The same papers as your federal return", "You file both at the same visit")],
         site_steps=["File your Massachusetts return at the same time as your federal one."],
         after=[TAX_HELP],
         prefill=["household", "kids", "income"],
         phone="2-1-1",
+        estimate_note="Estimate · paid when you file",
+        while_you_wait="Refunds usually arrive a few weeks after you file.",
     ),
     Program(
         id="ma_cftc", name="Massachusetts child credit", agency="Child and Family Tax Credit",
@@ -198,11 +211,14 @@ PROGRAMS: dict[str, Program] = {p.id: p for p in [
         your_time="Same visit as your taxes", apply_by="Tax day (mid-April)", wait="A few weeks",
         still_do="File a Massachusetts return", group="tax",
         site_name="Massachusetts taxes", site_url="https://www.mass.gov/topics/taxes",
-        documents=["Your kids' Social Security numbers or ITINs", "Proof of their ages"],
+        documents=[("Your kids' Social Security numbers", "Or the tax ID numbers they have"),
+                   ("Your kids' birthdays", "Each child must be under 13 at the end of the year")],
         site_steps=["File a Massachusetts return, even if you had no income, and list your kids."],
         after=[TAX_HELP],
         prefill=["household", "kids"],
         phone="2-1-1",
+        estimate_note="Estimate · paid when you file",
+        while_you_wait="Refunds usually arrive a few weeks after you file.",
     ),
 ]}
 
@@ -221,3 +237,50 @@ TRACK_STATUSES = [
     ("not_approved", "Not approved"),
 ]
 TRACK_WORDS = dict(TRACK_STATUSES)
+
+
+# ---------- screen copy shared by the app and the in-chat preview ----------
+
+# Quick question 2: what proof each kind of pay needs (Figma D02 side panel).
+PAY_NEED = [("one_job", "Paycheck", "Your last two pay stubs. A phone photo is fine."),
+            ("more_jobs", "More than one job", "One recent stub from each job."),
+            ("cash_tips", "Cash or tips", "A signed note from whoever pays you, or your own written estimate."),
+            ("not_sure", "Not sure", "That's okay. A rough guess or a range works, and you can change it later.")]
+
+# Side notes for the quick questions, by step (Figma "Why we ask").
+QUESTION_NOTES = {
+    1: ("Who counts", "Count yourself, your children, and anyone you live with and share food or money with. "
+                      "Your answers stay private."),
+    3: ("Before taxes", "Cash and tips count. A rough guess is fine. If it changes, give a slow month and a busy month."),
+    4: ("Why we ask", "So we can skip steps and not suggest things you already have."),
+    5: ("Why we ask", "Many parents have job benefits they don't know about, like a dependent care account. We'll show "
+                      "any you might be missing next to your government programs."),
+    6: ("Why we ask", "Child care help is for parents who are working, in school or in job training."),
+    7: ("Optional", "Rent and child care costs make your food money estimate closer. The citizenship question only "
+                    "adds tips. It never changes your results."),
+}
+
+# Help screen (Figma 15): common questions.
+FAQ = [
+    ("What if my income or hours change?",
+     "Tell each program you're in, and update your answers here to see if anything new fits. Child care help keeps "
+     "your place on the waitlist if you update MyChildCareMA."),
+    ("Is my information safe?",
+     "There's no account and no name. Your answers are saved under a random code, documents and letter photos are "
+     "never stored, and you can delete everything in Settings."),
+    ("Does this app apply for me?",
+     "No. We find programs, get your answers ready and walk you through the real state site. You submit it yourself, "
+     "so nothing happens without you."),
+    ("What if I get paid in cash or tips?",
+     "Cash and tips count as income. A signed note from whoever pays you, or your own written estimate, is usually "
+     "accepted as proof."),
+    ("Will applying affect my immigration case?",
+     "For most families, using programs like WIC, SNAP for your kids, or health coverage does not count against you. "
+     "Rules can be complicated, so ask a free legal aid group if you're worried."),
+    ("I was denied. What now?",
+     "Use “Explain my letter” in My applications. Most programs let you appeal by a date on the letter, and "
+     "you can reapply if things change. You can also call 2-1-1."),
+    ("Is this the government?",
+     "No. Benefits Agent is a student project. The programs decide who qualifies; our estimates come from their "
+     "published rules, with links to each source."),
+]

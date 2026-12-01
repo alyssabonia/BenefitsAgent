@@ -28,8 +28,14 @@ STATUS = {
     "already_have": "You already get this",
 }
 
-# A short word for the pill next to each reason.
-REASON_PILL = {True: "Yes", False: "No", None: "Not sure yet"}
+# A short word for the pill next to each reason (Figma: "Qualified").
+REASON_PILL = {True: "Qualified", False: "Not a fit", None: "Not sure yet"}
+# Reasons that only explain something; they get no pill.
+INFO_ONLY = {"already_getting", "ma_eitc_follows_federal", "household_too_large_for_estimate",
+             "eitc_no_qualifying_child_not_estimated"}
+
+WHY_TITLE = {"likely": "Why you qualify", "maybe": "Why you might qualify", "needs_info": "What we checked",
+             "unlikely": "What we checked", "already_have": "What we checked"}
 
 T = Callable[[dict[str, Any]], str]
 

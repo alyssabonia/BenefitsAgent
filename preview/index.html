@@ -1,118 +1,337 @@
 <title>Benefits Agent</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
 <style>
 /* VOICE everyday: a calm helper for a busy mom
-   IDEA the Benefits Agent app itself, as in the team's Figma
-   PICTURE the program cards with her real estimates
-   COLOUR soft grey ground, plum ink and buttons, pink start, word pills
+   IDEA the Benefits Agent app itself, screen for screen as in the team's Figma
+   PICTURE her program cards with real estimates from the state's rules
+   COLOUR grey ground #F5F5F6, plum ink and buttons, Figma pink #FBC4EE, word pills
    TYPE Newsreader display + Inter
-   LAYOUT one phone-width column; two card columns past 900px */
-:root{color-scheme:light dark;
---bg:light-dark(#F4F3F4,#17121A);--card:light-dark(#FFFFFF,#221B25);--line:light-dark(#E7E2E5,#3A3040);
---ink:light-dark(#2A1420,#F3E9EF);--muted:light-dark(#6A5D64,#B9AAB3);--plum:light-dark(#3B0B22,#F7C6EC);
---on-plum:light-dark(#FFFFFF,#2A0A1A);--pink:light-dark(#F7C6EC,#4A2440);--pink-soft:light-dark(#FCE7F6,#2E2030);
---good-bg:light-dark(#E4EEDC,#22341F);--good:light-dark(#2F5A2B,#B7DDAE);--warn-bg:light-dark(#FBEFC8,#3A3014);--warn:light-dark(#6E4E00,#F2D58A);
---info-bg:light-dark(#E6E6F8,#26264A);--info:light-dark(#34348A,#C9C9F5);--bad-bg:light-dark(#F9DDE2,#45202A);--bad:light-dark(#8C1F3A,#F5B9C6);
---mbg:light-dark(#ECE9EB,#2E2631);--serif:"Newsreader",Georgia,serif;--sans:"Inter",system-ui,sans-serif}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-body{background:var(--bg);color:var(--ink);font:16px/1.5 var(--sans);overflow-x:clip}
-body.pinkbg{background:var(--pink)}
-button,input,select,textarea{font:inherit;color:inherit}
-a{color:inherit}
-.wrap{max-width:560px;margin:0 auto;padding:0 max(5vw,16px,env(safe-area-inset-right,0px)) 150px max(5vw,16px,env(safe-area-inset-left,0px))}
-.wrap.wide{max-width:800px}
-.prev{font-size:13px;color:var(--muted);text-align:center;padding:8px 16px 0}
-.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0 8px}
-.brand{font:400 22px var(--serif);text-decoration:none;background:none;border:0;padding:0;cursor:pointer}
-.lang{font-size:13px;font-weight:600;border:1px solid var(--line);background:var(--card);border-radius:99px;padding:6px 13px;cursor:pointer}
-.dtabs{display:none;gap:20px}.dtabs button{background:none;border:0;font-weight:600;font-size:14px;color:var(--muted);cursor:pointer;padding:4px 0}
-.dtabs button.on{color:var(--ink);text-decoration:underline;text-underline-offset:6px}
-h1{font:400 clamp(30px,6vw,38px)/1.1 var(--serif);letter-spacing:-.01em;margin:10px 0 12px}
-h1.hero{font-size:clamp(36px,8vw,46px);margin:20px 0 14px}
-h2{font:400 23px/1.2 var(--serif);margin:28px 0 10px}
-h3{font-size:16px;margin:22px 0 8px}
-.sub{color:var(--muted);margin:0 0 14px}.small{font-size:13px;color:var(--muted)}
-.back{background:none;border:0;padding:0;color:var(--muted);font-size:15px;cursor:pointer;margin-top:4px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;margin:12px 0}
-.card.tight{padding:2px 18px}
-.pname{font:400 25px/1.2 var(--serif);margin:6px 0 2px}.blurb{color:var(--muted);margin:0 0 10px;font-size:15px}
-.get{font-weight:700;font-size:18px;margin:4px 0 0;white-space:nowrap}.getsub{font-size:13px;color:var(--muted);margin:2px 0 10px}
-.facts{border-top:1px solid var(--line);margin-top:6px}
-.fact{display:flex;justify-content:space-between;gap:12px;padding:7px 0;font-size:14px}
-.fact span:first-child{color:var(--muted)}.fact span:last-child{font-weight:600;text-align:right}
-.more{display:flex;justify-content:space-between;width:calc(100% + 36px);margin:6px -18px -18px;padding:14px 18px;border:0;border-top:1px solid var(--line);background:none;font-weight:700;font-size:14px;cursor:pointer;border-radius:0 0 20px 20px;text-align:left}
-.more:hover{background:var(--pink-soft)}
-.pill{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;border-radius:99px;padding:4px 11px;white-space:nowrap}
-.pill::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
-.good{background:var(--good-bg);color:var(--good)}.warn{background:var(--warn-bg);color:var(--warn)}.info{background:var(--info-bg);color:var(--info)}
-.bad{background:var(--bad-bg);color:var(--bad)}.muted{background:var(--mbg);color:var(--muted)}
-.start{display:inline-block;background:var(--pink);color:light-dark(#3B0B22,#FCE7F6);font-size:12px;font-weight:700;padding:4px 11px;border-radius:99px}
-.chead{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
-.band{background:linear-gradient(180deg,var(--pink-soft),var(--bg));border-radius:0 0 24px 24px;padding:4px 18px 12px;margin:0 -18px}
-.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:54px;border-radius:99px;border:0;background:var(--plum);color:var(--on-plum);font-weight:600;font-size:16px;cursor:pointer;padding:0 22px;text-decoration:none}
-.btn:disabled{opacity:.4;cursor:default}.btn.sm{width:auto;min-height:40px;font-size:14px;padding:0 16px;white-space:nowrap;flex:none}
-.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}.btn.danger{background:var(--bad);color:#fff}
-.link{background:none;border:0;padding:0;font-weight:600;font-size:15px;text-decoration:underline;cursor:pointer}
-.sticky{position:fixed;left:0;right:0;bottom:calc(58px + env(safe-area-inset-bottom,0px));padding:14px max(5vw,16px) 12px;background:linear-gradient(transparent,var(--bg) 35%);z-index:4}
-.sticky>div{max-width:520px;margin:0 auto}.notabs .sticky{bottom:0;padding-bottom:calc(18px + env(safe-area-inset-bottom,0px))}
-.stepbar{display:flex;justify-content:space-between;font-size:14px;color:var(--muted);margin-top:6px}
-.track{height:4px;background:var(--line);border-radius:4px;margin:10px 0 14px}.track i{display:block;height:100%;background:var(--plum);border-radius:4px;transition:width .25s}
-.opt{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin:10px 0;cursor:pointer}
-.opt.on{outline:2px solid var(--plum);outline-offset:-2px;font-weight:600}
-.dot,.box{width:20px;height:20px;flex:none;border:1.5px solid var(--muted);border-radius:50%}.box{border-radius:5px}
-.on>.dot{border:6px solid var(--plum)}.on>.box{background:var(--plum);border-color:var(--plum);box-shadow:inset 0 0 0 3px var(--card)}
-.need{background:var(--mbg);border-radius:16px;padding:14px 16px;font-size:14.5px;color:var(--muted);margin:16px 0}.need b{color:var(--ink);display:block;margin-bottom:4px}
-.field{display:block;margin:12px 0}.field>span{display:block;font-size:14px;color:var(--muted);margin-bottom:6px}
-.input{width:100%;min-height:50px;border:1px solid var(--line);border-radius:14px;padding:0 16px;font-size:16px;background:var(--card)}
-.money{position:relative}.money::before{content:"$";position:absolute;left:16px;top:50%;transform:translateY(-50%);color:var(--muted)}.money .input{padding-left:30px}
-.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1 1 140px}
-.stepper{display:flex;align-items:center;gap:16px}.stepper button{width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--card);font-size:22px;cursor:pointer}
-.stepper b{font:400 30px var(--serif);min-width:40px;text-align:center}
-.kid{display:flex;gap:10px;align-items:center;margin:8px 0}.kid select{flex:1}
-.x{border:0;background:none;color:var(--muted);text-decoration:underline;cursor:pointer;font-size:14px}
-.seg{display:flex;gap:4px;background:var(--mbg);padding:4px;border-radius:99px;margin:8px 0 4px}
-.seg button{flex:1;border:0;background:none;border-radius:99px;padding:9px 4px;font-weight:600;font-size:14px;color:var(--muted);cursor:pointer}
-.seg button.on{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
-.triad{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.triad small{display:block;color:var(--muted);font-size:13px}.triad b{font-size:15px}
-.reason{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid var(--line);font-size:15px}.reason:last-child{border:0}
-.steps{list-style:none;padding:0;margin:0;counter-reset:s}.steps li{counter-increment:s;display:flex;gap:14px;padding:9px 0}
-.steps li::before{content:counter(s);flex:none;width:28px;height:28px;border-radius:50%;background:var(--mbg);display:grid;place-items:center;font-weight:700;font-size:13px}
-.notes{margin:0;padding-left:20px;color:var(--muted);font-size:15px}.notes li{margin:6px 0}
-.src{display:block;font-size:13px;color:var(--muted);overflow-wrap:anywhere;margin:4px 0}
-.banner{background:var(--pink-soft);border-radius:16px;padding:14px 16px;font-size:15px;margin:12px 0}
-.warnbox{border-radius:14px;padding:12px 14px;font-size:14.5px;margin:10px 0}
-.check{display:flex;gap:12px;align-items:flex-start;width:100%;padding:12px 0;border:0;border-bottom:1px solid var(--line);background:none;text-align:left;cursor:pointer;font-size:15px}
-.check:last-child{border-bottom:0}.check .box{margin-top:2px}.check.on span:last-child{color:var(--muted);text-decoration:line-through}
-.copyrow{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}.copyrow:last-child{border:0}
-.copyrow small{display:block;color:var(--muted);font-size:13px}
-.copy{border:1px solid var(--line);background:var(--bg);border-radius:99px;padding:6px 12px;font-weight:600;font-size:13px;cursor:pointer}
-.trow{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 0;border-bottom:1px solid var(--line);width:100%;background:none;border-left:0;border-right:0;border-top:0;text-align:left;cursor:pointer}
-.trow:last-child{border-bottom:0}.trow b{display:block}
-.editbox{background:var(--bg);border-radius:14px;padding:4px 12px 12px;margin:0 0 12px}
-.date{display:flex;gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}.date:last-child{border:0}
-.date .d{font-weight:700;font-size:13px;text-align:center;min-width:58px;color:var(--warn)}
-.callout{display:flex;justify-content:space-between;align-items:center;gap:14px}
-details{border-bottom:1px solid var(--line);padding:14px 0}details:last-child{border:0}summary{font-weight:600;cursor:pointer}details p{color:var(--muted);margin:8px 0 0}
-.setrow{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}.setrow:last-child{border:0}
-.switch{width:50px;height:30px;border-radius:99px;border:0;background:var(--line);position:relative;cursor:pointer;flex:none}
-.switch::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:left .2s}
-.switch.on{background:var(--plum)}.switch.on::after{left:23px}
-.upload{display:block;border:2px dashed var(--line);border-radius:20px;padding:22px;text-align:center;background:var(--card);cursor:pointer}
-textarea.input{min-height:120px;padding:12px 16px;resize:vertical}
-.tabs{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:space-around;background:var(--card);border-top:1px solid var(--line);padding:9px 0 calc(10px + env(safe-area-inset-bottom,0px));z-index:5}
-.tabs button{background:none;border:0;font-size:13.5px;color:var(--muted);padding:6px 8px;cursor:pointer}.tabs button.on{color:var(--ink);font-weight:700}
-.toast{position:fixed;top:14px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:99px;font-size:14px;z-index:9}
-.big{font-size:19px}.big .small{font-size:15px}
-:focus-visible{outline:3px solid #C77DB5;outline-offset:2px}
-@media(min-width:900px){.tabs{display:none}.dtabs{display:flex}.sticky{bottom:0}.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px}.grid2 .card{margin:8px 0}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+   LAYOUT phone column; four card columns and a side panel past 900px */
+/* Benefits Agent — one stylesheet for the app and the in-chat preview.
+   Colors and sizes are sampled from the team's Figma (screens 01–15, D01–D05).
+   Theme: follows the phone's setting; Settings can force light or dark (.scheme-light/.scheme-dark). */
+:root, .app { color-scheme: light dark; }
+.app.scheme-light { color-scheme: light; }
+.app.scheme-dark { color-scheme: dark; }
+.app {
+  --bg: light-dark(#F5F5F6, #16101A);
+  --card: light-dark(#FFFFFF, #221A25);
+  --line: light-dark(#E3E3E6, #3A3040);
+  --ink: light-dark(#2E0A1F, #F6ECF2);
+  --muted: light-dark(#6B5862, #BDAAB5);
+  --plum: light-dark(#3B0A26, #F7C6EC);
+  --on-plum: light-dark(#FFFFFF, #2E0A1F);
+  --pink: light-dark(#FBC4EE, #3F1D37);
+  --pink-ink: light-dark(#542D46, #FBD6F2);
+  --navy: light-dark(#1D3557, #2C4B78);
+  --dot: #E86BC4;
+  --soft: light-dark(#ECECEE, #2C2430);
+  --good-bg: light-dark(#E7F0E2, #213320); --good: light-dark(#3B5636, #BFE0B5);
+  --warn-bg: light-dark(#FBEFCF, #3B3016); --warn: light-dark(#7A5A12, #F3D78E);
+  --info-bg: light-dark(#E6E5F7, #282750); --info: light-dark(#3E3A8C, #CBC9F6);
+  --bad-bg: light-dark(#F8E1E7, #46202B); --bad: light-dark(#8E2F4B, #F5BCCB);
+  --serif: "Newsreader", Georgia, "Times New Roman", serif;
+  --sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --gutter: max(20px, env(safe-area-inset-left, 0px));
+}
+.app.contrast { --ink: light-dark(#000000, #FFFFFF); --muted: light-dark(#2E0A1F, #F1E4EC); --line: light-dark(#5A4650, #9C8893);
+  --plum: light-dark(#000000, #FFFFFF); --on-plum: light-dark(#FFFFFF, #000000); }
+.app.large { zoom: 1.15; }
+
+html, body { margin: 0; background: light-dark(#F5F5F6, #16101A); }
+.app { font: 15px/1.5 var(--sans); color: var(--ink); background: var(--bg); min-height: 100vh; -webkit-font-smoothing: antialiased; }
+.app *, .app *::before, .app *::after { box-sizing: border-box; min-width: 0; }
+/* Resets use :where() so they never outweigh a component's own font or color. */
+:where(.app) :where(button, input, select, textarea) { font: inherit; color: inherit; }
+:where(.app) :where(a) { color: inherit; }
+/* The app's UI library (Radix) colors links blue, and bluer on hover. Links here keep the
+   design's colors instead. (The preview has no Radix, so these rules simply don't apply there.) */
+.app a.rt-Link, .app a.rt-Link:hover { color: inherit; }
+.app a.rt-Link:not(.linkbtn):hover { text-decoration: none; }
+.app a.rt-Link.btn { color: var(--on-plum); }
+.app a.rt-Link.btn.ghost { color: var(--ink); }
+.app .navlinks a.rt-Link, .app .tabs a.rt-Link, .app a.rt-Link.back, .app a.rt-Link.src, .app .startfoot a.rt-Link { color: var(--muted); }
+.app .navlinks a.rt-Link.on, .app .tabs a.rt-Link.on { color: var(--ink); }
+.app :focus-visible { outline: 3px solid var(--dot); outline-offset: 2px; }
+.wrap { max-width: 560px; margin: 0 auto; padding: 0 var(--gutter) 170px; }
+.wrap.wide { max-width: 1106px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+
+/* ---------- top bar ---------- */
+.top { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 20px 0 14px; }
+.brand { font: 400 22px var(--serif); letter-spacing: -.01em; text-decoration: none; background: none; border: 0; padding: 0; cursor: pointer; color: var(--ink); }
+.topr { display: flex; align-items: center; gap: 18px; }
+.lang { font-size: 13px; font-weight: 500; border: 1px solid var(--line); background: var(--card); border-radius: 99px; padding: 6px 12px; cursor: pointer; text-decoration: none; color: var(--ink); white-space: nowrap; }
+.navlinks { display: none; gap: 22px; }
+.navlinks a, .navlinks button { background: none; border: 0; padding: 4px 0; font-size: 14px; font-weight: 500; color: var(--muted); text-decoration: none; cursor: pointer; }
+.navlinks .on { color: var(--ink); font-weight: 600; }
+.topnote { font-size: 14px; font-weight: 500; text-decoration: none; background: none; border: 0; cursor: pointer; padding: 0; color: var(--ink); }
+
+/* ---------- type ---------- */
+.title { font: 400 31px/1.12 var(--serif); letter-spacing: -.015em; margin: 6px 0 12px; }
+.hero { font: 400 clamp(38px, 9vw, 58px)/1.08 var(--serif); letter-spacing: -.02em; margin: 26px 0 18px; }
+.lede { color: var(--muted); font-size: 15px; margin: 0 0 16px; }
+.h2s { font: 400 25px/1.2 var(--serif); margin: 26px 0 10px; }
+.h3 { font-size: 17px; font-weight: 600; margin: 24px 0 10px; }
+.small { font-size: 13px; color: var(--muted); }
+.back { display: inline-block; background: none; border: 0; padding: 0; color: var(--muted); font-size: 14px; cursor: pointer; text-decoration: none; margin: 2px 0 4px; }
+
+/* ---------- cards ---------- */
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 18px; margin: 12px 0; }
+.card.list { padding: 0 18px; }
+.box { border-radius: 14px; padding: 14px 16px; font-size: 14px; margin: 14px 0; background: var(--soft); color: var(--muted); }
+.box b { display: block; color: var(--ink); margin-bottom: 4px; font-size: 14px; }
+.box.green { background: var(--good-bg); color: var(--good); }
+.box.green b { color: var(--good); }
+.box.warn { background: var(--warn-bg); color: var(--warn); }
+.box.warn b { color: var(--warn); }
+
+/* program cards (04 / D05) */
+.pcard { display: flex; flex-direction: column; }
+.pname { font: 400 23px/1.2 var(--serif); margin: 2px 0 4px; }
+.blurb { color: var(--muted); font-size: 13.5px; margin: 0 0 12px; }
+.get { font-weight: 600; font-size: 17px; margin: 0; white-space: nowrap; }
+.getsub { font-size: 12.5px; color: var(--muted); margin: 3px 0 12px; }
+.facts { border-top: 1px solid var(--line); padding-top: 6px; margin-top: auto; }
+.fact { display: flex; justify-content: space-between; gap: 12px; padding: 4px 0; font-size: 13px; }
+.fact span:first-child { color: var(--muted); }
+.fact span:last-child { font-weight: 600; text-align: right; }
+.more { display: flex; justify-content: space-between; align-items: center; width: 100%; margin-top: 10px; padding: 12px 0 0; border: 0; border-top: 1px solid var(--line);
+        background: none; font-weight: 600; font-size: 13.5px; cursor: pointer; text-decoration: none; color: var(--ink); text-align: left; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+.chip { display: inline-block; font-size: 12px; font-weight: 500; padding: 3px 10px; border-radius: 99px; background: var(--soft); color: var(--ink); white-space: nowrap; }
+.chip.start { background: var(--pink); color: var(--pink-ink); }
+.chip.navy { background: var(--navy); color: #FFFFFF; }
+
+/* status pills: the words carry the meaning, color only helps */
+.pill { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 500; border-radius: 99px; padding: 3px 10px; white-space: nowrap; flex: none; }
+.pill.dot::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+.pill.good { background: var(--good-bg); color: var(--good); }
+.pill.warn { background: var(--warn-bg); color: var(--warn); }
+.pill.info { background: var(--info-bg); color: var(--info); }
+.pill.bad { background: var(--bad-bg); color: var(--bad); }
+.pill.muted { background: var(--soft); color: var(--muted); }
+
+/* programs header band (04 mobile gradient, D05 solid pink with a rounded sheet) */
+.band { background: linear-gradient(180deg, var(--pink) 0%, var(--bg) 100%); }
+.band .wrap { padding-bottom: 6px; }
+.band .title { font-size: clamp(30px, 7vw, 46px); margin-top: 2px; }
+.sheet { position: relative; }
+
+/* ---------- buttons ---------- */
+.btn { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; min-height: 52px; border-radius: 99px; border: 0; background: var(--plum); color: var(--on-plum);
+       font-weight: 600; font-size: 16px; cursor: pointer; padding: 0 24px; text-decoration: none; text-align: center; }
+.btn:disabled, .btn[aria-disabled="true"] { opacity: .4; cursor: default; }
+.btn.ghost { background: var(--card); color: var(--ink); border: 1px solid var(--line); }
+.btn.sm { width: auto; min-height: 38px; font-size: 14px; padding: 0 16px; flex: none; white-space: nowrap; }
+.btn.danger { background: var(--bad); color: #FFFFFF; }
+a.btn { color: var(--on-plum); }
+a.btn.ghost { color: var(--ink); }
+.linkbtn { background: none; border: 0; padding: 0; font-weight: 500; font-size: 14px; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; color: var(--ink); }
+.btnstack { display: grid; gap: 10px; }
+.sticky { position: fixed; left: 0; right: 0; bottom: calc(62px + env(safe-area-inset-bottom, 0px)); padding: 16px var(--gutter) 12px;
+          background: linear-gradient(to bottom, transparent, var(--bg) 30%); z-index: 4; }
+.sticky > div { max-width: 520px; margin: 0 auto; }
+.notabs .sticky { bottom: 0; padding-bottom: calc(16px + env(safe-area-inset-bottom, 0px)); }
+.under { text-align: center; font-size: 13px; color: var(--muted); margin: 10px 0 0; }
+
+/* ---------- quick questions (02, 03, 03b) ---------- */
+.stepbar { display: flex; justify-content: space-between; align-items: center; font-size: 14px; color: var(--muted); margin-top: 2px; }
+.stepbar .linkbtn { text-decoration: none; color: var(--muted); }
+.progress { height: 4px; background: var(--soft); border-radius: 4px; margin: 10px 0 18px; overflow: hidden; }
+.progress i { display: block; height: 100%; background: var(--ink); transition: width .25s; }
+.opt { display: flex; align-items: center; gap: 14px; width: 100%; text-align: left; background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+       padding: 15px 16px; margin: 10px 0; cursor: pointer; font-size: 15px; color: var(--ink); }
+.opt.on { border-color: var(--ink); box-shadow: inset 0 0 0 .5px var(--ink); font-weight: 600; }
+.opt .t { display: block; }
+.opt .s { display: block; font-size: 12.5px; font-weight: 400; color: var(--muted); margin-top: 1px; }
+.radio, .tick { width: 20px; height: 20px; flex: none; border: 1.5px solid #B9B3B7; border-radius: 50%; display: grid; place-items: center; }
+.tick { border-radius: 5px; }
+.on > .radio { border-color: var(--ink); }
+.on > .radio::after { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--ink); }
+.on > .tick { background: var(--ink); border-color: var(--ink); }
+.on > .tick::after { content: ""; width: 9px; height: 5px; border: 2px solid var(--card); border-top: 0; border-right: 0; transform: rotate(-45deg) translate(1px, -1px); }
+.field { display: block; margin: 14px 0; }
+.field > span { display: block; font-size: 13px; color: var(--muted); margin-bottom: 6px; }
+.input { width: 100%; min-height: 50px; border: 1px solid var(--line); border-radius: 12px; padding: 0 14px; font-size: 16px; background: var(--card); color: var(--ink); }
+.input:focus { outline: 0; border: 1.5px solid var(--ink); }
+textarea.input { min-height: 120px; padding: 12px 14px; resize: vertical; }
+.money { position: relative; }
+.money::before { content: "$"; position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--muted); }
+.money .input { padding-left: 28px; }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.seg { display: flex; gap: 4px; background: var(--soft); padding: 4px; border-radius: 99px; margin: 8px 0 4px; }
+.seg button { flex: 1; border: 0; background: none; border-radius: 99px; padding: 9px 4px; font-weight: 500; font-size: 13.5px; color: var(--muted); cursor: pointer; }
+.seg button.on { background: var(--card); color: var(--ink); font-weight: 600; box-shadow: 0 1px 2px rgba(0, 0, 0, .12); }
+.stepper { display: flex; align-items: center; gap: 16px; }
+.stepper button { width: 46px; height: 46px; border-radius: 50%; border: 1px solid var(--line); background: var(--card); font-size: 22px; cursor: pointer; color: var(--ink); }
+.stepper b { font: 400 30px var(--serif); min-width: 36px; text-align: center; }
+.kid { display: flex; gap: 10px; align-items: center; margin: 8px 0; }
+.kid select { flex: 1; }
+.x { border: 0; background: none; color: var(--muted); text-decoration: underline; cursor: pointer; font-size: 13px; padding: 4px; }
+.qside { display: none; }
+.qbar .backbtn { display: none; }
+
+/* ---------- program detail (05) ---------- */
+.triad { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.triad small { display: block; color: var(--muted); font-size: 12.5px; margin-bottom: 2px; }
+.triad b { font-size: 14.5px; font-weight: 600; }
+.reason { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 0; border-bottom: 1px solid var(--line); font-size: 14.5px; }
+.reason:last-child { border-bottom: 0; }
+.steps { list-style: none; padding: 0; margin: 0; counter-reset: s; }
+.steps li { counter-increment: s; display: flex; gap: 14px; padding: 9px 0; font-size: 14.5px; }
+.steps li::before { content: counter(s); flex: none; width: 26px; height: 26px; border-radius: 50%; background: var(--soft); display: grid; place-items: center; font-weight: 600; font-size: 12.5px; }
+.steps b { display: block; font-weight: 600; }
+.steps .small { display: block; }
+.notes { margin: 0; padding-left: 18px; color: var(--muted); font-size: 14px; }
+.notes li { margin: 6px 0; }
+.src { display: block; font-size: 12.5px; color: var(--muted); overflow-wrap: anywhere; margin: 4px 0; }
+
+/* ---------- applying (07, 09, 10) ---------- */
+.flow { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--muted); margin: 4px 0 12px; flex-wrap: wrap; }
+.flow span { display: inline-flex; align-items: center; gap: 6px; }
+.flow i { font-style: normal; width: 22px; height: 22px; border-radius: 50%; background: var(--soft); display: grid; place-items: center; font-size: 12px; font-weight: 600; color: var(--ink); }
+.flow .on { color: var(--ink); font-weight: 600; }
+.flow .on i { background: var(--ink); color: var(--card); }
+.flow em { width: 14px; height: 1px; background: var(--line); }
+.docs { list-style: none; padding: 0; margin: 0; counter-reset: d; }
+.docs li { counter-increment: d; display: flex; gap: 14px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+.docs li:last-child { border-bottom: 0; }
+.docs li::before { content: counter(d); flex: none; width: 28px; height: 28px; border-radius: 8px; background: var(--soft); display: grid; place-items: center; font-weight: 600; font-size: 13px; }
+.docs b { display: block; font-weight: 600; }
+.docs span { font-size: 13px; color: var(--muted); }
+.agent { font-size: 15px; }
+.agent .who { display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; color: var(--muted); margin-bottom: 6px; }
+.agent .who::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--dot); }
+.confirm { background: var(--soft); border-radius: 14px; padding: 14px 16px; margin-top: 12px; }
+.confirm .amt { font-size: 19px; font-weight: 600; margin: 0 0 4px; }
+.confirm .row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
+.qa-head { display: flex; justify-content: space-between; align-items: center; padding: 16px 0 6px; font-weight: 600; font-size: 15px; }
+.qa-head .linkbtn { text-decoration: none; font-weight: 500; font-size: 13.5px; color: var(--muted); }
+.qa { display: grid; grid-template-columns: minmax(0, 120px) minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 6px 0; font-size: 14px; }
+.qa span:first-child { color: var(--muted); }
+.qa + .qa-head { border-top: 1px solid var(--line); margin-top: 10px; }
+.hl { background: var(--warn-bg); color: var(--warn); border-radius: 99px; padding: 2px 10px; font-weight: 500; justify-self: start; }
+.copy { border: 1px solid var(--line); background: var(--bg); border-radius: 99px; padding: 4px 11px; font-weight: 500; font-size: 12.5px; cursor: pointer; color: var(--ink); }
+
+/* ---------- my applications (11, 12) ---------- */
+.trow { display: flex; justify-content: space-between; align-items: center; gap: 12px; width: 100%; padding: 14px 0; border: 0; border-bottom: 1px solid var(--line);
+        background: none; text-align: left; cursor: pointer; color: var(--ink); text-decoration: none; font-size: 14.5px; }
+.trow:last-child { border-bottom: 0; }
+.trow b { display: block; font-weight: 600; }
+.trow .small { display: block; }
+.callout { display: flex; justify-content: space-between; align-items: center; gap: 14px; }
+.callout b { display: block; font-weight: 600; font-size: 15px; }
+.callout p { margin: 2px 0 0; font-size: 13.5px; color: var(--muted); }
+.due { color: var(--warn); font-size: 13.5px; font-weight: 500; }
+.date { display: flex; gap: 16px; align-items: center; padding: 13px 0; border-bottom: 1px solid var(--line); font-size: 14.5px; }
+.date:last-child { border-bottom: 0; }
+.date .d { text-align: center; min-width: 34px; line-height: 1.1; }
+.date .d small { display: block; font-size: 10.5px; font-weight: 600; letter-spacing: .04em; }
+.date .d b { font-size: 19px; }
+.date.soon .d { color: var(--warn); }
+
+/* ---------- help, settings (13, 15) ---------- */
+.qrow { border-bottom: 1px solid var(--line); }
+.qrow:last-child { border-bottom: 0; }
+.qrow summary { list-style: none; display: flex; justify-content: space-between; gap: 12px; padding: 15px 0; cursor: pointer; font-size: 14.5px; }
+.qrow summary::-webkit-details-marker { display: none; }
+.qrow summary::after { content: "›"; font-size: 18px; line-height: 1; transition: transform .2s; }
+.qrow[open] summary::after { transform: rotate(90deg); }
+.qrow p { margin: 0 0 14px; color: var(--muted); font-size: 14px; }
+.setrow { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 0; border-bottom: 1px solid var(--line); font-size: 14.5px; font-weight: 500; }
+.setrow:last-child { border-bottom: 0; }
+.setrow small { display: block; font-weight: 400; color: var(--muted); font-size: 12.5px; }
+button.setrow { width: 100%; background: none; border-left: 0; border-right: 0; border-top: 0; cursor: pointer; text-align: left; color: var(--ink); }
+.check { font-size: 16px; }
+.switch { width: 48px; height: 28px; border-radius: 99px; border: 0; background: #C9C4C8; position: relative; cursor: pointer; flex: none; }
+.switch::after { content: ""; position: absolute; top: 3px; left: 3px; width: 22px; height: 22px; border-radius: 50%; background: #FFFFFF; transition: left .2s; }
+.switch.on { background: var(--plum); }
+.switch.on::after { left: 23px; background: var(--on-plum); }
+.codebox { font-family: ui-monospace, monospace; font-size: 12.5px; background: var(--soft); padding: 10px 12px; border-radius: 10px; overflow-wrap: anywhere; }
+.upload { display: block; border: 1.5px dashed var(--line); border-radius: 18px; padding: 24px; text-align: center; background: var(--card); cursor: pointer; }
+.loading { display: flex; gap: 10px; align-items: center; color: var(--muted); }
+.toast { position: fixed; top: 16px; left: 50%; transform: translateX(-50%); background: var(--ink); color: var(--card); padding: 10px 18px; border-radius: 99px; font-size: 14px; z-index: 20; }
+
+/* ---------- start (01, D01) ---------- */
+.startpage { background: var(--pink); }
+.startpage, .band { --muted: light-dark(#57434E, #E6D2DE); }   /* keeps small text readable on pink */
+.startpage .wrap { padding-bottom: 40px; }
+/* the agent filling a form (assets/demo.js) */
+.demo { min-height: 318px; transition: opacity .4s; }
+.demo.fade { opacity: 0; }
+.dhead { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; }
+.dstatus { transition: background .3s, color .3s; }
+.dstatus.ok { background: var(--good-bg); color: var(--good); }
+.drow { margin-top: 12px; }
+.dlab { font-size: 12.5px; color: var(--muted); margin-bottom: 5px; }
+.dfield { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 42px; border: 1px solid var(--line);
+          border-radius: 10px; padding: 0 10px 0 12px; font-size: 14px; background: var(--card); transition: border-color .2s, box-shadow .2s; }
+.dfield.on { border-color: var(--ink); box-shadow: inset 0 0 0 .5px var(--ink); }
+.dval { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.dfield.on .dval::after { content: ""; display: inline-block; width: 1.5px; height: 1.05em; margin-left: 1px; vertical-align: -2px; background: var(--ink); animation: caret 1s steps(1) infinite; }
+.dtag { font-size: 11.5px; font-weight: 500; border-radius: 99px; padding: 2px 8px; background: var(--pink); color: var(--pink-ink); white-space: nowrap; opacity: 0; transform: scale(.85); transition: opacity .25s, transform .25s; }
+.dtag.on { opacity: 1; transform: none; }
+.dfoot { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--muted); margin-top: 14px; }
+.dfoot::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--dot); animation: pulse 1.2s ease-in-out infinite; flex: none; }
+.dfoot.done::before { background: var(--good); animation: none; }
+.democap { font-size: 12.5px; color: var(--muted); margin: 8px 2px 0; }
+@keyframes caret { 50% { opacity: 0; } }
+@keyframes pulse { 50% { opacity: .3; } }
+.split { display: grid; grid-template-areas: "text" "demo" "act"; gap: 6px; }
+.s-text { grid-area: text; } .s-demo { grid-area: demo; } .s-act { grid-area: act; margin-top: 14px; }
+.startfoot { font-size: 13px; color: var(--muted); text-align: center; margin: 14px 0 0; }
+.startfoot .linkbtn { font-size: 13px; color: var(--muted); }
+
+/* ---------- bottom tabs (phone) ---------- */
+.tabs { position: fixed; left: 0; right: 0; bottom: 0; display: flex; justify-content: space-around; background: var(--card); border-top: 1px solid var(--line);
+        padding: 10px 6px calc(12px + env(safe-area-inset-bottom, 0px)); z-index: 5; }
+.tabs a, .tabs button { background: none; border: 0; font-size: 13.5px; color: var(--muted); padding: 6px 4px; cursor: pointer; text-decoration: none; }
+.tabs .on { color: var(--ink); font-weight: 600; }
+
+/* ---------- laptop (D01–D05) ---------- */
+@media (min-width: 900px) {
+  .tabs { display: none; }
+  .navlinks { display: flex; }
+  .sticky { bottom: 0; }
+  .wrap { padding-bottom: 130px; }
+  .top { padding: 18px 0; }
+  .grid4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; align-items: start; }
+  .grid4 .card { margin: 0; height: 100%; }
+  .grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; align-items: start; }
+  .grid3 .card { margin: 0; }
+  .band { background: var(--pink); padding-bottom: 46px; }
+  .band .title { font-size: 46px; max-width: 700px; }
+  .sheet { background: var(--bg); border-radius: 28px 28px 0 0; margin-top: -24px; padding-top: 28px; }
+  .startpage .split { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); grid-template-areas: "text demo" "act demo"; column-gap: 72px; row-gap: 0;
+                      align-content: center; align-items: end; min-height: calc(100vh - 130px); }
+  .s-act { align-self: start; margin-top: 8px; }
+  .startpage .split .btnrow { display: flex; gap: 18px; align-items: center; }
+  .startpage .split .btnrow .btn { width: auto; }
+  .startpage .startfoot { text-align: left; margin: 0; }
+  .qpage .wrap { max-width: 1240px; }
+  .qgrid { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 48px; }
+  .qmain { max-width: 520px; margin: 0 auto; width: 100%; }
+  .qside { display: block; background: var(--soft); border-radius: 18px; padding: 22px; align-self: start; margin-top: 54px; font-size: 13.5px; color: var(--muted); }
+  .qside h4 { margin: 0 0 12px; font-size: 15px; color: var(--ink); }
+  .qbar > div { max-width: 1240px; display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+  .qbar .backbtn { display: flex; width: auto; min-width: 124px; }
+  .qbar .main { width: auto; min-width: 180px; }
+  .qbar > div > div { flex: none !important; margin: 0 !important; text-align: right; }
+  .qbar .main { margin-left: auto; }
+  .qside b { display: block; color: var(--ink); margin-top: 12px; font-size: 13.5px; }
+}
+@media (prefers-reduced-motion: reduce) { .app * { transition: none !important; } }
+
+:root[data-theme=dark] .app:not(.scheme-light){color-scheme:dark}
+:root[data-theme=light] .app:not(.scheme-dark){color-scheme:light}
+.prev{font-size:12.5px;color:var(--muted);text-align:center;padding:8px 16px 0;margin:0}
 </style>
-<div id="app"></div>
+<div id="app" class="app"></div>
 <script>
-var PREVIEW_DATA = {"rules":{"meta":{"state":"MA","rules_version":"2026-12-01","notes":"Built for a guided helper. Results are estimates shown as ranges. The agency decides.\n"},"fpl":{"year":2026,"base_annual":15960,"per_extra_person_annual":5680,"valid_from":"2026-01-15","valid_until":"2027-02-28","verification":"user_provided","sources":["https://www.mass.gov/doc/2026-masshealth-income-standards-and-federal-poverty-guidelines-0/download"]},"programs":{"snap":{"name_code":"snap","fiscal_year":"FY2027","valid_from":"2026-10-01","valid_until":"2027-09-30","verification":"user_provided","gross_limit_pct_fpl":200,"earned_income_deduction_pct":20,"benefit_reduction_pct":30,"min_benefit_small_household":25,"min_benefit_max_size":2,"shelter_cap":769,"shelter_excess_pct":50,"max_benefit":{"1":306,"2":562,"3":808,"4":1023,"5":1217,"6":1463,"7":1616,"8":1841},"standard_deduction":{"1":217,"2":217,"3":217,"4":229,"5":268,"6":308},"needs_verify":["earned_income_deduction_pct","shelter_cap"],"sources":["https://www.fns.usda.gov/snap/allotment/cola","https://www.mass.gov/snap-benefits-formerly-food-stamps"],"apply_url":"https://dtaconnect.eohhs.mass.gov/"},"wic":{"name_code":"wic","valid_from":"2026-07-01","valid_until":"2027-06-30","verification":"user_provided","income_limit_pct_fpl":185,"child_under_age":5,"adjunctive_programs":["snap","masshealth","tafdc"],"count_unborn":true,"sources":["https://www.mass.gov/orgs/women-infants-children-nutrition-program"]},"masshealth":{"name_code":"masshealth","valid_from":"2026-03-01","valid_until":"2027-02-28","verification":"checked","disregard_pct_fpl":5,"count_unborn":true,"parent_limit_pct_fpl":133,"pregnant_limit_pct_fpl":200,"child_standard_limit_pct_fpl":150,"child_family_assistance_limit_pct_fpl":300,"infant_limit_pct_fpl":200,"connectorcare_limit_pct_fpl":500,"needs_verify":["infant_limit_pct_fpl","connectorcare_limit_pct_fpl"],"sources":["https://www.mass.gov/doc/2026-masshealth-income-standards-and-federal-poverty-guidelines-0/download"],"apply_url":"https://www.mahealthconnector.org/"},"childcare":{"name_code":"childcare","fiscal_year":"FY2027","valid_from":"2026-10-01","valid_until":"2027-09-30","verification":"checked","child_under_age":13,"eligible_pct_smi":85,"priority_pct_smi":50,"qualifying_activities":["working","school","training"],"limit_85_monthly":{"2":8273,"3":10219,"4":12166,"5":14112,"6":16059,"7":16424,"8":16789,"9":17153,"10":17518,"11":17883,"12":18248},"needs_verify":["limit_85_monthly sizes 7-12 (column labels were garbled in the PDF; inferred from the pattern)"],"sources":["https://www.mass.gov/doc/fy27-smi-chart/download","https://www.mass.gov/how-to/apply-for-funds-to-help-pay-for-child-care"],"apply_url":"https://childcare.mass.gov/families/login"},"eitc_federal":{"name_code":"eitc_federal","tax_year":2026,"valid_from":"2026-01-01","valid_until":"2027-10-15","verification":"user_provided","qualifying_child_max_age":18,"max_children_counted":3,"investment_income_limit":12200,"max_credit":{"0":664,"1":4427,"2":7316,"3":8231},"phase_in_pct":{"0":7.65,"1":34,"2":40,"3":45},"phaseout_start":{"single":23890,"married":31160},"phaseout_end_single":{"1":51593,"2":58629,"3":62974},"married_end_addition":7270,"needs_verify":["phase_in_pct (statutory rates; earned-income amounts derived as max / rate)","childless thresholds (not provided; no estimate computed)"],"sources":["https://www.irs.gov/credits-deductions/individuals/earned-income-tax-credit-eitc"]},"ma_eitc":{"name_code":"ma_eitc","tax_year":2026,"valid_from":"2026-01-01","valid_until":"2027-10-15","verification":"user_provided","pct_of_federal":40,"sources":["https://www.mass.gov/topics/taxes"]},"ma_cftc":{"name_code":"ma_cftc","tax_year":2026,"valid_from":"2026-01-01","valid_until":"2027-10-15","verification":"user_provided","per_child":440,"child_under_age":13,"sources":["https://www.mass.gov/topics/taxes"]},"heating":{"name_code":"heating","fiscal_year":"FY2027","valid_from":"2026-10-01","valid_until":"2027-09-30","verification":"checked","pct_smi":60,"season":{"start":"11-01","end":"04-30","application_opens":"10-01"},"limit_annual":{"1":53585,"2":70073,"3":86561,"4":103049,"5":119536,"6":136024,"7":139116,"8":142207,"9":145299,"10":148390},"sources":["https://www.mass.gov/info-details/learn-about-home-energy-assistance-heap","https://www.mass.gov/how-to/apply-for-home-heating-and-energy-assistance"],"apply_url":"https://toapply.org/MassLIHEAP"}},"job_benefits":{"dependent_care_fsa":{"verification":"needs_verify","note_code":"dcfsa_pay_child_care_pretax"}}},"programs":{"childcare":{"id":"childcare","name":"Child care help","agency":"Child Care Financial Assistance \u00b7 Department of Early Education and Care","blurb":"Helps pay a licensed provider for daycare or after-school care.","you_get":"Pays your provider","you_get_sub":"Parent fee may apply","your_time":"~15 min","apply_by":"Anytime (waitlist)","wait":"Waitlist","still_do":"Keep your info up to date","group":"monthly","site_name":"MyChildCareMA","site_url":"https://childcare.mass.gov/families/login","documents":["Photo ID","Proof of income: recent pay stubs. Cash or tips: a signed note from whoever pays you, or your own written estimate","Your work or school schedule","Each child's birth certificate or other proof of age","Proof of where you live (a bill or lease)"],"site_steps":["Make a MyMassGov account. You'll need an email address.","Sign in to MyChildCareMA and start a family application.","Add the people in your household.","Add your job or school and your income.","Add your children and the care you need.","Upload photos of your documents.","Review and submit."],"after":["The state may call to check your details.","You join the statewide waitlist. When a spot opens, they contact you.","Update your info if your job, pay or address changes, so you keep your place."],"prefill":["household","kids","income","pay_type","activity","child_care_cost"],"phone":"Call 2-1-1 and ask for child care help"},"snap":{"id":"snap","name":"SNAP","agency":"Department of Transitional Assistance (DTA)","blurb":"Monthly money for groceries on an EBT card.","you_get":"Food money","you_get_sub":"On an EBT card","your_time":"~10 min","apply_by":"No due date","wait":"Up to 30 days","still_do":"Phone interview","group":"monthly","site_name":"DTA Connect","site_url":"https://dtaconnect.eohhs.mass.gov/","documents":["Photo ID","Proof of income for the last 4 weeks. Cash or tips: a signed note or your own written estimate","Rent or mortgage and utility bills (these can raise your amount)","What you pay for child care, if anything"],"site_steps":["Go to DTA Connect and choose to apply for SNAP. You can start without uploading anything.","Answer the household questions: who lives with you and who buys food together.","Enter your income, rent and utilities, and child care costs.","Submit. Even just your name, address and signature saves your start date.","Upload documents from the DTA Connect app, or send them later."],"after":["DTA calls you for a short interview. If you miss it, call DTA to reschedule.","They decide within 30 days, or faster if your income is very low.","Your EBT card comes in the mail."],"prefill":["household","income","pay_type","rent","child_care_cost"],"phone":"DTA Assistance Line: 877-382-2363"},"wic":{"id":"wic","name":"WIC","agency":"Women, Infants and Children Nutrition Program","blurb":"Food, formula and check-ups for you and your kids under 5.","you_get":"Food package","you_get_sub":"On a WIC card","your_time":"~10 min","apply_by":"No due date","wait":"About a week","still_do":"Clinic visit","group":"monthly","site_name":"Massachusetts WIC","site_url":"https://www.mass.gov/orgs/women-infants-children-nutrition-program","documents":["ID for you and each child","Proof of where you live","Proof of income, or your SNAP or MassHealth card or letter"],"site_steps":["Open the Massachusetts WIC page and find your local WIC office, or fill in the interest form.","WIC contacts you to set up a visit.","Bring your documents and your kids to the visit."],"after":["Your WIC card is loaded at the visit.","You'll have check-ins every few months."],"prefill":["household","kids","pregnant","income","current_benefits"],"phone":"WIC: 800-942-1007"},"masshealth":{"id":"masshealth","name":"MassHealth","agency":"Massachusetts health coverage","blurb":"Free or low-cost health insurance for you and your kids.","you_get":"Health coverage","you_get_sub":"Doctor, dental, prescriptions","your_time":"~20 min","apply_by":"Anytime","wait":"Varies","still_do":"Send proof if asked","group":"monthly","site_name":"Massachusetts Health Connector","site_url":"https://www.mahealthconnector.org/","documents":["Social Security numbers for people who have them","Proof of income","Immigration documents, if they apply to you"],"site_steps":["On the Health Connector site, make an account and start an application for health coverage.","Add the people in your household and who you file taxes with.","Enter your income.","Answer the questions about current coverage and submit."],"after":["You'll get a letter saying what you qualify for.","If they ask for proof, send it by the date on the letter."],"prefill":["household","kids","pregnant","income"],"phone":"MassHealth: 800-841-2900"},"heating":{"id":"heating","name":"Heating help","agency":"Home Energy Assistance Program (HEAP)","blurb":"Help with winter heating bills, paid to your fuel company.","you_get":"Paid to your fuel co.","you_get_sub":"Season Nov 1 \u2013 Apr 30","your_time":"~5 min","apply_by":"Apr 30","wait":"A few weeks","still_do":"Intake appointment the first time","group":"monthly","site_name":"HEAP application","site_url":"https://toapply.org/MassLIHEAP","documents":["Photo ID","A list of everyone in your household","Your heating bill (company name and account number)","Your lease or mortgage statement","Proof of income for the last 30 days"],"site_steps":["Open the HEAP application, or find your local agency with the Service Provider Locator.","Enter your household, income and heating company.","First time? Your agency sets up an intake appointment."],"after":["Payments go straight to your heating company.","Apply again every year."],"prefill":["household","income","rent"],"phone":"Cold Relief Heatline: 800-632-8175"},"eitc_federal":{"id":"eitc_federal","name":"Federal tax refund (EITC)","agency":"IRS \u00b7 Earned Income Tax Credit","blurb":"A refund for working families when you file taxes, even if you owe nothing.","you_get":"Tax refund","you_get_sub":"Once a year","your_time":"~1 hr with a tax helper","apply_by":"Tax day (mid-April)","wait":"About 3 weeks after filing","still_do":"File your taxes","group":"tax","site_name":"IRS: Earned Income Tax Credit","site_url":"https://www.irs.gov/credits-deductions/individuals/earned-income-tax-credit-eitc","documents":["Photo ID","Social Security cards for you and your kids","W-2s, 1099s, or your own record of cash and tips"],"site_steps":["Find a free tax site (VITA) or file online for free.","Bring your documents. The helper adds the credit for you."],"after":["Free tax help: call 2-1-1 or search \"VITA Massachusetts\" for a free tax site near you. They file your return for free."],"prefill":["household","kids","income"],"phone":"2-1-1"},"ma_eitc":{"id":"ma_eitc","name":"Massachusetts tax refund","agency":"Massachusetts Earned Income Tax Credit","blurb":"Massachusetts adds 40% of your federal credit when you file a state return.","you_get":"Tax refund","you_get_sub":"Once a year","your_time":"Same visit as your federal taxes","apply_by":"Tax day (mid-April)","wait":"A few weeks","still_do":"File a Massachusetts return","group":"tax","site_name":"Massachusetts taxes","site_url":"https://www.mass.gov/topics/taxes","documents":["Same documents as your federal return"],"site_steps":["File your Massachusetts return at the same time as your federal one."],"after":["Free tax help: call 2-1-1 or search \"VITA Massachusetts\" for a free tax site near you. They file your return for free."],"prefill":["household","kids","income"],"phone":"2-1-1"},"ma_cftc":{"id":"ma_cftc","name":"Massachusetts child credit","agency":"Child and Family Tax Credit","blurb":"Money for each child under 13 when you file a Massachusetts return. No income needed.","you_get":"Tax refund","you_get_sub":"Once a year","your_time":"Same visit as your taxes","apply_by":"Tax day (mid-April)","wait":"A few weeks","still_do":"File a Massachusetts return","group":"tax","site_name":"Massachusetts taxes","site_url":"https://www.mass.gov/topics/taxes","documents":["Your kids' Social Security numbers or ITINs","Proof of their ages"],"site_steps":["File a Massachusetts return, even if you had no income, and list your kids."],"after":["Free tax help: call 2-1-1 or search \"VITA Massachusetts\" for a free tax site near you. They file your return for free."],"prefill":["household","kids"],"phone":"2-1-1"}},"order":["childcare","snap","wic","masshealth","heating","eitc_federal","ma_eitc","ma_cftc"],"track":[["not_started","Not started"],["started","Started"],["submitted","Submitted"],["need_more_info","Need more info"],["in_person","In-person visit"],["on_waitlist","On waitlist"],["approved","Approved"],["not_approved","Not approved"]],"notes":{"immigration_snap_kids_may_qualify":"If some people in your home aren't citizens, your kids may still qualify. You don't have to give your own status to apply for them.","immigration_wic_no_status_check":"WIC doesn't ask about immigration status.","immigration_masshealth_kids_and_pregnancy_covered":"Kids and pregnant people can often get some coverage whatever their status. MassHealth can tell you more.","immigration_childcare_childs_status":"For child care help, your child's status is what counts.","immigration_eitc_needs_ssn":"The federal credit needs a Social Security number that's valid for work. A free tax helper can tell you what applies to you.","immigration_heating_ask_agency":"Ask your local agency what papers they need.","shelter_cost_unknown_range_wider":"Add your rent and utilities to narrow this down. Higher housing costs mean more food money.","child_care_cost_can_raise_benefit":"What you pay for child care can raise this amount.","snap_also_qualifies_wic":"Once you get SNAP, you qualify for WIC on income automatically.","connectorcare_may_help_parent":"If you're over the MassHealth limit, the Health Connector may have low-cost plans for you.","cc_dta_or_dcf_referral_path":"If you get TAFDC (cash help) or work with DCF, you may get child care another way. Ask your caseworker.","cc_priority_group":"Your income puts you in a priority group, which can mean a shorter wait.","cc_waitlist":"There's a waitlist. You sign up now and they contact you when a spot opens.","cc_also_use_dcfsa":"Your job's dependent care account can cover costs while you wait.","eitc_assumed_single_or_hoh":"We assumed you file as single or head of household.","heating_season":"Heating season is November 1 to April 30. Apply every year.","heating_renters_qualify":"Renters can apply too, even if heat is included in your rent.","cftc_no_income_needed_file_ma_return":"You don't need income to get it. You do need to file a Massachusetts tax return."},"job_hints":{"dcfsa_pay_child_care_pretax":["Dependent care account","Set aside money from your paycheck before taxes to pay for child care. Ask your employer to sign you up."]},"labels":{"pay":{"one_job":"A paycheck from one job","more_jobs":"More than one job","cash_tips":"Cash or tips","not_sure":"I'm not sure / it varies"},"act":{"working":"Working","school":"In school","training":"In job training","looking":"Looking for work","none":"None of these right now"},"cur":{"snap":"SNAP (food money)","wic":"WIC","masshealth":"MassHealth","childcare":"Child care help","heating":"Heating help","tafdc":"TAFDC (cash help)"},"job":{"dependent_care_fsa":"Dependent care account (FSA)","health_insurance":"Health insurance","none":"None / not sure"}},"lists":{"pay":[["one_job","A paycheck from one job"],["more_jobs","More than one job"],["cash_tips","Cash or tips"],["not_sure","I'm not sure / it varies"]],"act":[["working","Working"],["school","In school"],["training","In job training"],["looking","Looking for work"],["none","None of these right now"]],"cur":[["snap","SNAP (food money)"],["wic","WIC"],["masshealth","MassHealth"],["childcare","Child care help"],["heating","Heating help"],["tafdc","TAFDC (cash help)"]],"job":[["dependent_care_fsa","Dependent care account (FSA)"],["health_insurance","Health insurance"],["none","None / not sure"]]}};
+var PREVIEW_DATA = {"rules":{"meta":{"state":"MA","rules_version":"2026-12-01","notes":"Built for a guided helper. Results are estimates shown as ranges. The agency decides.\n"},"fpl":{"year":2026,"base_annual":15960,"per_extra_person_annual":5680,"valid_from":"2026-01-15","valid_until":"2027-02-28","verification":"user_provided","sources":["https://www.mass.gov/doc/2026-masshealth-income-standards-and-federal-poverty-guidelines-0/download"]},"programs":{"snap":{"name_code":"snap","fiscal_year":"FY2027","valid_from":"2026-10-01","valid_until":"2027-09-30","verification":"user_provided","gross_limit_pct_fpl":200,"earned_income_deduction_pct":20,"benefit_reduction_pct":30,"min_benefit_small_household":25,"min_benefit_max_size":2,"shelter_cap":769,"shelter_excess_pct":50,"max_benefit":{"1":306,"2":562,"3":808,"4":1023,"5":1217,"6":1463,"7":1616,"8":1841},"standard_deduction":{"1":217,"2":217,"3":217,"4":229,"5":268,"6":308},"needs_verify":["earned_income_deduction_pct","shelter_cap"],"sources":["https://www.fns.usda.gov/snap/allotment/cola","https://www.mass.gov/snap-benefits-formerly-food-stamps"],"apply_url":"https://dtaconnect.eohhs.mass.gov/"},"wic":{"name_code":"wic","valid_from":"2026-07-01","valid_until":"2027-06-30","verification":"user_provided","income_limit_pct_fpl":185,"child_under_age":5,"adjunctive_programs":["snap","masshealth","tafdc"],"count_unborn":true,"sources":["https://www.mass.gov/orgs/women-infants-children-nutrition-program"]},"masshealth":{"name_code":"masshealth","valid_from":"2026-03-01","valid_until":"2027-02-28","verification":"checked","disregard_pct_fpl":5,"count_unborn":true,"parent_limit_pct_fpl":133,"pregnant_limit_pct_fpl":200,"child_standard_limit_pct_fpl":150,"child_family_assistance_limit_pct_fpl":300,"infant_limit_pct_fpl":200,"connectorcare_limit_pct_fpl":500,"needs_verify":["infant_limit_pct_fpl","connectorcare_limit_pct_fpl"],"sources":["https://www.mass.gov/doc/2026-masshealth-income-standards-and-federal-poverty-guidelines-0/download"],"apply_url":"https://www.mahealthconnector.org/"},"childcare":{"name_code":"childcare","fiscal_year":"FY2027","valid_from":"2026-10-01","valid_until":"2027-09-30","verification":"checked","child_under_age":13,"eligible_pct_smi":85,"priority_pct_smi":50,"qualifying_activities":["working","school","training"],"limit_85_monthly":{"2":8273,"3":10219,"4":12166,"5":14112,"6":16059,"7":16424,"8":16789,"9":17153,"10":17518,"11":17883,"12":18248},"needs_verify":["limit_85_monthly sizes 7-12 (column labels were garbled in the PDF; inferred from the pattern)"],"sources":["https://www.mass.gov/doc/fy27-smi-chart/download","https://www.mass.gov/how-to/apply-for-funds-to-help-pay-for-child-care"],"apply_url":"https://childcare.mass.gov/families/login"},"eitc_federal":{"name_code":"eitc_federal","tax_year":2026,"valid_from":"2026-01-01","valid_until":"2027-10-15","verification":"user_provided","qualifying_child_max_age":18,"max_children_counted":3,"investment_income_limit":12200,"max_credit":{"0":664,"1":4427,"2":7316,"3":8231},"phase_in_pct":{"0":7.65,"1":34,"2":40,"3":45},"phaseout_start":{"single":23890,"married":31160},"phaseout_end_single":{"1":51593,"2":58629,"3":62974},"married_end_addition":7270,"needs_verify":["phase_in_pct (statutory rates; earned-income amounts derived as max / rate)","childless thresholds (not provided; no estimate computed)"],"sources":["https://www.irs.gov/credits-deductions/individuals/earned-income-tax-credit-eitc"]},"ma_eitc":{"name_code":"ma_eitc","tax_year":2026,"valid_from":"2026-01-01","valid_until":"2027-10-15","verification":"user_provided","pct_of_federal":40,"sources":["https://www.mass.gov/topics/taxes"]},"ma_cftc":{"name_code":"ma_cftc","tax_year":2026,"valid_from":"2026-01-01","valid_until":"2027-10-15","verification":"user_provided","per_child":440,"child_under_age":13,"sources":["https://www.mass.gov/topics/taxes"]},"heating":{"name_code":"heating","fiscal_year":"FY2027","valid_from":"2026-10-01","valid_until":"2027-09-30","verification":"checked","pct_smi":60,"season":{"start":"11-01","end":"04-30","application_opens":"10-01"},"limit_annual":{"1":53585,"2":70073,"3":86561,"4":103049,"5":119536,"6":136024,"7":139116,"8":142207,"9":145299,"10":148390},"sources":["https://www.mass.gov/info-details/learn-about-home-energy-assistance-heap","https://www.mass.gov/how-to/apply-for-home-heating-and-energy-assistance"],"apply_url":"https://toapply.org/MassLIHEAP"}},"job_benefits":{"dependent_care_fsa":{"verification":"needs_verify","note_code":"dcfsa_pay_child_care_pretax"}}},"programs":{"childcare":{"id":"childcare","name":"Child care help","agency":"Child Care Financial Assistance \u00b7 Department of Early Education and Care","blurb":"Helps pay a licensed provider for daycare or after-school care.","you_get":"Pays your provider","you_get_sub":"Parent fee may apply","your_time":"~15 min","apply_by":"Anytime (waitlist)","wait":"Waitlist","still_do":"Keep your info up to date","group":"monthly","site_name":"MyChildCareMA","site_url":"https://childcare.mass.gov/families/login","documents":[["Photo ID","A driver's license, state ID or passport"],["Proof of income","Recent pay stubs. Cash or tips: a signed note from whoever pays you, or your own written estimate"],["Your work or school schedule","From your job, school or training program"],["Each child's birth certificate","Or another proof of their age"],["Proof of where you live","A bill or your lease"]],"site_steps":["Make a MyMassGov account. You'll need an email address.","Sign in to MyChildCareMA and start a family application.","Add the people in your household.","Add your job or school and your income.","Add your children and the care you need.","Upload photos of your documents.","Review and submit."],"after":["The state may call to check your details.","You join the statewide waitlist. When a spot opens, they contact you.","Update your info if your job, pay or address changes, so you keep your place."],"prefill":["household","kids","income","pay_type","activity","child_care_cost"],"phone":"Call 2-1-1 and ask for child care help","estimate_note":"Estimate","while_you_wait":"Update MyChildCareMA if your hours or income change, so you keep your place on the list."},"snap":{"id":"snap","name":"SNAP","agency":"Department of Transitional Assistance (DTA)","blurb":"Monthly money for groceries on an EBT card.","you_get":"Food money","you_get_sub":"On an EBT card","your_time":"~10 min","apply_by":"No due date","wait":"Up to 30 days","still_do":"Phone interview","group":"monthly","site_name":"DTA Connect","site_url":"https://dtaconnect.eohhs.mass.gov/","documents":[["Photo ID","A driver's license, state ID or passport"],["Proof of income","The last 4 weeks. Cash or tips: a signed note or your own written estimate"],["Rent and utility bills","These can raise your amount"],["What you pay for child care","If you pay for any"]],"site_steps":["Go to DTA Connect and choose to apply for SNAP. You can start without uploading anything.","Answer the household questions: who lives with you and who buys food together.","Enter your income, rent and utilities, and child care costs.","Submit. Even just your name, address and signature saves your start date.","Upload documents from the DTA Connect app, or send them later."],"after":["DTA calls you for a short interview. If you miss it, call DTA to reschedule.","They decide within 30 days, or faster if your income is very low.","Your EBT card comes in the mail."],"prefill":["household","income","pay_type","rent","child_care_cost"],"phone":"DTA Assistance Line: 877-382-2363","estimate_note":"Estimate \u00b7 DTA decides the final amount","while_you_wait":"DTA will call you for a short interview. Keep your phone close, and call them if you miss it."},"wic":{"id":"wic","name":"WIC","agency":"Women, Infants and Children Nutrition Program","blurb":"Food, formula and check-ups for you and your kids under 5.","you_get":"Food package","you_get_sub":"On a WIC card","your_time":"~10 min","apply_by":"No due date","wait":"About a week","still_do":"Clinic visit","group":"monthly","site_name":"Massachusetts WIC","site_url":"https://www.mass.gov/orgs/women-infants-children-nutrition-program","documents":[["ID for you and each child","A birth certificate works for kids"],["Proof of where you live","A bill or your lease"],["Proof of income","Or your SNAP or MassHealth card or letter"]],"site_steps":["Open the Massachusetts WIC page and find your local WIC office, or fill in the interest form.","WIC contacts you to set up a visit.","Bring your documents and your kids to the visit."],"after":["Your WIC card is loaded at the visit.","You'll have check-ins every few months."],"prefill":["household","kids","pregnant","income","current_benefits"],"phone":"WIC: 800-942-1007","estimate_note":"Estimate","while_you_wait":"WIC will contact you to set up a visit. Bring your documents and your kids."},"masshealth":{"id":"masshealth","name":"MassHealth","agency":"Massachusetts health coverage","blurb":"Free or low-cost health insurance for you and your kids.","you_get":"Health coverage","you_get_sub":"Doctor, dental, prescriptions","your_time":"~20 min","apply_by":"Anytime","wait":"Varies","still_do":"Send proof if asked","group":"monthly","site_name":"Massachusetts Health Connector","site_url":"https://www.mahealthconnector.org/","documents":[["Social Security numbers","For the people who have them"],["Proof of income","Pay stubs, or a signed note for cash or tips"],["Immigration documents","Only if they apply to you"]],"site_steps":["On the Health Connector site, make an account and start an application for health coverage.","Add the people in your household and who you file taxes with.","Enter your income.","Answer the questions about current coverage and submit."],"after":["You'll get a letter saying what you qualify for.","If they ask for proof, send it by the date on the letter."],"prefill":["household","kids","pregnant","income"],"phone":"MassHealth: 800-841-2900","estimate_note":"Estimate","while_you_wait":"Watch your mail. If MassHealth asks for proof, send it by the date on the letter."},"heating":{"id":"heating","name":"Heating help","agency":"Home Energy Assistance Program (HEAP)","blurb":"Help with winter heating bills, paid to your fuel company.","you_get":"Paid to your fuel co.","you_get_sub":"Season Nov 1 \u2013 Apr 30","your_time":"~5 min","apply_by":"Apr 30","wait":"A few weeks","still_do":"Intake appointment the first time","group":"monthly","site_name":"HEAP application","site_url":"https://toapply.org/MassLIHEAP","documents":[["Photo ID","For the person applying"],["Everyone in your household","Names and birthdays"],["Your heating bill","The company name and account number"],["Your lease or mortgage statement","Shows where you live"],["Proof of income","The last 30 days"]],"site_steps":["Open the HEAP application, or find your local agency with the Service Provider Locator.","Enter your household, income and heating company.","First time? Your agency sets up an intake appointment."],"after":["Payments go straight to your heating company.","Apply again every year."],"prefill":["household","income","rent"],"phone":"Cold Relief Heatline: 800-632-8175","estimate_note":"Estimate","while_you_wait":"First time? Your local agency will set up an intake appointment."},"eitc_federal":{"id":"eitc_federal","name":"Federal tax refund (EITC)","agency":"IRS \u00b7 Earned Income Tax Credit","blurb":"A refund for working families when you file taxes, even if you owe nothing.","you_get":"Tax refund","you_get_sub":"Once a year","your_time":"~1 hr with a tax helper","apply_by":"Tax day (mid-April)","wait":"About 3 weeks after filing","still_do":"File your taxes","group":"tax","site_name":"IRS: Earned Income Tax Credit","site_url":"https://www.irs.gov/credits-deductions/individuals/earned-income-tax-credit-eitc","documents":[["Photo ID","For you, and your spouse if you file together"],["Social Security numbers","For you and your kids"],["Your income for the year","W-2s, 1099s, or your own record of cash and tips"]],"site_steps":["Find a free tax site (VITA) or file online for free.","Bring your documents. The helper adds the credit for you."],"after":["Free tax help: call 2-1-1 or search \"VITA Massachusetts\" for a free tax site near you. They file your return for free."],"prefill":["household","kids","income"],"phone":"2-1-1","estimate_note":"Estimate \u00b7 paid when you file","while_you_wait":"Refunds usually arrive a few weeks after you file."},"ma_eitc":{"id":"ma_eitc","name":"Massachusetts tax refund","agency":"Massachusetts Earned Income Tax Credit","blurb":"Massachusetts adds 40% of your federal credit when you file a state return.","you_get":"Tax refund","you_get_sub":"Once a year","your_time":"Same visit as your federal taxes","apply_by":"Tax day (mid-April)","wait":"A few weeks","still_do":"File a Massachusetts return","group":"tax","site_name":"Massachusetts taxes","site_url":"https://www.mass.gov/topics/taxes","documents":[["The same papers as your federal return","You file both at the same visit"]],"site_steps":["File your Massachusetts return at the same time as your federal one."],"after":["Free tax help: call 2-1-1 or search \"VITA Massachusetts\" for a free tax site near you. They file your return for free."],"prefill":["household","kids","income"],"phone":"2-1-1","estimate_note":"Estimate \u00b7 paid when you file","while_you_wait":"Refunds usually arrive a few weeks after you file."},"ma_cftc":{"id":"ma_cftc","name":"Massachusetts child credit","agency":"Child and Family Tax Credit","blurb":"Money for each child under 13 when you file a Massachusetts return. No income needed.","you_get":"Tax refund","you_get_sub":"Once a year","your_time":"Same visit as your taxes","apply_by":"Tax day (mid-April)","wait":"A few weeks","still_do":"File a Massachusetts return","group":"tax","site_name":"Massachusetts taxes","site_url":"https://www.mass.gov/topics/taxes","documents":[["Your kids' Social Security numbers","Or the tax ID numbers they have"],["Your kids' birthdays","Each child must be under 13 at the end of the year"]],"site_steps":["File a Massachusetts return, even if you had no income, and list your kids."],"after":["Free tax help: call 2-1-1 or search \"VITA Massachusetts\" for a free tax site near you. They file your return for free."],"prefill":["household","kids"],"phone":"2-1-1","estimate_note":"Estimate \u00b7 paid when you file","while_you_wait":"Refunds usually arrive a few weeks after you file."}},"order":["childcare","snap","wic","masshealth","heating","eitc_federal","ma_eitc","ma_cftc"],"track":[["not_started","Not started"],["started","Started"],["submitted","Submitted"],["need_more_info","Need more info"],["in_person","In-person visit"],["on_waitlist","On waitlist"],["approved","Approved"],["not_approved","Not approved"]],"notes":{"immigration_snap_kids_may_qualify":"If some people in your home aren't citizens, your kids may still qualify. You don't have to give your own status to apply for them.","immigration_wic_no_status_check":"WIC doesn't ask about immigration status.","immigration_masshealth_kids_and_pregnancy_covered":"Kids and pregnant people can often get some coverage whatever their status. MassHealth can tell you more.","immigration_childcare_childs_status":"For child care help, your child's status is what counts.","immigration_eitc_needs_ssn":"The federal credit needs a Social Security number that's valid for work. A free tax helper can tell you what applies to you.","immigration_heating_ask_agency":"Ask your local agency what papers they need.","shelter_cost_unknown_range_wider":"Add your rent and utilities to narrow this down. Higher housing costs mean more food money.","child_care_cost_can_raise_benefit":"What you pay for child care can raise this amount.","snap_also_qualifies_wic":"Once you get SNAP, you qualify for WIC on income automatically.","connectorcare_may_help_parent":"If you're over the MassHealth limit, the Health Connector may have low-cost plans for you.","cc_dta_or_dcf_referral_path":"If you get TAFDC (cash help) or work with DCF, you may get child care another way. Ask your caseworker.","cc_priority_group":"Your income puts you in a priority group, which can mean a shorter wait.","cc_waitlist":"There's a waitlist. You sign up now and they contact you when a spot opens.","cc_also_use_dcfsa":"Your job's dependent care account can cover costs while you wait.","eitc_assumed_single_or_hoh":"We assumed you file as single or head of household.","heating_season":"Heating season is November 1 to April 30. Apply every year.","heating_renters_qualify":"Renters can apply too, even if heat is included in your rent.","cftc_no_income_needed_file_ma_return":"You don't need income to get it. You do need to file a Massachusetts tax return."},"job_hints":{"dcfsa_pay_child_care_pretax":["Dependent care account","Set aside money from your paycheck before taxes to pay for child care. Ask your employer to sign you up."]},"pill":{"true":"Qualified","false":"Not a fit","null":"Not sure yet"},"info_only":["already_getting","eitc_no_qualifying_child_not_estimated","household_too_large_for_estimate","ma_eitc_follows_federal"],"why_title":{"likely":"Why you qualify","maybe":"Why you might qualify","needs_info":"What we checked","unlikely":"What we checked","already_have":"What we checked"},"labels":{"pay":{"one_job":"A paycheck from one job","more_jobs":"More than one job","cash_tips":"Cash or tips","not_sure":"I'm not sure / it varies"},"act":{"working":"Working","school":"In school","training":"In job training","looking":"Looking for work","none":"None of these right now"},"cur":{"snap":"SNAP","masshealth":"MassHealth","wic":"WIC","tafdc":"Cash assistance (TAFDC)","childcare":"Child care help","heating":"Heating help","none":"None of these"},"job":{"dependent_care_fsa":"Dependent care account (FSA)","health_insurance":"Health insurance","none":"None / not sure"}},"lists":{"pay":[["one_job","A paycheck from one job"],["more_jobs","More than one job"],["cash_tips","Cash or tips"],["not_sure","I'm not sure / it varies"]],"act":[["working","Working"],["school","In school"],["training","In job training"],["looking","Looking for work"],["none","None of these right now"]],"cur":[["snap","SNAP"],["masshealth","MassHealth"],["wic","WIC"],["tafdc","Cash assistance (TAFDC)"],["childcare","Child care help"],["heating","Heating help"],["none","None of these"]],"job":[["dependent_care_fsa","Dependent care account (FSA)"],["health_insurance","Health insurance"],["none","None / not sure"]]},"option_sub":{"snap":"Money for groceries on an EBT card","masshealth":"Health insurance through the state","wic":"Food for moms and kids under 5","tafdc":"Monthly cash help from DTA","childcare":"Help paying for daycare or after-school","heating":"Help with winter heating bills","dependent_care_fsa":"Pay for child care with money before taxes"},"groups":[["Household",1,["People in your household","Children's ages","Pregnant"]],["Income",3,["Monthly income before taxes","How you're paid"]],["Work or school",6,["Work or school"]],["Costs",7,["Rent and utilities a month","Child care cost a month"]],["Benefits",4,["Benefits you get now"]]],"pay_need":[["one_job","Paycheck","Your last two pay stubs. A phone photo is fine."],["more_jobs","More than one job","One recent stub from each job."],["cash_tips","Cash or tips","A signed note from whoever pays you, or your own written estimate."],["not_sure","Not sure","That's okay. A rough guess or a range works, and you can change it later."]],"question_notes":{"1":["Who counts","Count yourself, your children, and anyone you live with and share food or money with. Your answers stay private."],"3":["Before taxes","Cash and tips count. A rough guess is fine. If it changes, give a slow month and a busy month."],"4":["Why we ask","So we can skip steps and not suggest things you already have."],"5":["Why we ask","Many parents have job benefits they don't know about, like a dependent care account. We'll show any you might be missing next to your government programs."],"6":["Why we ask","Child care help is for parents who are working, in school or in job training."],"7":["Optional","Rent and child care costs make your food money estimate closer. The citizenship question only adds tips. It never changes your results."]},"faq":[["What if my income or hours change?","Tell each program you're in, and update your answers here to see if anything new fits. Child care help keeps your place on the waitlist if you update MyChildCareMA."],["Is my information safe?","There's no account and no name. Your answers are saved under a random code, documents and letter photos are never stored, and you can delete everything in Settings."],["Does this app apply for me?","No. We find programs, get your answers ready and walk you through the real state site. You submit it yourself, so nothing happens without you."],["What if I get paid in cash or tips?","Cash and tips count as income. A signed note from whoever pays you, or your own written estimate, is usually accepted as proof."],["Will applying affect my immigration case?","For most families, using programs like WIC, SNAP for your kids, or health coverage does not count against you. Rules can be complicated, so ask a free legal aid group if you're worried."],["I was denied. What now?","Use \u201cExplain my letter\u201d in My applications. Most programs let you appeal by a date on the letter, and you can reapply if things change. You can also call 2-1-1."],["Is this the government?","No. Benefits Agent is a student project. The programs decide who qualifies; our estimates come from their published rules, with links to each source."]],"track_kind":{"approved":"good","need_more_info":"warn","on_waitlist":"info","not_approved":"bad","submitted":"info","in_person":"warn","started":"muted","not_started":"muted"}};
 // Benefits Agent preview: a JavaScript copy of engine/ and benefits/ (copy_en, present).
 // tools/check_preview.py runs this against the Python engine on thousands of households
 // and fails if any status, amount or sentence differs. Rules and program text come from
@@ -371,7 +590,7 @@ var BA = (function (DATA) {
   const inc = (p, per) => moneyRange(p.income_low, p.income_high) + " " + (per || "a month");
   const STATUS = { likely: "You likely qualify", maybe: "You might qualify", needs_info: "We need a bit more to tell",
                    unlikely: "You likely don't qualify right now", already_have: "You already get this" };
-  const PILL = { true: "Yes", false: "No", null: "Not sure yet" };
+  const PILL = DATA.pill, INFO_ONLY = new Set(DATA.info_only), WHY = DATA.why_title;
   const SHORT = { snap: "SNAP", masshealth: "MassHealth", tafdc: "TAFDC", wic: "WIC" };
   const ACT = { working: "working", school: "in school", training: "in job training" };
   const REASONS = {
@@ -434,7 +653,7 @@ var BA = (function (DATA) {
       household_size: Math.max(Number(d.household_size) || 0, 1 + kids.length), kids_ages: kids, pregnant: !!d.pregnant,
       monthly_income: incomeRange(d), activities: d.activities || [],
       filing: d.married === "yes" ? "married" : d.married === "no" ? "single" : "not_sure",
-      current_benefits: d.current_benefits || [], job_benefits: (d.job_benefits || []).filter((x) => x !== "none"),
+      current_benefits: (d.current_benefits || []).filter((x) => x !== "none"), job_benefits: (d.job_benefits || []).filter((x) => x !== "none"),
       monthly_child_care_cost: num(d.child_care_cost), monthly_shelter_cost: num(d.rent),
       immigration_question: d.immigration === undefined ? null : d.immigration,
     };
@@ -448,7 +667,7 @@ var BA = (function (DATA) {
   function card(r, startHere) {
     const p = PROGRAMS[r.program_id], est = estimateText(r);
     return { id: p.id, name: p.name, blurb: p.blurb, status: r.status, status_text: STATUS[r.status], status_kind: KIND[r.status],
-             you_get: est || p.you_get, you_get_sub: est && p.group === "monthly" ? "Estimate. The office decides the final amount." : est ? "Estimate" : p.you_get_sub,
+             you_get: est || p.you_get, you_get_sub: est ? p.estimate_note : p.you_get_sub,
              your_time: p.your_time, apply_by: p.apply_by, still_do: p.still_do, start_here: !!startHere };
   }
   const join = (xs) => (xs.length === 1 ? xs[0] : xs.slice(0, -1).join(", ") + " and " + xs[xs.length - 1]);
@@ -483,7 +702,9 @@ var BA = (function (DATA) {
     const r = s.results.find((x) => x.program_id === pid), p = PROGRAMS[pid];
     return {
       id: pid, status_text: STATUS[r.status], status_kind: KIND[r.status], you_get: estimateText(r) || p.you_get,
-      reasons: r.reasons.map(([c, ok, prm]) => ({ text: REASONS[c] ? REASONS[c](prm) : "", pill: PILL[ok], kind: { true: "good", false: "muted", null: "info" }[ok] })).filter((x) => x.text),
+      why_title: WHY[r.status],
+      reasons: r.reasons.map(([c, ok, prm]) => ({ text: REASONS[c] ? REASONS[c](prm) : "", pill: INFO_ONLY.has(c) ? "" : PILL[ok],
+                                                  kind: INFO_ONLY.has(c) ? "" : { true: "good", false: "muted", null: "info" }[ok] })).filter((x) => x.text),
       notes: r.notes.map(([c, , prm]) => noteText(c, prm)).filter(Boolean),
       sources: r.sources, can_apply: r.status !== "already_have", out_of_date: r.out_of_date,
     };
@@ -509,276 +730,476 @@ if (typeof module !== "undefined") module.exports = BA;
 
 </script>
 <script>
+// Start-screen animation (Figma 01 / D01): the agent filling in a program's form,
+// field by field, from what she already told us. Shared by the app and the preview.
+// It looks for <div data-demo></div>, builds the card inside it, and loops through a few
+// sample forms. With "reduce motion" on, it shows the first form already filled.
+(function () {
+  "use strict";
+  var SCENES = [
+    { site: "MyChildCareMA", prog: "Child care help", fields: [
+      ["Provider name", "Little Oaks Learning Center"],
+      ["Provider address", "1180 Gorham St, Lowell, MA"],
+      ["Days and hours", "Mon–Fri, 8:00am–5:30pm"]] },
+    { site: "DTA Connect", prog: "SNAP", fields: [
+      ["People in your household", "3"],
+      ["Monthly income", "$2,140 · cash and tips"],
+      ["Rent and utilities", "$1,250 a month"]] },
+    { site: "Massachusetts WIC", prog: "WIC", fields: [
+      ["Children under 5", "Mia, age 3"],
+      ["Gets MassHealth or SNAP", "Applying for SNAP"],
+      ["Best time to call", "Weekdays after 6pm"]] },
+  ];
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; }
+
+  function build(root, scene) {
+    root.textContent = "";
+    var head = el("div", "dhead");
+    head.appendChild(el("span", "chip navy", scene.site + " · " + scene.prog));
+    var status = el("span", "chip dstatus", "Starting…");
+    head.appendChild(status);
+    root.appendChild(head);
+    var rows = scene.fields.map(function (f) {
+      var wrap = el("div", "drow");
+      wrap.appendChild(el("div", "dlab", f[0]));
+      var box = el("div", "dfield");
+      var val = el("span", "dval");
+      var tag = el("span", "dtag", "✓ Filled");
+      box.appendChild(val); box.appendChild(tag);
+      wrap.appendChild(box);
+      root.appendChild(wrap);
+      return { box: box, val: val, tag: tag, text: f[1] };
+    });
+    var foot = el("div", "dfoot", "Filling in what you already told us…");
+    root.appendChild(foot);
+    return { status: status, rows: rows, foot: foot };
+  }
+
+  function finish(ui) {
+    ui.status.textContent = "Ready for you to check";
+    ui.status.classList.add("ok");
+    ui.foot.textContent = "All set. You check it and submit.";
+    ui.foot.classList.add("done");
+  }
+
+  function run(root) {
+    if (root.__demo) return;
+    root.__demo = true;
+    root.setAttribute("aria-hidden", "true");
+    if (reduce) {
+      var ui0 = build(root, SCENES[0]);
+      ui0.rows.forEach(function (r) { r.val.textContent = r.text; r.tag.classList.add("on"); });
+      finish(ui0);
+      return;
+    }
+    var s = 0, timer = null;
+    function alive() { return document.body.contains(root); }
+    function later(fn, ms) { timer = setTimeout(function () { if (alive()) fn(); }, ms); }
+    function scene() {
+      var ui = build(root, SCENES[s]);
+      root.classList.remove("fade");
+      var i = 0;
+      later(function () { ui.status.textContent = "Filling…"; field(); }, 700);
+      function field() {
+        if (i > 0) ui.rows[i - 1].box.classList.remove("on");
+        if (i >= ui.rows.length) {
+          finish(ui);
+          later(function () { root.classList.add("fade"); later(function () { s = (s + 1) % SCENES.length; scene(); }, 450); }, 2200);
+          return;
+        }
+        var r = ui.rows[i], n = 0;
+        r.box.classList.add("on");
+        (function type() {
+          n += 1;
+          r.val.textContent = r.text.slice(0, n);
+          if (n < r.text.length) later(type, 38);
+          else { r.tag.classList.add("on"); i += 1; later(field, 380); }
+        })();
+      }
+    }
+    scene();
+  }
+
+  function scan() {
+    var nodes = document.querySelectorAll("[data-demo]");
+    for (var k = 0; k < nodes.length; k++) run(nodes[k]);
+  }
+  // Screens are redrawn by the app (React) and the preview (innerHTML), so keep looking.
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", scan); else scan();
+  setInterval(scan, 400);
+})();
+
+</script>
+<script>
 {
-const P = BA.PROGRAMS, L = BA.DATA.lists, TODAY = new Date().toISOString().slice(0, 10);
+const P = BA.PROGRAMS, L = BA.DATA.lists, SUB = BA.DATA.option_sub, TRACK = BA.DATA.track, WORDS = BA.TRACK_WORDS;
+const today = () => { const d = new Date(); return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10); };
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const blank = () => ({ household_size: 1, kids_ages: [], pregnant: false, pay_type: "", income_mode: "amount", income: "", income_low: "", income_high: "",
-  activities: [], current_benefits: [], job_benefits: [], rent: "", child_care_cost: "", married: "", immigration_choice: "", done: false });
-const AWA = Object.assign(blank(), { household_size: 3, kids_ages: [7, 3], pay_type: "cash_tips", income: "2140", activities: ["working"],
-  job_benefits: ["dependent_care_fsa"], done: true });
-let S = { a: blank(), apps: {}, step: 1, view: "start", pid: "", docs: [], editing: "", large: false, confirm: false, deleted: false };
-try { const s = JSON.parse(localStorage.getItem("ba_preview") || "null"); if (s) { S.a = Object.assign(blank(), s.a); S.apps = s.apps || {}; S.large = !!s.large; } } catch (e) {}
-const save = () => { try { localStorage.setItem("ba_preview", JSON.stringify({ a: S.a, apps: S.apps, large: S.large })); } catch (e) {} };
-const answers = () => Object.assign({}, S.a, { household_size: Math.max(S.a.household_size, 1 + S.a.kids_ages.length),
-  immigration: { yes: true, no: false }[S.a.immigration_choice] ?? null });
-const screenNow = () => BA.screen(answers(), TODAY);
-const PAY_NEED = { one_job: "Your last 4 weeks of pay stubs. A phone photo is fine.", more_jobs: "Recent pay stubs from each job. A phone photo is fine.",
-  cash_tips: "Cash or tips: a signed note from whoever pays you, or your own written estimate. A phone photo is fine.",
-  not_sure: "That's okay. A rough guess or a range works. You can change it later." };
-const TRACK_KIND = { approved: "good", need_more_info: "warn", on_waitlist: "info", not_approved: "bad", submitted: "info", in_person: "warn", started: "muted", not_started: "muted" };
-const TABS = [["Programs", "programs"], ["My applications", "applications"], ["Help", "help"], ["Settings", "settings"]];
+  activities: [], current_benefits: [], job_benefits: [], rent: "", child_care_cost: "", married: "", immigration_choice: "", done: false, income_ok: false });
+const AWA = Object.assign(blank(), { household_size: 3, kids_ages: [7, 3], pay_type: "cash_tips", income: "2140", activities: ["working"], job_benefits: ["dependent_care_fsa"], done: true });
+const STEPS = 6;
+let S = { a: blank(), apps: {}, prefs: { large: false, contrast: false, scheme: "" }, step: 1, view: "start", pid: "", ret: "", confirm: false, deleted: false, letter: false };
+try { const s = JSON.parse(localStorage.getItem("ba_preview2") || "null"); if (s) { S.a = Object.assign(blank(), s.a); S.apps = s.apps || {}; S.prefs = Object.assign(S.prefs, s.prefs); } } catch (e) {}
+const save = () => { try { localStorage.setItem("ba_preview2", JSON.stringify({ a: S.a, apps: S.apps, prefs: S.prefs })); } catch (e) {} };
+const answers = () => Object.assign({}, S.a, { household_size: Math.max(S.a.household_size, 1 + S.a.kids_ages.length), immigration: { yes: true, no: false }[S.a.immigration_choice] ?? null });
+const screenNow = () => BA.screen(answers(), today());
 const applyName = (n) => (n.startsWith("Massachusetts") || !(n.length > 1 && n[1] === n[1].toLowerCase() && n.includes(" ")) ? n : n[0].toLowerCase() + n.slice(1));
-
-const pill = (t, k) => `<span class="pill ${k}">${esc(t)}</span>`;
+const TRACK_KIND = BA.DATA.track_kind;
+const TABS = [["Programs", "programs"], ["My applications", "apps"], ["Help", "help"], ["Settings", "settings"]];
+const PAY_NEED = BA.DATA.pay_need;
+const SIDE = BA.DATA.question_notes;
+const pill = (t, k) => (t ? `<span class="pill dot ${k}">${esc(t)}</span>` : "");
 const fact = (a, b) => `<div class="fact"><span>${esc(a)}</span><span>${esc(b)}</span></div>`;
-const top = (active) => `<div class="top"><button class="brand" data-go="start">Benefits Agent</button>
-  <nav class="dtabs">${TABS.map(([t, v]) => `<button data-go="${v}" class="${t === active ? "on" : ""}">${t}</button>`).join("")}</nav>
-  <button class="lang" data-go="settings" aria-label="Language: English">English ▾</button></div>`;
+const top = (active, right) => `<div class="top"><button class="brand" data-go="start">Benefits Agent</button><div class="topr">
+  <nav class="navlinks">${TABS.map(([t, v]) => `<button data-go="${v}" class="${t === active ? "on" : ""}">${t}</button>`).join("")}</nav>
+  ${right || ""}<button class="lang" data-go="settings" aria-label="Language: English. Change in Settings">English ▾</button></div></div>`;
 const tabs = (active) => `<nav class="tabs" aria-label="Main">${TABS.map(([t, v]) => `<button data-go="${v}" class="${t === active ? "on" : ""}">${t}</button>`).join("")}</nav>`;
-const PREVIEW_NOTE = `<p class="prev">Preview: runs in your browser with the app's real rules. Nothing leaves this page.</p>`;
-const frame = (body, active, o = {}) => `${PREVIEW_NOTE}<div class="wrap${o.wide ? " wide" : ""}">${top(active)}${body}</div>${o.notabs ? "" : tabs(active)}`;
+const NOTE = `<p class="prev">Preview: runs in your browser with the app's real rules. Nothing you type leaves this page.</p>`;
+const frame = (body, active, o = {}) => `${o.band ? "" : NOTE}${o.band || ""}<div class="${o.band ? "sheet" : ""}"><div class="wrap${o.wide ? " wide" : ""}">${o.band ? "" : top(active)}${body}</div></div>${o.notabs ? "" : tabs(active)}`;
+const sticky = (inner) => `<div class="sticky"><div>${inner}</div></div>`;
 
-// ---------- screens ----------
+// ---------- 01 Start ----------
 function vStart() {
-  return `${PREVIEW_NOTE}<div class="wrap" style="padding-bottom:40px">${top("")}
-  <h1 class="hero">Help you've earned. We find it, and walk you through the forms.</h1>
-  <p class="sub" style="font-size:17px">Answer 6 quick questions, about 3 minutes, to see what you may qualify for. No account needed.</p>
-  <div class="card" aria-hidden="true"><div class="callout">${pill("Child care help", "info")}<span class="small">Checking…</span></div>
-  <div class="facts" style="margin-top:12px">${fact("Your child is under 13", "Yes")}${fact("You're working", "Yes")}${fact("Your income is within the limit", "Yes")}</div>
-  <p class="small" style="margin:8px 0 0">Estimates come from the state's published rules. The agency makes the final decision.</p></div>
-  ${S.a.done ? `<button class="btn ghost" data-go="programs" style="margin:16px 0 0">See my programs</button>` : ""}
-  <button class="btn" data-act="begin" style="margin-top:12px">I'm ready</button>
-  <button class="link" data-act="awa" style="display:block;margin:16px auto 0">Or try it as Awa (sample: 2 kids, $2,140 a month in cash and tips)</button>
-  <p class="small" style="text-align:center;margin-top:14px">Free and private · <button class="link" style="font-size:13px" data-go="help">How we protect your data</button></p></div>`;
+  return `${NOTE}<div class="wrap wide">${top("")}<div class="split">
+    <div class="s-text"><h1 class="hero">Help you've earned. We find it, and walk you through the forms.</h1>
+      <p class="lede" style="font-size:17px;max-width:560px">Answer 6 quick questions, about 3 minutes, to see what you may qualify for. No account needed.</p></div>
+    <div class="s-demo"><div class="card demo" data-demo></div><p class="democap">Sample, with Awa's answers. You always check the form and submit it yourself.</p></div>
+    <div class="s-act"><div class="btnrow"><button class="btn" data-act="begin" style="min-width:200px">I'm ready</button>
+      <p class="startfoot">Free and private · <button class="linkbtn" data-go="help" data-anchor="privacy">How we protect your data</button></p></div>
+      <p class="startfoot" style="margin-top:14px">${S.a.done ? `<button class="linkbtn" data-go="programs">Back to my programs</button> · ` : ""}<button class="linkbtn" data-act="awa">See a sample: Awa, 2 kids, $2,140 a month in cash and tips</button></p></div>
+  </div></div>`;
 }
-const opt = (label, on, act, val, multi) => `<button class="opt${on ? " on" : ""}" data-act="${act}" data-v="${esc(val)}" role="${multi ? "checkbox" : "radio"}" aria-checked="${on}"><span class="${multi ? "box" : "dot"}"></span><span>${esc(label)}</span></button>`;
-const moneyIn = (key, label) => `<label class="field"><span>${esc(label)}</span><div class="money"><input class="input" inputmode="numeric" data-in="${key}" id="in-${key}" value="${esc(S.a[key])}" placeholder="0" aria-label="${esc(label)}"></div></label>`;
-const segBtns = (key, opts) => `<div class="seg" role="group">${opts.map(([v, t]) => `<button class="${S.a[key] === v ? "on" : ""}" data-act="seg" data-k="${key}" data-v="${v}">${t}</button>`).join("")}</div>`;
+
+// ---------- 02–03 Quick questions ----------
+const opt = (label, on, act, val, multi, sub) => `<button class="opt${on ? " on" : ""}" data-act="${act}" data-v="${esc(val)}" role="${multi ? "checkbox" : "radio"}" aria-checked="${on}">
+  <span class="${multi ? "tick" : "radio"}"></span><span><span class="t">${esc(label)}</span>${sub ? `<span class="s">${esc(sub)}</span>` : ""}</span></button>`;
+const moneyIn = (key, label) => `<label class="field"><span>${esc(label)}</span><div class="money"><input class="input" inputmode="numeric" autocomplete="off" data-in="${key}" id="in-${key}" value="${esc(S.a[key])}" placeholder="0" aria-label="${esc(label)}"></div></label>`;
+const seg = (key, opts, label) => `<div class="seg" role="group" aria-label="${esc(label)}">${opts.map(([v, t]) => `<button class="${S.a[key] === v ? "on" : ""}" data-act="seg" data-k="${key}" data-v="${v}" aria-pressed="${S.a[key] === v}">${t}</button>`).join("")}</div>`;
+function goodNews() {
+  const g = ["masshealth", "snap", "tafdc"].filter((x) => S.a.current_benefits.includes(x)).map((x) => ({ masshealth: "MassHealth", snap: "SNAP", tafdc: "TAFDC" }[x]));
+  return g.length ? `<div class="box green"><b>Good news</b>Because you get ${esc(g.join(" and "))}, you already meet WIC's income rules, so you might not need to prove your income again.</div>` : "";
+}
 function stepBody() {
   const a = S.a;
   switch (S.step) {
-    case 1: return `<h1>Who lives with you?</h1><p class="sub">Count yourself, your kids, and anyone you share money or food with.</p>
-      <h3>Your children</h3>${a.kids_ages.map((age, i) => `<div class="kid"><select class="input" data-kid="${i}" aria-label="Child's age">
+    case 1: return `<h1 class="title">Who lives with you?</h1><p class="lede">Count yourself, your kids, and anyone you share money or food with.</p>
+      <h2 class="h3">Your children</h2>${a.kids_ages.map((age, i) => `<div class="kid"><select class="input" data-kid="${i}" id="kid-${i}" aria-label="Child ${i + 1}'s age">
       ${["Under 1", ...Array.from({ length: 21 }, (_, k) => String(k + 1))].map((t, v) => `<option value="${v}"${v === age ? " selected" : ""}>${t}</option>`).join("")}</select>
-      <span class="small">years old</span><button class="x" data-act="rmkid" data-v="${i}">Remove</button></div>`).join("")}
+      <span class="small">years old</span><button class="x" data-act="rmkid" data-v="${i}" aria-label="Remove child ${i + 1}">Remove</button></div>`).join("")}
       <button class="btn ghost sm" data-act="addkid">+ Add a child</button>
-      <h3>Everyone in your household, including you</h3><div class="stepper"><button data-act="size" data-v="-1" aria-label="One fewer person">−</button>
+      <h2 class="h3">Everyone in your household, including you</h2><div class="stepper"><button data-act="size" data-v="-1" aria-label="One fewer person">−</button>
       <b aria-live="polite">${Math.max(a.household_size, 1 + a.kids_ages.length)}</b><button data-act="size" data-v="1" aria-label="One more person">+</button></div>
       <div style="margin-top:18px">${opt("I'm pregnant", a.pregnant, "preg", "", true)}</div>`;
-    case 2: return `<h1>How do you usually get paid?</h1>${L.pay.map(([v, t]) => opt(t, a.pay_type === v, "pay", v)).join("")}
-      ${a.pay_type ? `<div class="need"><b>What you'll need</b>${esc(PAY_NEED[a.pay_type])}</div>` : ""}`;
-    case 3: return `<h1>About how much do you get in a month?</h1><p class="sub">Before taxes. Cash and tips count. A rough guess is fine.</p>
-      ${segBtns("income_mode", [["amount", "About the same"], ["range", "It changes"], ["skip", "I'm not sure"]])}
-      ${a.income_mode === "amount" ? moneyIn("income", "In a usual month") : a.income_mode === "range" ? `<div class="row">${moneyIn("income_low", "In a slow month")}${moneyIn("income_high", "In a busy month")}</div>`
-        : `<div class="need"><b>That's okay</b>We'll show programs that don't depend on income, and you can add a guess any time to see the rest.</div>`}`;
-    case 4: return `<h1>Are you working or in school?</h1><p class="sub">Pick all that fit.</p>${L.act.map(([v, t]) => opt(t, a.activities.includes(v), "act", v, true)).join("")}`;
-    case 5: return `<h1>Do you get any of these now?</h1><p class="sub">Pick all that fit, or skip.</p>${L.cur.map(([v, t]) => opt(t, a.current_benefits.includes(v), "cur", v, true)).join("")}`;
-    case 6: return `<h1>Does your job offer any of these?</h1><p class="sub">Some jobs have benefits that help with child care costs.</p>${L.job.map(([v, t]) => opt(t, a.job_benefits.includes(v), "job", v, true)).join("")}`;
-    default: return `<h1>A few more, if you like</h1><p class="sub">These make your estimates closer. Skip any of them.</p>
+    case 2: { const need = PAY_NEED.find((x) => x[0] === a.pay_type);
+      return `<h1 class="title">How do you usually get paid?</h1>${L.pay.map(([v, t]) => opt(t, a.pay_type === v, "pay", v)).join("")}
+      ${need ? `<div class="box"><b>What you'll need</b>${esc(need[2])}</div>` : ""}`; }
+    case 3: return `<h1 class="title">About how much do you get in a month?</h1><p class="lede">Before taxes. Cash and tips count. A rough guess is fine.</p>
+      ${seg("income_mode", [["amount", "About the same"], ["range", "It changes"], ["skip", "I'm not sure"]], "How steady is your pay")}
+      ${a.income_mode === "amount" ? moneyIn("income", "In a usual month") : a.income_mode === "range" ? `<div class="pair">${moneyIn("income_low", "In a slow month")}${moneyIn("income_high", "In a busy month")}</div>`
+        : `<div class="box"><b>That's okay</b>We'll show programs that don't depend on income, and you can add a guess anytime to see the rest.</div>`}`;
+    case 4: return `<h1 class="title">Do you already get any of these?</h1><p class="lede">Pick all that apply. This helps us skip steps and avoid suggesting things you already have.</p>
+      ${L.cur.map(([v, t]) => opt(t, a.current_benefits.includes(v), "cur", v, true, a.current_benefits.includes(v) ? SUB[v] : "")).join("")}${goodNews()}`;
+    case 5: return `<h1 class="title">Do you get any benefits through your job?</h1><p class="lede">Things like health insurance or help with child care. Pick all that apply.</p>
+      ${L.job.map(([v, t]) => opt(t, a.job_benefits.includes(v), "job", v, true, a.job_benefits.includes(v) ? SUB[v] : "")).join("")}
+      <div class="box"><b>Why we ask</b>${esc(SIDE[5][1])}</div>`;
+    case 6: return `<h1 class="title">Are you working or in school?</h1><p class="lede">Pick all that fit.</p>${L.act.map(([v, t]) => opt(t, a.activities.includes(v), "act", v, true)).join("")}`;
+    default: return `<h1 class="title">A few more, if you like</h1><p class="lede">These make your estimates closer. Skip any of them.</p>
       ${moneyIn("rent", "Rent or mortgage plus utilities, a month")}${moneyIn("child_care_cost", "What you pay for child care, a month")}
-      <h3>Are you married and filing taxes together?</h3>${segBtns("married", [["no", "No"], ["yes", "Yes"], ["", "Not sure"]])}
-      <h3>Is anyone in your home not a U.S. citizen?</h3><p class="small" style="margin:0 0 4px">This only adds tips for your family. It never changes your results.</p>
-      ${segBtns("immigration_choice", [["no", "No"], ["yes", "Yes"], ["skip", "Prefer not to say"]])}`;
+      <h2 class="h3">Are you married and filing taxes together?</h2>${seg("married", [["no", "No"], ["yes", "Yes"], ["", "Not sure"]], "Married filing together")}
+      <h2 class="h3">Is anyone in your home not a U.S. citizen?</h2><p class="small" style="margin:0 0 4px">This only adds tips for your family. It never changes your results.</p>
+      ${seg("immigration_choice", [["no", "No"], ["yes", "Yes"], ["skip", "Prefer not to say"]], "Citizenship")}`;
   }
 }
 function stepOk() {
   const a = S.a;
   if (S.step === 2) return !!a.pay_type;
   if (S.step === 3) return a.income_mode === "skip" || (a.income_mode === "amount" ? a.income !== "" : a.income_low !== "" || a.income_high !== "");
-  if (S.step === 4) return a.activities.length > 0;
+  if (S.step === 6) return a.activities.length > 0;
   return true;
 }
-function vQuestions() {
-  return `${PREVIEW_NOTE}<div class="wrap notabs">${top("")}<div class="stepbar"><button class="link" style="text-decoration:none" data-act="backstep">‹ Back</button>
-  <span>${S.step > 6 ? "Optional" : `Step ${S.step} of 6`} · <button class="link" style="font-size:14px" data-act="saveexit">Save &amp; exit</button></span></div>
-  <div class="track" role="progressbar" aria-label="Progress"><i style="width:${Math.min(S.step, 6) * 100 / 6}%"></i></div>
-  ${stepBody()}
-  <div class="sticky"><div><button class="btn" data-act="next" id="next"${stepOk() ? "" : " disabled"}>${S.step > 6 ? "See my programs" : "Continue"}</button>
-  ${S.step === 6 ? `<button class="link" data-act="finish" style="display:block;margin:12px auto 0">Skip extras and see my programs</button>` : ""}</div></div></div>`;
+function side() {
+  if (S.step === 2) return `<aside class="qside"><h4>What you'll need</h4>${PAY_NEED.map(([, t, d]) => `<b>${t}</b>${esc(d)}`).join("")}</aside>`;
+  const s = SIDE[Math.min(S.step, 7)];
+  return s ? `<aside class="qside"><h4>${esc(s[0])}</h4>${esc(s[1])}</aside>` : `<aside class="qside"><h4>Your answers stay private</h4>No account, no name. You can delete everything in Settings.</aside>`;
 }
-const progCard = (c) => `<div class="card"><div class="chead">${c.start_here ? `<span class="start">Start here</span>` : ""}${pill(c.status_text, c.status_kind)}</div>
+function vQuestions() {
+  const label = S.ret ? "Save and go back" : S.step > STEPS ? "See my programs" : "Continue";
+  return `${NOTE}<div class="qpage"><div class="wrap">${top("")}<div class="qgrid"><div class="qmain">
+    <div class="stepbar"><button class="linkbtn" data-act="backstep">‹ Back</button>
+    <span>${S.step > STEPS ? "Optional" : `Step ${S.step} of ${STEPS}`} · <button class="linkbtn" style="text-decoration:none;color:inherit" data-act="saveexit">Save &amp; exit</button></span></div>
+    <div class="progress" role="progressbar" aria-label="Progress" aria-valuenow="${Math.min(S.step, STEPS)}" aria-valuemin="1" aria-valuemax="${STEPS}"><i style="width:${Math.min(S.step, STEPS) * 100 / STEPS}%"></i></div>
+    ${stepBody()}</div>${side()}</div>
+    <div class="sticky qbar"><div><button class="btn ghost backbtn" data-act="backstep">‹ Back</button>
+      <div style="flex:1;max-width:520px;margin:0 auto"><button class="btn main" data-act="next" id="next"${stepOk() ? "" : " disabled"}>${label}</button>
+      ${S.step === STEPS && !S.ret ? `<p class="under"><button class="linkbtn" data-act="finish">Skip the extras and see my programs</button></p>` : ""}</div></div></div></div></div>`;
+}
+
+// ---------- 04 Programs ----------
+const pcard = (c) => `<div class="card pcard"><div class="chips">${c.start_here ? `<span class="chip start">Start here</span>` : ""}${c.status === "maybe" ? pill(c.status_text, "warn") : ""}</div>
   <div class="pname">${esc(c.name)}</div><p class="blurb">${esc(c.blurb)}</p><p class="get">${esc(c.you_get)}</p><p class="getsub">${esc(c.you_get_sub)}</p>
   <div class="facts">${fact("Your time", c.your_time)}${fact("Apply by", c.apply_by)}${fact("You'll still do", c.still_do)}</div>
   <button class="more" data-go="program" data-pid="${c.id}" aria-label="See details for ${esc(c.name)}"><span>See details</span><span>›</span></button></div>`;
-const smallRow = (c) => `<button class="trow" data-go="program" data-pid="${c.id}"><span><b>${esc(c.name)}</b><span class="small">${esc(c.status_text)}</span></span><span>›</span></button>`;
+const row = (c, sub) => `<button class="trow" data-go="program" data-pid="${c.id}"><span><b>${esc(c.name)}</b><span class="small">${esc(sub || c.status_text)}</span></span><span aria-hidden="true">›</span></button>`;
 function vPrograms() {
-  if (!S.a.done) return frame(`<h1>Let's see what you may qualify for</h1><p class="sub">Answer 6 quick questions first. It takes about 3 minutes.</p>
-    <button class="btn" data-act="begin">Start</button><button class="link" data-act="awa" style="display:block;margin:14px auto">Try it as Awa (sample)</button>`, "Programs");
+  if (!S.a.done) return frame(`<h1 class="title">Let's see what you may qualify for</h1><p class="lede">Answer 6 quick questions first. It takes about 3 minutes.</p>
+    <button class="btn" data-act="begin">Start</button><p class="under"><button class="linkbtn" data-act="awa">Or see a sample (Awa)</button></p>`, "Programs");
   const r = BA.results(screenNow());
-  return frame(`<div class="band"><h1>${esc(r.headline)}</h1><p class="sub">${esc(r.summary)}</p><button class="link" data-act="edit">Change my answers</button></div>
-    ${r.monthly.length ? `<div class="grid2">${r.monthly.map(progCard).join("")}</div>` : ""}
-    ${r.tax.length ? `<h2>At tax time</h2><p class="sub">Paid once a year when you file. Free tax helpers can file for you.</p><div class="grid2">${r.tax.map(progCard).join("")}</div>` : ""}
-    ${r.job_hints.length ? `<h2>From your job</h2>${r.job_hints.map(([t, b]) => `<div class="card"><span class="start">From your job</span><div class="pname">${esc(t)}</div><p class="blurb">${esc(b)}</p>
-      <p class="get">Lowers your taxes</p><div class="facts">${fact("Your time", "~5 min")}${fact("Sign up", "Open enrollment or a life change")}${fact("You'll still do", "Ask your employer")}</div></div>`).join("")}` : ""}
-    ${r.need_info.length ? `<h2>Need a bit more to tell</h2><p class="sub">Add a rough monthly income to check these.</p><div class="card tight">${r.need_info.map(smallRow).join("")}</div>` : ""}
-    ${r.already.length ? `<h2>You already get</h2><div class="card tight">${r.already.map(smallRow).join("")}</div>` : ""}
-    ${r.not_now.length ? `<details style="margin-top:18px"><summary>Probably not right now (${r.not_now.length})</summary><p>Things change. If your pay or family changes, check again.</p><div class="card tight">${r.not_now.map(smallRow).join("")}</div></details>` : ""}
-    <p class="small" style="margin-top:24px">These are estimates from the state's published rules, not a decision. Each program decides when you apply.</p>`, "Programs", { wide: true });
+  const band = `${NOTE}<div class="band"><div class="wrap wide">${top("Programs")}<h1 class="title">${esc(r.headline)}</h1><p class="lede">${esc(r.summary)}</p>
+    <button class="linkbtn" data-act="edit">Change my answers</button></div></div>`;
+  return frame(`${r.monthly.length ? `<div class="grid4">${r.monthly.map(pcard).join("")}</div>` : ""}
+    ${r.tax.length ? `<h2 class="h2s">At tax time</h2><p class="lede">Paid once a year when you file. Free tax helpers can file for you.</p><div class="grid4">${r.tax.map(pcard).join("")}</div>` : ""}
+    ${r.job_hints.length ? `<h2 class="h2s">From your job</h2><div class="grid4">${r.job_hints.map(([t, b]) => `<div class="card pcard"><div class="chips"><span class="chip">From your job</span></div>
+      <div class="pname">${esc(t)}</div><p class="blurb">${esc(b)}</p><p class="get">Lowers your taxes</p><p class="getsub">Ask your employer to sign you up</p>
+      <div class="facts">${fact("Your time", "~5 min")}${fact("Sign up", "Open enrollment")}${fact("You'll still do", "Ask your employer")}</div></div>`).join("")}</div>` : ""}
+    ${r.need_info.length ? `<h2 class="h2s">We need a bit more to tell</h2><p class="lede">Add a rough monthly income to check these.</p><div class="card list">${r.need_info.map((c) => row(c)).join("")}</div>` : ""}
+    ${r.already.length ? `<h2 class="h2s">You already get</h2><div class="card list">${r.already.map((c) => row(c, "You told us you get this")).join("")}</div>` : ""}
+    ${r.not_now.length ? `<details class="card list" style="margin-top:22px"><summary class="trow" style="list-style:none"><span><b>Probably not right now (${r.not_now.length})</b><span class="small">Things change. If your pay or family changes, check again.</span></span><span aria-hidden="true">›</span></summary>${r.not_now.map((c) => row(c)).join("")}</details>` : ""}
+    <p class="small" style="margin-top:24px">These are estimates from the state's published rules, not a decision. Each program decides when you apply.</p>`, "Programs", { wide: true, band });
 }
+
+// ---------- 05 Program detail ----------
 function vDetail() {
-  const p = P[S.pid], d = BA.detail(screenNow(), S.pid);
+  const p = P[S.pid], d = BA.detail(screenNow(), S.pid), done = S.a.done;
   const lab = p.group === "tax" ? "How to get it" : "Apply for " + applyName(p.name);
-  return frame(`<button class="back" data-go="programs">‹ All programs</button><h1>${esc(p.name)}</h1><p class="sub">${esc(p.agency)}</p>
-    ${S.a.done ? pill(d.status_text, d.status_kind) : ""}
+  return frame(`<button class="back" data-go="programs">‹ All programs</button><h1 class="title">${esc(p.name)}</h1><p class="lede">${esc(p.agency)}</p>
     <div class="card"><div class="triad"><div><small>You get</small><b>${esc(d.you_get)}</b></div><div><small>Your time</small><b>${esc(p.your_time)}</b></div><div><small>Wait</small><b>${esc(p.wait)}</b></div></div></div>
-    <p>${esc(p.blurb)}</p>
-    ${S.a.done ? `<h2>Why</h2><div class="card tight">${d.reasons.map((x) => `<div class="reason"><span>${esc(x.text)}</span>${pill(x.pill, x.kind)}</div>`).join("")}</div>
-      ${d.notes.length ? `<h3>Good to know</h3><ul class="notes">${d.notes.map((n) => `<li>${esc(n)}</li>`).join("")}</ul>` : ""}
-      ${d.out_of_date ? `<div class="warnbox warn">These rules may be out of date. Check the source links below.</div>` : ""}` : ""}
-    <h2>What you'll need</h2><div class="card"><ul class="notes">${p.documents.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div>
-    <h2>What happens next</h2><div class="card"><ol class="steps">
-      <li><span><b>Get your documents ready</b><br><span class="small">A phone photo is fine</span></span></li>
-      <li><span><b>Copy your answers into ${esc(p.site_name)}</b><br><span class="small">We walk you through each part</span></span></li>
-      <li><span><b>You review and submit</b><br><span class="small">On the real site. We never submit for you</span></span></li>
-      <li><span><b>Track it here</b><br><span class="small">${esc(p.after[0])}</span></span></li></ol></div>
-    <h3>Where these rules come from</h3>${d.sources.map((s) => `<a class="src" href="${esc(s)}" target="_blank" rel="noopener">${esc(s)}</a>`).join("")}
+    ${done ? `<h2 class="h3">${esc(d.why_title)}</h2><div class="card list">${d.reasons.map((x) => `<div class="reason"><span>${esc(x.text)}</span>${pill(x.pill, x.kind)}</div>`).join("")}</div>
+      ${d.notes.length ? `<h2 class="h3">Good to know</h2><ul class="notes">${d.notes.map((n) => `<li>${esc(n)}</li>`).join("")}</ul>` : ""}
+      ${d.out_of_date ? `<div class="box warn"><b>These rules may be out of date</b>Check the source links below.</div>` : ""}`
+      : `<div class="box"><b>See if you qualify</b>Answer the quick questions and we'll check this program for you.</div>`}
+    <h2 class="h3">What happens next</h2><div class="card"><ol class="steps">
+      <li><span><b>Get your documents ready</b><span class="small">${p.documents.length} thing${p.documents.length === 1 ? "" : "s"}. A phone photo is fine</span></span></li>
+      <li><span><b>Check your answers</b><span class="small">Ready to copy into ${esc(p.site_name)}</span></span></li>
+      <li><span><b>You fill in and submit</b><span class="small">On the real site. We never submit for you</span></span></li>
+      <li><span><b>${S.pid === "childcare" ? "You join the waitlist" : "Track it here"}</b><span class="small">${esc(p.after[0])}</span></span></li></ol></div>
+    <h2 class="h3">Where these rules come from</h2>${d.sources.map((s) => `<a class="src" href="${esc(s)}" target="_blank" rel="noopener">${esc(s)}</a>`).join("")}
     <p class="small">Questions? ${esc(p.phone)}</p>
-    <div class="sticky"><div>${d.can_apply ? `<button class="btn" data-go="apply" data-pid="${S.pid}">${esc(lab)}</button>` : `<button class="btn" data-act="trackhave">Track it in My applications</button>`}</div></div>`, "Programs");
+    ${sticky(d.can_apply ? `<button class="btn" data-go="apply1" data-pid="${S.pid}">${esc(lab)}</button>` : `<button class="btn" data-act="trackhave">Add it to My applications</button>`)}`, "Programs");
 }
-function vApply() {
-  const p = P[S.pid], monthly = p.group === "monthly", rows = BA.prefill(answers(), S.pid);
-  return frame(`<button class="back" data-go="program" data-pid="${S.pid}">‹ ${esc(p.name)}</button>
-    <h1>${monthly ? "Apply for " + esc(applyName(p.name)) : "How to get your " + esc(applyName(p.name))}</h1>
-    <div class="banner"><b>You stay in control.</b> ${monthly ? `You fill in and submit the form on ${esc(p.site_name)} yourself.` : "You or a free tax helper file your return."} We never send anything for you, and we don't keep your documents.</div>
-    <h2>1. Get these ready</h2><div class="card tight">${p.documents.map((x, i) => { const on = S.docs.includes(i); return `<button class="check${on ? " on" : ""}" data-act="doc" data-v="${i}" role="checkbox" aria-checked="${on}"><span class="box"></span><span>${esc(x)}</span></button>`; }).join("")}</div>
-    <p class="small">${S.docs.length} of ${p.documents.length} ready</p>
-    <h2>2. Your answers, ready to copy</h2><p class="sub">From what you told us. Check each one before you use it.</p>
-    ${S.a.done ? `<div class="card tight">${rows.map(([k, v]) => `<div class="copyrow"><span><small>${esc(k)}</small><b>${esc(v)}</b></span><button class="copy" data-act="copy" data-v="${esc(v)}">Copy</button></div>`).join("")}</div>` : `<div class="need">Answer the quick questions to fill these in.</div>`}
-    <h2>3. ${monthly ? "On " + esc(p.site_name) : "Filing"}</h2><div class="card"><ol class="steps">${p.site_steps.map((x) => `<li><span>${esc(x)}</span></li>`).join("")}</ol></div>
+
+// ---------- 07 / 09 / 10 Applying ----------
+const flow = (n) => `<div class="flow" aria-label="Step ${n} of 3">${[["1", "Documents"], ["2", "Your answers"], ["3", "Submit"]].map(([i, t], k) => `${k ? "<em></em>" : ""}<span class="${+i === n ? "on" : ""}"><i>${i}</i>${t}</span>`).join("")}</div>`;
+function vApply1() {
+  const p = P[S.pid], tax = p.group === "tax";
+  return frame(`<button class="back" data-go="program" data-pid="${S.pid}">‹ ${esc(p.name)}</button>${flow(1)}
+    <h1 class="title">What you'll need for ${esc(applyName(p.name))}</h1>
+    <p class="lede">Nothing to upload here. ${tax ? "Bring these to your free tax helper, or have them handy if you file online." : `You'll add these when ${esc(p.site_name)} asks for them.`}</p>
+    <div class="card list"><ol class="docs">${p.documents.map(([t, d]) => `<li><span><b>${esc(t)}</b><span>${esc(d)}</span></span></li>`).join("")}</ol></div>
+    <div class="box green"><b>We don't keep your documents</b>They go straight to the program when you add them on its site.</div>
+    ${sticky(`<div class="btnstack"><button class="btn" data-go="apply2" data-pid="${S.pid}">Continue</button><button class="btn ghost" data-act="later">I'll finish later</button></div>`)}`, "Programs");
+}
+const GROUPS = BA.DATA.groups;   // benefits/present.py ANSWER_GROUPS
+function vApply2() {
+  const p = P[S.pid], rows = BA.prefill(answers(), S.pid), inc = answers().income_mode !== "skip" && rows.find(([k]) => k === "Monthly income before taxes");
+  const body = GROUPS.map(([g, step, keys]) => { const rs = rows.filter(([k]) => keys.includes(k)); if (!rs.length) return "";
+    return `<div class="qa-head"><span>${g}</span><button class="linkbtn" data-act="editstep" data-v="${step}" aria-label="Edit ${g}">Edit</button></div>${rs.map(([k, v]) =>
+      `<div class="qa"><span>${esc(k)}</span><span${k.startsWith("Monthly income") && !S.a.income_ok ? ' class="hl"' : ""}>${esc(v)}</span><button class="copy" data-act="copy" data-v="${esc(v)}" aria-label="Copy ${esc(k)}">Copy</button></div>`).join("")}`; }).join("");
+  return frame(`<button class="back" data-go="apply1" data-pid="${S.pid}">‹ Documents</button>${flow(2)}
+    ${inc && !S.a.income_ok ? `<div class="card agent"><div class="who">Benefits Agent</div>Before you copy anything, one thing needs your OK.
+      <div class="confirm"><p class="amt">${esc(inc[1])} a month</p><span class="small">Is this your usual monthly income${S.a.pay_type === "cash_tips" ? " from cash and tips" : ""}?</span>
+      <div class="row"><button class="btn sm" data-act="incok">✓ Looks right</button><button class="btn sm ghost" data-act="editstep" data-v="3">Change it</button></div></div></div>` : ""}
+    <h1 class="title">Your answers, ready to copy</h1><p class="lede">${esc(p.site_name)} will ask for these. Copy each one, or type it in.</p>
+    ${S.a.done ? `<div class="card" style="padding-top:2px">${body}</div>` : `<div class="box"><b>Answer the quick questions first</b>Then your answers show up here, ready to copy.</div>`}
+    ${sticky(`<button class="btn" data-go="apply3" data-pid="${S.pid}">Continue</button>`)}`, "Programs");
+}
+function vApply3() {
+  const p = P[S.pid], monthly = p.group === "monthly";
+  return frame(`<button class="back" data-go="apply2" data-pid="${S.pid}">‹ Your answers</button>${flow(3)}
+    <h1 class="title">${monthly ? "Now, on " + esc(p.site_name) : "Filing your taxes"}</h1>
+    <div class="box"><b>You stay in control</b>${monthly ? `You fill in and submit the form on ${esc(p.site_name)} yourself.` : "You or a free tax helper file your return."} We never send anything for you.</div>
+    <div class="card"><ol class="steps">${p.site_steps.map((x) => `<li><span>${esc(x)}</span></li>`).join("")}</ol></div>
+    <a class="btn ghost" href="${esc(p.site_url)}" target="_blank" rel="noopener" data-act="opened">Open ${esc(p.site_name)} ↗</a>
     <p class="small">Sites change, so it may look a little different. Stuck? ${esc(p.phone)}</p>
-    <a class="btn ghost" href="${esc(p.site_url)}" target="_blank" rel="noopener" data-act="opened" style="margin:14px 0">Open ${esc(p.site_name)} ↗</a>
-    <h2>4. After you ${monthly ? "submit" : "file"}</h2><div class="card"><ul class="notes">${p.after.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div>
-    <button class="btn" data-act="submitted" style="margin-top:16px">${monthly ? "I submitted it" : "I filed"}</button>
-    <button class="link" data-act="later" style="display:block;margin:14px auto">I'll finish later</button>`, "Programs");
+    ${sticky(`<button class="btn" data-act="submitted">${monthly ? "I submitted it" : "I filed"}</button><p class="under">You submit. We never submit for you.</p>`)}`, "Programs");
 }
+function nextUp() {
+  const r = BA.results(screenNow());
+  return [...r.monthly, ...r.tax].find((c) => c.id !== S.pid && !S.apps[c.id]);
+}
+function vSubmitted() {
+  const p = P[S.pid], a = S.apps[S.pid] || { status: "submitted" }, n = nextUp();
+  const head = S.pid === "childcare" ? "Submitted. You're on the waitlist." : p.group === "tax" ? "Filed. Nice work." : "Submitted. Here's what's next.";
+  return frame(`<h1 class="title" style="margin-top:18px">${head}</h1>
+    <p class="lede">${p.group === "tax" ? "Your credit comes with your refund." : `${esc(p.site_name)} has your application for ${esc(applyName(p.name))}. ${esc(p.after[0])}`}</p>
+    <div class="card callout"><b>${esc(p.name)}</b>${pill(WORDS[a.status], TRACK_KIND[a.status])}</div>
+    <div class="box"><b>While you wait</b>${esc(p.while_you_wait)}</div>
+    ${n ? `<div class="card"><b>Next up: ${esc(n.name)}</b><p class="small" style="margin:2px 0 0">About ${esc(n.your_time.replace("~", ""))}. We'll reuse what you already told us.</p></div>` : ""}
+    ${sticky(`<div class="btnstack">${n ? `<button class="btn" data-go="apply1" data-pid="${n.id}">Start ${esc(n.name)}${P[n.id].group === "tax" ? "" : " application"}</button>` : ""}
+      <button class="btn${n ? " ghost" : ""}" data-go="apps">Go to My applications</button></div>`)}`, "My applications");
+}
+
+// ---------- 11 / 12 My applications ----------
+const MONTHS = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"];
+const fmtDate = (d) => { const [y, m, dd] = d.split("-").map(Number); return y && m && dd ? `${MONTHS[m - 1][0]}${MONTHS[m - 1].slice(1).toLowerCase()} ${dd}` : d; };
+const daysTo = (d) => Math.round((new Date(d + "T12:00") - new Date(today() + "T12:00")) / 864e5);
+function greeting() { const h = new Date().getHours(); return h < 12 ? "Good morning." : h < 17 ? "Good afternoon." : "Good evening."; }
 function vApps() {
-  const rows = Object.entries(S.apps).sort((x, y) => (y[1].t || 0) - (x[1].t || 0));
+  const rows = Object.entries(S.apps).filter(([pid]) => P[pid]).sort((x, y) => (y[1].t || 0) - (x[1].t || 0));
+  const needs = rows.filter(([, a]) => a.status === "need_more_info");
   const soon = rows.filter(([, a]) => a.date).sort((x, y) => (x[1].date < y[1].date ? -1 : 1));
-  const fmt = (d) => { const t = new Date(d + "T12:00"); return isNaN(t) ? d : t.toLocaleDateString("en-US", { month: "short", day: "numeric" }).toUpperCase(); };
-  return frame(`<h1>My applications</h1>
-    <div class="card callout"><span><b>Got a letter from a program?</b><br><span class="small">Take a photo and we'll explain it in plain words and help with next steps.</span></span><button class="btn sm" data-go="letter">Add a letter</button></div>
-    <h2>Your applications</h2>
-    ${rows.length ? `<div class="card tight">${rows.map(([pid, a]) => `<div class="trow" style="cursor:default"><span><b>${esc(P[pid].name)}</b>${a.note ? `<span class="small">${esc(a.note)}</span>` : ""}</span>
-      <span style="display:flex;align-items:center;gap:10px">${pill(BA.TRACK_WORDS[a.status], TRACK_KIND[a.status])}<button class="link" data-act="editapp" data-v="${pid}" aria-label="Update ${esc(P[pid].name)}">${S.editing === pid ? "Done" : "Update"}</button></span></div>
-      ${S.editing === pid ? `<div class="editbox"><label class="field"><span>Where it stands</span><select class="input" data-app="${pid}" data-f="status" id="st-${pid}">${BA.DATA.track.map(([v, t]) => `<option value="${v}"${v === a.status ? " selected" : ""}>${t}</option>`).join("")}</select></label>
-        <label class="field"><span>Next date (interview, due date, visit)</span><input type="date" class="input" data-app="${pid}" data-f="date" id="dt-${pid}" value="${esc(a.date || "")}"></label>
-        <label class="field"><span>Note to yourself</span><input class="input" data-app="${pid}" data-f="note" id="nt-${pid}" maxlength="200" placeholder="e.g. Rent proof" value="${esc(a.note || "")}"></label>
-        <div style="display:flex;justify-content:space-between"><button class="link" data-go="program" data-pid="${pid}">Program page</button><button class="x" data-act="rmapp" data-v="${pid}">Remove</button></div></div>` : ""}`).join("")}</div>`
+  const est = (pid) => { const c = BA.results(screenNow()); const card = [...c.monthly, ...c.tax].find((x) => x.id === pid); return card && /\$/.test(card.you_get) ? "About " + card.you_get : P[pid].you_get; };
+  return frame(`<h1 class="title">${greeting()}</h1>
+    ${needs.map(([pid, a]) => `<div class="card"><b style="font-size:16px">${esc(P[pid].name)} needs one more thing from you.</b>
+      <div class="callout" style="margin-top:10px"><span><b>${esc(a.note || "Check your letter")}</b>${a.date ? `<span class="due">Due ${esc(fmtDate(a.date))}</span>` : ""}</span>
+      <button class="btn sm" data-go="app" data-pid="${pid}">Update</button></div></div>`).join("")}
+    <div class="card callout"><span><b>Got a letter from a program?</b><p>Take a photo and we'll explain it in plain words and help with next steps.</p></span><button class="btn sm" data-go="letter">Add a letter</button></div>
+    <h2 class="h3">Your applications</h2>
+    ${rows.length ? `<div class="card list">${rows.map(([pid, a]) => `<button class="trow" data-go="app" data-pid="${pid}"><span><b>${esc(P[pid].name)}</b><span class="small">${esc(a.note || est(pid))}</span></span>${pill(WORDS[a.status], TRACK_KIND[a.status])}</button>`).join("")}</div>`
       : `<div class="card"><p style="margin:0 0 12px">Nothing here yet. When you start an application, it shows up here so you can keep track of what's next.</p><button class="btn sm" data-go="programs">See my programs</button></div>`}
-    ${soon.length ? `<h2>Coming up</h2><div class="card tight">${soon.map(([pid, a]) => `<div class="date"><span class="d">${esc(fmt(a.date))}</span><span><b>${esc(P[pid].name)}</b><br><span class="small">${esc(a.note || BA.TRACK_WORDS[a.status])}</span></span></div>`).join("")}</div>` : ""}
+    ${soon.length ? `<h2 class="h3">Coming up</h2><div class="card list">${soon.map(([pid, a]) => { const [, m, d] = a.date.split("-").map(Number); const dd = daysTo(a.date);
+      return `<div class="date${dd >= 0 && dd <= 14 ? " soon" : ""}"><span class="d"><small>${MONTHS[m - 1] || ""}</small><b>${d || ""}</b></span><span>${esc(P[pid].name)}: ${esc(a.note || WORDS[a.status])}${dd < 0 ? ' <span class="small">(past)</span>' : ""}</span></div>`; }).join("")}</div>` : ""}
     <p class="small" style="margin-top:18px">In this preview, everything stays in your browser.</p>`, "My applications");
 }
-function vLetter() {
-  return frame(`<button class="back" data-go="applications">‹ My applications</button><h1>Explain my letter</h1>
-    <p class="sub">Take a photo of a letter from SNAP, MassHealth, child care or another program. We'll say what it means in plain words and what to do next.</p>
-    <div class="upload" aria-disabled="true"><b>Take or choose a photo</b><br><span class="small">All pages in one photo if you can. Make sure dates are readable.</span></div>
-    <div class="warnbox info">This part uses Gemini on the app's server, so it's off in this preview. In the full app, your photo is read and then thrown away.</div>
-    <h3>What you'd get back</h3><div class="card"><span class="start">SNAP</span><h2 style="margin-top:10px">What it means</h2>
-    <p>SNAP needs one more paper before they can decide: proof of your rent. Your application is still open.</p>
-    <div class="warnbox warn"><b>Important date:</b> Send rent proof by December 12.</div>
-    <h3>What to do next</h3><ol class="steps"><li><span>Take a photo of your lease or a rent receipt.</span></li><li><span>Upload it in the DTA Connect app, or mail it to the address on the letter.</span></li>
-    <li><span>Call 2-1-1 (Mass 211) for free help with this letter, any day.</span></li></ol>
-    <p class="small">Sample explanation, for a made-up letter.</p></div>`, "My applications");
+function vApp() {
+  const p = P[S.pid], a = S.apps[S.pid];
+  if (!a) return vApps();
+  const card = (() => { const c = BA.results(screenNow()); return [...c.monthly, ...c.tax].find((x) => x.id === S.pid); })();
+  return frame(`<button class="back" data-go="apps">‹ My applications</button>
+    <div class="callout"><h1 class="title">${esc(p.name)}</h1>${pill(WORDS[a.status], TRACK_KIND[a.status])}</div><p class="lede">${esc(p.agency)}</p>
+    <div class="card"><div class="triad"><div><small>Last update</small><b>${esc(fmtDate(a.upd || today()))}</b></div><div><small>Estimate</small><b>${esc(card && /\$/.test(card.you_get) ? card.you_get : p.you_get)}</b></div><div><small>Decision</small><b>${esc(p.wait)}</b></div></div></div>
+    <h2 class="h3">Where it stands</h2><div class="card">
+      <label class="field" style="margin-top:0"><span>Status</span><select class="input" data-app="${S.pid}" data-f="status" id="st-${S.pid}">${TRACK.map(([v, t]) => `<option value="${v}"${v === a.status ? " selected" : ""}>${t}</option>`).join("")}</select></label>
+      <label class="field"><span>Next date (interview, due date, visit)</span><input type="date" class="input" data-app="${S.pid}" data-f="date" id="dt-${S.pid}" value="${esc(a.date || "")}"></label>
+      <label class="field" style="margin-bottom:0"><span>Note to yourself</span><input class="input" data-app="${S.pid}" data-f="note" id="nt-${S.pid}" maxlength="200" placeholder="e.g. Rent proof" value="${esc(a.note || "")}"></label></div>
+    <h2 class="h3">What happens next</h2><div class="card"><ul class="notes">${p.after.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div>
+    <div class="callout" style="margin-top:16px"><button class="linkbtn" data-go="program" data-pid="${S.pid}">Program page</button>
+      ${S.confirm ? `<span><button class="btn sm danger" data-act="rmapp">Yes, remove it</button> <button class="linkbtn" data-act="askrm">Cancel</button></span>` : `<button class="linkbtn" data-act="askrm">Remove from my list</button>`}</div>`, "My applications");
 }
-const FAQ = [["Does this app apply for me?", "No. We help you find programs, get your papers ready and walk you through the real state site. You submit it yourself, so nothing happens without you."],
-  ["Is this the government?", "No. Benefits Agent is a student project. The state programs decide who qualifies. Our estimates come from their published rules, with links to each source."],
-  ["What if I get paid in cash or tips?", "Cash and tips count as income. A signed note from whoever pays you, or your own written estimate, is usually accepted as proof."],
-  ["Will applying affect my immigration case?", "For most families, using programs like WIC, SNAP for your kids, or health coverage does not count against you. Rules can be complicated, so ask a free legal aid group before you apply if you're worried."],
-  ["I was denied. What now?", "Use “Explain my letter” in My applications. Most programs let you appeal by a date on the letter, and you can reapply if things change. You can also call 2-1-1."]];
+
+// ---------- Letter, Help, Settings ----------
+function vLetter() {
+  return frame(`<button class="back" data-go="apps">‹ My applications</button><h1 class="title">Explain my letter</h1>
+    <p class="lede">Take a photo of a letter from SNAP, MassHealth, child care or another program. We'll say what it means in plain words and what to do next.</p>
+    <div class="upload" aria-disabled="true"><b>Take or choose a photo</b><br><span class="small">All pages in one photo if you can. Make sure dates are readable.</span></div>
+    <div class="box"><b>Off in this preview</b>Reading letters uses Gemini on the app's server. In the full app, your photo is read and then thrown away.</div>
+    ${S.letter ? `<div class="card"><div class="chips"><span class="chip start">SNAP</span></div><h2 class="h3" style="margin-top:4px">What it means</h2>
+      <p style="margin:0">SNAP needs one more paper before they can decide: proof of your rent. Your application is still open.</p>
+      <div class="box warn"><b>Important date</b>Send rent proof by December 12.</div>
+      <h2 class="h3">What to do next</h2><ol class="steps"><li><span>Take a photo of your lease or a rent receipt.</span></li><li><span>Upload it in the DTA Connect app, or mail it to the address on the letter.</span></li>
+      <li><span>Call 2-1-1 (Mass 211) for free help with this letter, any day.</span></li></ol><p class="small">A sample explanation of a made-up letter.</p></div>`
+      : `<button class="btn ghost" data-act="sampleletter">Show a sample explanation</button>`}`, "My applications");
+}
+const FAQ = BA.DATA.faq;
 function vHelp() {
-  return frame(`<h1>Help</h1>
-    <div class="card callout"><span><b>Talk to a person</b><br><span class="small">Mass 211 is free, 24 hours, in many languages. Dial 2-1-1.</span></span><a class="btn sm" href="tel:211">Call 2-1-1</a></div>
-    <div class="card callout"><span><b>Got a letter?</b><br><span class="small">We'll explain it in plain words.</span></span><button class="btn sm ghost" data-go="letter">Explain a letter</button></div>
-    <h2>Questions</h2><div class="card tight">${FAQ.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("")}</div>
-    <h2>Your privacy</h2><div class="card"><ul class="notes"><li>No account and no name. Your answers are saved under a random code on this device.</li>
+  return frame(`<h1 class="title">Help</h1>
+    <div class="grid3"><div class="card"><b style="font-size:16px">Talk to a person</b><p class="small" style="margin:6px 0 12px">Call 2-1-1 to reach Mass 211. It's free, available in many languages, and they can connect you with someone who helps with applications.</p><a class="btn sm" href="tel:211">Call 2-1-1</a></div>
+    <div class="card"><b style="font-size:16px">Got a letter?</b><p class="small" style="margin:6px 0 12px">Take a photo and we'll explain it in plain words, with next steps.</p><button class="btn sm ghost" data-go="letter">Explain a letter</button></div></div>
+    <h2 class="h3">Common questions</h2><div class="card list">${FAQ.map(([q, a]) => `<details class="qrow"><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("")}</div>
+    <h2 class="h3" id="privacy">How we protect your data</h2><div class="card"><ul class="notes"><li>No account and no name. Your answers are saved under a random code on this device.</li>
     <li>We never store your documents or letter photos.</li><li>We don't share or sell anything.</li><li>Delete everything anytime in Settings.</li></ul></div>`, "Help");
 }
 function vSettings() {
   const sw = (on, act, label) => `<button class="switch${on ? " on" : ""}" data-act="${act}" role="switch" aria-checked="${on}" aria-label="${label}"></button>`;
-  return frame(`<h1>Settings and privacy</h1>
-    <h2>Language</h2><div class="card tight"><div class="setrow"><span>English</span>${pill("On", "good")}</div><div class="setrow"><span>Português</span>${pill("Coming soon", "muted")}</div><div class="setrow"><span>Español</span>${pill("Coming soon", "muted")}</div></div>
-    <h2>Reading</h2><div class="card tight"><div class="setrow"><span>Larger text</span>${sw(S.large, "large", "Larger text")}</div></div>
-    <h2>Use on another device</h2><div class="card"><p class="small" style="margin:0">In the full app, a private link opens your answers on another phone or computer. It isn't available in this preview.</p></div>
-    <h2>Your data</h2><div class="card"><p class="small" style="margin-top:0">Deletes your answers and your applications list. This can't be undone.</p>
-    ${S.deleted ? `<div class="banner" role="status">Done. Everything is deleted.</div>` : ""}
-    ${S.confirm ? `<button class="btn danger" data-act="delete">Yes, delete everything</button><button class="link" data-act="askdel" style="display:block;margin:12px auto 0">Cancel</button>` : `<button class="btn ghost" data-act="askdel">Delete my data</button>`}</div>
-    <p class="small">Text message reminders are coming soon.</p>`, "Settings");
+  const sch = S.prefs.scheme;
+  return frame(`<h1 class="title">Settings and privacy</h1>
+    <h2 class="h3">Language</h2><div class="card list"><div class="setrow"><span>English</span><span class="check" aria-label="Selected">✓</span></div>
+      <div class="setrow"><span>Português</span><span class="small">Coming soon</span></div><div class="setrow"><span>Español</span><span class="small">Coming soon</span></div></div>
+    <h2 class="h3">Display</h2><div class="card list"><div class="setrow"><span>Larger text</span>${sw(S.prefs.large, "large", "Larger text")}</div>
+      <div class="setrow"><span>High contrast</span>${sw(S.prefs.contrast, "contrast", "High contrast")}</div>
+      <div class="setrow"><span>Dark mode</span><div class="seg" style="margin:0;min-width:230px" role="group" aria-label="Dark mode">${[["", "Auto"], ["light", "Off"], ["dark", "On"]].map(([v, t]) => `<button class="${sch === v ? "on" : ""}" data-act="scheme" data-v="${v}" aria-pressed="${sch === v}">${t}</button>`).join("")}</div></div></div>
+    <h2 class="h3">Texts</h2><div class="card list"><div class="setrow"><span>Text me when something needs my OK<small>Coming soon. For now, reminders show in My applications.</small></span></div></div>
+    <h2 class="h3">Your data</h2><div class="card"><p class="small" style="margin-top:0">Deletes your answers and your applications list. This can't be undone.</p>
+      ${S.deleted ? `<div class="box green" role="status"><b>Done</b>Everything is deleted.</div>` : ""}
+      ${S.confirm ? `<div class="btnstack"><button class="btn danger" data-act="delete">Yes, delete everything</button><button class="btn ghost" data-act="askdel">Cancel</button></div>` : `<button class="btn ghost" data-act="askdel">Delete my data</button>`}</div>
+    <div class="card list"><button class="setrow" data-go="help" data-anchor="privacy"><span>How we protect your data<small>No account, no name, no documents stored. We never send anything without your OK.</small></span><span aria-hidden="true">›</span></button></div>`, "Settings");
 }
 
 // ---------- render & actions ----------
-const app = document.getElementById("app");
+const root = document.getElementById("app");
+const VIEWS = { start: vStart, questions: vQuestions, programs: vPrograms, program: vDetail, apply1: vApply1, apply2: vApply2, apply3: vApply3, submitted: vSubmitted, apps: vApps, app: vApp, letter: vLetter, help: vHelp, settings: vSettings };
 function render(keepFocus) {
-  const focusId = keepFocus && document.activeElement && document.activeElement.id, pos = focusId && document.activeElement.selectionStart;
-  const v = S.view;
-  document.body.className = (v === "start" ? "pinkbg" : "") + (S.large ? " big" : "");
-  app.innerHTML = v === "start" ? vStart() : v === "questions" ? vQuestions() : v === "programs" ? vPrograms() : v === "program" ? vDetail()
-    : v === "apply" ? vApply() : v === "applications" ? vApps() : v === "letter" ? vLetter() : v === "help" ? vHelp() : vSettings();
-  if (focusId) { const el = document.getElementById(focusId); if (el) { el.focus(); try { el.setSelectionRange(pos, pos); } catch (e) {} } }
+  const f = keepFocus && document.activeElement, id = f && f.id, pos = id && f.selectionStart;
+  root.className = "app" + (S.view === "start" ? " startpage" : "") + (S.prefs.large ? " large" : "") + (S.prefs.contrast ? " contrast" : "") + (S.prefs.scheme ? " scheme-" + S.prefs.scheme : "");
+  root.innerHTML = (VIEWS[S.view] || vStart)();
+  if (id) { const el = document.getElementById(id); if (el) { el.focus(); try { el.setSelectionRange(pos, pos); } catch (e) {} } }
 }
-function go(view, pid, scroll = true) {
-  S.view = view; if (pid) { if (pid !== S.pid) S.docs = []; S.pid = pid; }
-  S.editing = ""; S.confirm = false; if (view !== "settings") S.deleted = false;
-  const h = pid ? `${view}-${pid}` : ["settings", "questions"].includes(view) ? "" : view;
-  if (location.hash.slice(1) !== h) { try { history.replaceState(null, "", "#" + h); } catch (e) {} }
-  render(); if (scroll) window.scrollTo(0, 0);
+const LINKABLE = ["programs", "program", "apps", "letter", "help"];
+function go(view, pid, opts = {}) {
+  if (pid && P[pid]) S.pid = pid;
+  if (view === "app" && !S.apps[S.pid]) view = "apps";
+  S.view = view; S.confirm = false; if (view !== "settings") S.deleted = false; if (view !== "letter") S.letter = false;
+  const h = !LINKABLE.includes(view) ? "" : view === "program" ? "program-" + S.pid : view;
+  try { if (location.hash.slice(1) !== h) history.replaceState(null, "", h ? "#" + h : location.pathname + location.search); } catch (e) {}
+  render();
+  if (opts.anchor) { const el = document.getElementById(opts.anchor); if (el) { el.scrollIntoView(); return; } }
+  if (!opts.keepScroll) window.scrollTo(0, 0);
 }
-function toast(t) { const d = document.createElement("div"); d.className = "toast"; d.textContent = t; d.setAttribute("role", "status"); document.body.appendChild(d); setTimeout(() => d.remove(), 1600); }
+function toast(t) { document.querySelectorAll(".toast").forEach((x) => x.remove()); const d = document.createElement("div"); d.className = "toast"; d.textContent = t; d.setAttribute("role", "status"); root.appendChild(d); setTimeout(() => d.remove(), 1800); }
 const toggle = (arr, v, excl) => arr.includes(v) ? arr.filter((x) => x !== v) : v === excl ? [v] : [...arr.filter((x) => x !== excl), v];
-function setApp(pid, f) { S.apps[pid] = Object.assign({ status: "not_started", date: "", note: "" }, S.apps[pid], f, { t: Date.now() }); save(); }
+function setApp(pid, f) { S.apps[pid] = Object.assign({ status: "not_started", date: "", note: "" }, S.apps[pid], f, { t: Date.now(), upd: today() }); save(); }
+function copyText(v) {
+  const done = () => toast("Copied"), fail = () => toast("Couldn't copy here. Select the text instead.");
+  try { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(v).then(done, fail); else fail(); } catch (e) { fail(); }
+}
 
-document.addEventListener("click", (e) => {
+root.addEventListener("click", (e) => {
   const g = e.target.closest("[data-go]");
-  if (g) { go(g.dataset.go, g.dataset.pid); return; }
+  if (g) { e.preventDefault(); go(g.dataset.go, g.dataset.pid, { anchor: g.dataset.anchor }); return; }
   const b = e.target.closest("[data-act]"); if (!b) return;
   const a = S.a, v = b.dataset.v;
   switch (b.dataset.act) {
-    case "begin": S.step = 1; go("questions"); return;
+    case "begin": S.step = 1; S.ret = ""; go("questions"); return;
     case "awa": S.a = JSON.parse(JSON.stringify(AWA)); save(); go("programs"); toast("Showing Awa's sample answers"); return;
     case "addkid": if (a.kids_ages.length < 10) { a.kids_ages.push(0); a.household_size = Math.max(a.household_size, 1 + a.kids_ages.length); } break;
     case "rmkid": a.kids_ages.splice(+v, 1); break;
     case "size": a.household_size = Math.max(1 + a.kids_ages.length, Math.min(12, Math.max(a.household_size, 1 + a.kids_ages.length) + (+v))); break;
     case "preg": a.pregnant = !a.pregnant; break;
     case "pay": a.pay_type = v; if (v === "not_sure" && !a.income) a.income_mode = "range"; break;
-    case "seg": a[b.dataset.k] = v; break;
+    case "seg": a[b.dataset.k] = v; if (b.dataset.k === "income_mode") a.income_ok = false; break;
     case "act": a.activities = toggle(a.activities, v, "none"); break;
-    case "cur": a.current_benefits = toggle(a.current_benefits, v); break;
+    case "cur": a.current_benefits = toggle(a.current_benefits, v, "none"); break;
     case "job": a.job_benefits = toggle(a.job_benefits, v, "none"); break;
-    case "next": if (!stepOk()) return; save(); if (S.step > 6) { a.done = true; save(); go("programs"); return; } S.step++; render(); window.scrollTo(0, 0); return;
-    case "backstep": if (S.step <= 1) { go("start"); return; } S.step--; break;
+    case "next":
+      if (!stepOk()) return; save();
+      if (S.ret) { const r = S.ret; S.ret = ""; go(r); return; }
+      if (S.step > STEPS) { a.done = true; save(); go("programs"); return; }
+      S.step++; render(); window.scrollTo(0, 0); return;
+    case "backstep": if (S.ret) { const r = S.ret; S.ret = ""; go(r); return; } if (S.step <= 1) { go("start"); return; } S.step--; render(); window.scrollTo(0, 0); return;
     case "finish": a.done = true; save(); go("programs"); return;
-    case "saveexit": save(); go("start"); toast("Saved on this device. Come back anytime."); return;
-    case "edit": S.step = 1; go("questions"); return;
-    case "doc": S.docs = toggle(S.docs, +v); break;
-    case "copy": try { navigator.clipboard.writeText(v).then(() => toast("Copied"), () => toast("Couldn't copy here")); } catch (err) { toast("Couldn't copy here"); } return;
+    case "saveexit": save(); S.ret = ""; go("start"); toast("Saved on this device. Come back anytime."); return;
+    case "edit": S.step = 1; S.ret = ""; go("questions"); return;
+    case "editstep": S.step = +v; S.ret = "apply2"; go("questions"); return;
+    case "incok": a.income_ok = true; save(); break;
+    case "copy": copyText(v); return;
     case "opened": if (!S.apps[S.pid] || S.apps[S.pid].status === "not_started") setApp(S.pid, { status: "started" }); return;
-    case "submitted": setApp(S.pid, { status: S.pid === "childcare" ? "on_waitlist" : "submitted" }); go("applications"); toast("Added to My applications."); return;
-    case "later": if (!S.apps[S.pid]) setApp(S.pid, { status: "started" }); go("applications"); return;
-    case "trackhave": setApp(S.pid, { status: "approved" }); go("applications"); return;
-    case "editapp": S.editing = S.editing === v ? "" : v; break;
-    case "rmapp": delete S.apps[v]; S.editing = ""; save(); break;
-    case "large": S.large = !S.large; save(); break;
+    case "submitted": setApp(S.pid, { status: S.pid === "childcare" ? "on_waitlist" : "submitted" }); go("submitted"); return;
+    case "later": if (!S.apps[S.pid]) setApp(S.pid, { status: "started" }); go("apps"); toast("Saved in My applications."); return;
+    case "trackhave": setApp(S.pid, { status: "approved" }); go("app"); return;
+    case "askrm": S.confirm = !S.confirm; break;
+    case "rmapp": delete S.apps[S.pid]; save(); go("apps"); toast("Removed from your list."); return;
+    case "sampleletter": S.letter = true; break;
+    case "large": S.prefs.large = !S.prefs.large; save(); break;
+    case "contrast": S.prefs.contrast = !S.prefs.contrast; save(); break;
+    case "scheme": S.prefs.scheme = v; save(); break;
     case "askdel": S.confirm = !S.confirm; break;
-    case "delete": S.a = blank(); S.apps = {}; S.large = false; S.confirm = false; S.deleted = true; try { localStorage.removeItem("ba_preview"); } catch (err) {} break;
+    case "delete": S.a = blank(); S.apps = {}; S.prefs = { large: false, contrast: false, scheme: "" }; S.confirm = false; S.deleted = true;
+      try { localStorage.removeItem("ba_preview2"); } catch (err) {} break;
     default: return;
   }
   render();
 });
-document.addEventListener("input", (e) => {
+root.addEventListener("input", (e) => {
   const t = e.target;
-  if (t.dataset.in) { S.a[t.dataset.in] = t.value.replace(/\D/g, "").slice(0, 7).replace(/^0+(?=\d)/, ""); save(); render(true); }
-  else if (t.dataset.app && t.dataset.f === "note") { setApp(t.dataset.app, { note: t.value.slice(0, 200) }); }
+  if (t.dataset.in) {
+    S.a[t.dataset.in] = t.value.replace(/\D/g, "").slice(0, 7).replace(/^0+(?=\d)/, "");
+    if (t.dataset.in.startsWith("income")) S.a.income_ok = false;
+    save(); render(true);
+  } else if (t.dataset.app && t.dataset.f === "note") setApp(t.dataset.app, { note: t.value.slice(0, 200) });
 });
-document.addEventListener("change", (e) => {
+root.addEventListener("change", (e) => {
   const t = e.target;
   if (t.dataset.kid !== undefined) { S.a.kids_ages[+t.dataset.kid] = +t.value; save(); render(); }
-  else if (t.dataset.app && t.dataset.f !== "note") { setApp(t.dataset.app, t.dataset.f === "status" ? { status: t.value } : { date: t.value }); render(); }
+  else if (t.dataset.app && t.dataset.f === "status") { setApp(t.dataset.app, { status: t.value }); render(); }
+  else if (t.dataset.app && t.dataset.f === "date") { setApp(t.dataset.app, { date: /^\d{4}-\d{2}-\d{2}$/.test(t.value) ? t.value : "" }); render(); }
 });
 function route() {
-  const h = location.hash.slice(1), m = h.match(/^(program|apply)-([a-z_]+)$/);
-  if (m && P[m[2]]) go(m[1], m[2], false);
-  else if (["programs", "applications", "letter", "help"].includes(h)) go(h, null, false);
-  else if (h === "questions") { S.step = 1; go("questions", null, false); }
-  else go("start", null, false);
+  const h = location.hash.slice(1), m = h.match(/^program-([a-z_]+)$/);
+  if (m && P[m[1]]) go("program", m[1], { keepScroll: true });
+  else if (["programs", "apps", "letter", "help"].includes(h)) go(h, null, { keepScroll: true });
+  else go("start", null, { keepScroll: true });
 }
 window.addEventListener("hashchange", route);
 route();

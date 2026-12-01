@@ -256,7 +256,7 @@ var BA = (function (DATA) {
   const inc = (p, per) => moneyRange(p.income_low, p.income_high) + " " + (per || "a month");
   const STATUS = { likely: "You likely qualify", maybe: "You might qualify", needs_info: "We need a bit more to tell",
                    unlikely: "You likely don't qualify right now", already_have: "You already get this" };
-  const PILL = { true: "Yes", false: "No", null: "Not sure yet" };
+  const PILL = DATA.pill, INFO_ONLY = new Set(DATA.info_only), WHY = DATA.why_title;
   const SHORT = { snap: "SNAP", masshealth: "MassHealth", tafdc: "TAFDC", wic: "WIC" };
   const ACT = { working: "working", school: "in school", training: "in job training" };
   const REASONS = {
@@ -319,7 +319,7 @@ var BA = (function (DATA) {
       household_size: Math.max(Number(d.household_size) || 0, 1 + kids.length), kids_ages: kids, pregnant: !!d.pregnant,
       monthly_income: incomeRange(d), activities: d.activities || [],
       filing: d.married === "yes" ? "married" : d.married === "no" ? "single" : "not_sure",
-      current_benefits: d.current_benefits || [], job_benefits: (d.job_benefits || []).filter((x) => x !== "none"),
+      current_benefits: (d.current_benefits || []).filter((x) => x !== "none"), job_benefits: (d.job_benefits || []).filter((x) => x !== "none"),
       monthly_child_care_cost: num(d.child_care_cost), monthly_shelter_cost: num(d.rent),
       immigration_question: d.immigration === undefined ? null : d.immigration,
     };
@@ -333,7 +333,7 @@ var BA = (function (DATA) {
   function card(r, startHere) {
     const p = PROGRAMS[r.program_id], est = estimateText(r);
     return { id: p.id, name: p.name, blurb: p.blurb, status: r.status, status_text: STATUS[r.status], status_kind: KIND[r.status],
-             you_get: est || p.you_get, you_get_sub: est && p.group === "monthly" ? "Estimate. The office decides the final amount." : est ? "Estimate" : p.you_get_sub,
+             you_get: est || p.you_get, you_get_sub: est ? p.estimate_note : p.you_get_sub,
              your_time: p.your_time, apply_by: p.apply_by, still_do: p.still_do, start_here: !!startHere };
   }
   const join = (xs) => (xs.length === 1 ? xs[0] : xs.slice(0, -1).join(", ") + " and " + xs[xs.length - 1]);
@@ -368,7 +368,9 @@ var BA = (function (DATA) {
     const r = s.results.find((x) => x.program_id === pid), p = PROGRAMS[pid];
     return {
       id: pid, status_text: STATUS[r.status], status_kind: KIND[r.status], you_get: estimateText(r) || p.you_get,
-      reasons: r.reasons.map(([c, ok, prm]) => ({ text: REASONS[c] ? REASONS[c](prm) : "", pill: PILL[ok], kind: { true: "good", false: "muted", null: "info" }[ok] })).filter((x) => x.text),
+      why_title: WHY[r.status],
+      reasons: r.reasons.map(([c, ok, prm]) => ({ text: REASONS[c] ? REASONS[c](prm) : "", pill: INFO_ONLY.has(c) ? "" : PILL[ok],
+                                                  kind: INFO_ONLY.has(c) ? "" : { true: "good", false: "muted", null: "info" }[ok] })).filter((x) => x.text),
       notes: r.notes.map(([c, , prm]) => noteText(c, prm)).filter(Boolean),
       sources: r.sources, can_apply: r.status !== "already_have", out_of_date: r.out_of_date,
     };

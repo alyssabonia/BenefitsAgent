@@ -249,11 +249,26 @@
    "site_name": "MyChildCareMA",
    "site_url": "https://childcare.mass.gov/families/login",
    "documents": [
-    "Photo ID",
-    "Proof of income: recent pay stubs. Cash or tips: a signed note from whoever pays you, or your own written estimate",
-    "Your work or school schedule",
-    "Each child's birth certificate or other proof of age",
-    "Proof of where you live (a bill or lease)"
+    [
+     "Photo ID",
+     "A driver's license, state ID or passport"
+    ],
+    [
+     "Proof of income",
+     "Recent pay stubs. Cash or tips: a signed note from whoever pays you, or your own written estimate"
+    ],
+    [
+     "Your work or school schedule",
+     "From your job, school or training program"
+    ],
+    [
+     "Each child's birth certificate",
+     "Or another proof of their age"
+    ],
+    [
+     "Proof of where you live",
+     "A bill or your lease"
+    ]
    ],
    "site_steps": [
     "Make a MyMassGov account. You'll need an email address.",
@@ -277,7 +292,9 @@
     "activity",
     "child_care_cost"
    ],
-   "phone": "Call 2-1-1 and ask for child care help"
+   "phone": "Call 2-1-1 and ask for child care help",
+   "estimate_note": "Estimate",
+   "while_you_wait": "Update MyChildCareMA if your hours or income change, so you keep your place on the list."
   },
   "snap": {
    "id": "snap",
@@ -294,10 +311,22 @@
    "site_name": "DTA Connect",
    "site_url": "https://dtaconnect.eohhs.mass.gov/",
    "documents": [
-    "Photo ID",
-    "Proof of income for the last 4 weeks. Cash or tips: a signed note or your own written estimate",
-    "Rent or mortgage and utility bills (these can raise your amount)",
-    "What you pay for child care, if anything"
+    [
+     "Photo ID",
+     "A driver's license, state ID or passport"
+    ],
+    [
+     "Proof of income",
+     "The last 4 weeks. Cash or tips: a signed note or your own written estimate"
+    ],
+    [
+     "Rent and utility bills",
+     "These can raise your amount"
+    ],
+    [
+     "What you pay for child care",
+     "If you pay for any"
+    ]
    ],
    "site_steps": [
     "Go to DTA Connect and choose to apply for SNAP. You can start without uploading anything.",
@@ -318,7 +347,9 @@
     "rent",
     "child_care_cost"
    ],
-   "phone": "DTA Assistance Line: 877-382-2363"
+   "phone": "DTA Assistance Line: 877-382-2363",
+   "estimate_note": "Estimate \u00b7 DTA decides the final amount",
+   "while_you_wait": "DTA will call you for a short interview. Keep your phone close, and call them if you miss it."
   },
   "wic": {
    "id": "wic",
@@ -335,9 +366,18 @@
    "site_name": "Massachusetts WIC",
    "site_url": "https://www.mass.gov/orgs/women-infants-children-nutrition-program",
    "documents": [
-    "ID for you and each child",
-    "Proof of where you live",
-    "Proof of income, or your SNAP or MassHealth card or letter"
+    [
+     "ID for you and each child",
+     "A birth certificate works for kids"
+    ],
+    [
+     "Proof of where you live",
+     "A bill or your lease"
+    ],
+    [
+     "Proof of income",
+     "Or your SNAP or MassHealth card or letter"
+    ]
    ],
    "site_steps": [
     "Open the Massachusetts WIC page and find your local WIC office, or fill in the interest form.",
@@ -355,7 +395,9 @@
     "income",
     "current_benefits"
    ],
-   "phone": "WIC: 800-942-1007"
+   "phone": "WIC: 800-942-1007",
+   "estimate_note": "Estimate",
+   "while_you_wait": "WIC will contact you to set up a visit. Bring your documents and your kids."
   },
   "masshealth": {
    "id": "masshealth",
@@ -372,9 +414,18 @@
    "site_name": "Massachusetts Health Connector",
    "site_url": "https://www.mahealthconnector.org/",
    "documents": [
-    "Social Security numbers for people who have them",
-    "Proof of income",
-    "Immigration documents, if they apply to you"
+    [
+     "Social Security numbers",
+     "For the people who have them"
+    ],
+    [
+     "Proof of income",
+     "Pay stubs, or a signed note for cash or tips"
+    ],
+    [
+     "Immigration documents",
+     "Only if they apply to you"
+    ]
    ],
    "site_steps": [
     "On the Health Connector site, make an account and start an application for health coverage.",
@@ -392,7 +443,9 @@
     "pregnant",
     "income"
    ],
-   "phone": "MassHealth: 800-841-2900"
+   "phone": "MassHealth: 800-841-2900",
+   "estimate_note": "Estimate",
+   "while_you_wait": "Watch your mail. If MassHealth asks for proof, send it by the date on the letter."
   },
   "heating": {
    "id": "heating",
@@ -409,11 +462,26 @@
    "site_name": "HEAP application",
    "site_url": "https://toapply.org/MassLIHEAP",
    "documents": [
-    "Photo ID",
-    "A list of everyone in your household",
-    "Your heating bill (company name and account number)",
-    "Your lease or mortgage statement",
-    "Proof of income for the last 30 days"
+    [
+     "Photo ID",
+     "For the person applying"
+    ],
+    [
+     "Everyone in your household",
+     "Names and birthdays"
+    ],
+    [
+     "Your heating bill",
+     "The company name and account number"
+    ],
+    [
+     "Your lease or mortgage statement",
+     "Shows where you live"
+    ],
+    [
+     "Proof of income",
+     "The last 30 days"
+    ]
    ],
    "site_steps": [
     "Open the HEAP application, or find your local agency with the Service Provider Locator.",
@@ -429,7 +497,9 @@
     "income",
     "rent"
    ],
-   "phone": "Cold Relief Heatline: 800-632-8175"
+   "phone": "Cold Relief Heatline: 800-632-8175",
+   "estimate_note": "Estimate",
+   "while_you_wait": "First time? Your local agency will set up an intake appointment."
   },
   "eitc_federal": {
    "id": "eitc_federal",
@@ -446,9 +516,18 @@
    "site_name": "IRS: Earned Income Tax Credit",
    "site_url": "https://www.irs.gov/credits-deductions/individuals/earned-income-tax-credit-eitc",
    "documents": [
-    "Photo ID",
-    "Social Security cards for you and your kids",
-    "W-2s, 1099s, or your own record of cash and tips"
+    [
+     "Photo ID",
+     "For you, and your spouse if you file together"
+    ],
+    [
+     "Social Security numbers",
+     "For you and your kids"
+    ],
+    [
+     "Your income for the year",
+     "W-2s, 1099s, or your own record of cash and tips"
+    ]
    ],
    "site_steps": [
     "Find a free tax site (VITA) or file online for free.",
@@ -462,7 +541,9 @@
     "kids",
     "income"
    ],
-   "phone": "2-1-1"
+   "phone": "2-1-1",
+   "estimate_note": "Estimate \u00b7 paid when you file",
+   "while_you_wait": "Refunds usually arrive a few weeks after you file."
   },
   "ma_eitc": {
    "id": "ma_eitc",
@@ -479,7 +560,10 @@
    "site_name": "Massachusetts taxes",
    "site_url": "https://www.mass.gov/topics/taxes",
    "documents": [
-    "Same documents as your federal return"
+    [
+     "The same papers as your federal return",
+     "You file both at the same visit"
+    ]
    ],
    "site_steps": [
     "File your Massachusetts return at the same time as your federal one."
@@ -492,7 +576,9 @@
     "kids",
     "income"
    ],
-   "phone": "2-1-1"
+   "phone": "2-1-1",
+   "estimate_note": "Estimate \u00b7 paid when you file",
+   "while_you_wait": "Refunds usually arrive a few weeks after you file."
   },
   "ma_cftc": {
    "id": "ma_cftc",
@@ -509,8 +595,14 @@
    "site_name": "Massachusetts taxes",
    "site_url": "https://www.mass.gov/topics/taxes",
    "documents": [
-    "Your kids' Social Security numbers or ITINs",
-    "Proof of their ages"
+    [
+     "Your kids' Social Security numbers",
+     "Or the tax ID numbers they have"
+    ],
+    [
+     "Your kids' birthdays",
+     "Each child must be under 13 at the end of the year"
+    ]
    ],
    "site_steps": [
     "File a Massachusetts return, even if you had no income, and list your kids."
@@ -522,7 +614,9 @@
     "household",
     "kids"
    ],
-   "phone": "2-1-1"
+   "phone": "2-1-1",
+   "estimate_note": "Estimate \u00b7 paid when you file",
+   "while_you_wait": "Refunds usually arrive a few weeks after you file."
   }
  },
  "order": [
@@ -595,6 +689,24 @@
    "Set aside money from your paycheck before taxes to pay for child care. Ask your employer to sign you up."
   ]
  },
+ "pill": {
+  "true": "Qualified",
+  "false": "Not a fit",
+  "null": "Not sure yet"
+ },
+ "info_only": [
+  "already_getting",
+  "eitc_no_qualifying_child_not_estimated",
+  "household_too_large_for_estimate",
+  "ma_eitc_follows_federal"
+ ],
+ "why_title": {
+  "likely": "Why you qualify",
+  "maybe": "Why you might qualify",
+  "needs_info": "What we checked",
+  "unlikely": "What we checked",
+  "already_have": "What we checked"
+ },
  "labels": {
   "pay": {
    "one_job": "A paycheck from one job",
@@ -610,12 +722,13 @@
    "none": "None of these right now"
   },
   "cur": {
-   "snap": "SNAP (food money)",
-   "wic": "WIC",
+   "snap": "SNAP",
    "masshealth": "MassHealth",
+   "wic": "WIC",
+   "tafdc": "Cash assistance (TAFDC)",
    "childcare": "Child care help",
    "heating": "Heating help",
-   "tafdc": "TAFDC (cash help)"
+   "none": "None of these"
   },
   "job": {
    "dependent_care_fsa": "Dependent care account (FSA)",
@@ -667,15 +780,19 @@
   "cur": [
    [
     "snap",
-    "SNAP (food money)"
+    "SNAP"
+   ],
+   [
+    "masshealth",
+    "MassHealth"
    ],
    [
     "wic",
     "WIC"
    ],
    [
-    "masshealth",
-    "MassHealth"
+    "tafdc",
+    "Cash assistance (TAFDC)"
    ],
    [
     "childcare",
@@ -686,8 +803,8 @@
     "Heating help"
    ],
    [
-    "tafdc",
-    "TAFDC (cash help)"
+    "none",
+    "None of these"
    ]
   ],
   "job": [
@@ -704,5 +821,143 @@
     "None / not sure"
    ]
   ]
+ },
+ "option_sub": {
+  "snap": "Money for groceries on an EBT card",
+  "masshealth": "Health insurance through the state",
+  "wic": "Food for moms and kids under 5",
+  "tafdc": "Monthly cash help from DTA",
+  "childcare": "Help paying for daycare or after-school",
+  "heating": "Help with winter heating bills",
+  "dependent_care_fsa": "Pay for child care with money before taxes"
+ },
+ "groups": [
+  [
+   "Household",
+   1,
+   [
+    "People in your household",
+    "Children's ages",
+    "Pregnant"
+   ]
+  ],
+  [
+   "Income",
+   3,
+   [
+    "Monthly income before taxes",
+    "How you're paid"
+   ]
+  ],
+  [
+   "Work or school",
+   6,
+   [
+    "Work or school"
+   ]
+  ],
+  [
+   "Costs",
+   7,
+   [
+    "Rent and utilities a month",
+    "Child care cost a month"
+   ]
+  ],
+  [
+   "Benefits",
+   4,
+   [
+    "Benefits you get now"
+   ]
+  ]
+ ],
+ "pay_need": [
+  [
+   "one_job",
+   "Paycheck",
+   "Your last two pay stubs. A phone photo is fine."
+  ],
+  [
+   "more_jobs",
+   "More than one job",
+   "One recent stub from each job."
+  ],
+  [
+   "cash_tips",
+   "Cash or tips",
+   "A signed note from whoever pays you, or your own written estimate."
+  ],
+  [
+   "not_sure",
+   "Not sure",
+   "That's okay. A rough guess or a range works, and you can change it later."
+  ]
+ ],
+ "question_notes": {
+  "1": [
+   "Who counts",
+   "Count yourself, your children, and anyone you live with and share food or money with. Your answers stay private."
+  ],
+  "3": [
+   "Before taxes",
+   "Cash and tips count. A rough guess is fine. If it changes, give a slow month and a busy month."
+  ],
+  "4": [
+   "Why we ask",
+   "So we can skip steps and not suggest things you already have."
+  ],
+  "5": [
+   "Why we ask",
+   "Many parents have job benefits they don't know about, like a dependent care account. We'll show any you might be missing next to your government programs."
+  ],
+  "6": [
+   "Why we ask",
+   "Child care help is for parents who are working, in school or in job training."
+  ],
+  "7": [
+   "Optional",
+   "Rent and child care costs make your food money estimate closer. The citizenship question only adds tips. It never changes your results."
+  ]
+ },
+ "faq": [
+  [
+   "What if my income or hours change?",
+   "Tell each program you're in, and update your answers here to see if anything new fits. Child care help keeps your place on the waitlist if you update MyChildCareMA."
+  ],
+  [
+   "Is my information safe?",
+   "There's no account and no name. Your answers are saved under a random code, documents and letter photos are never stored, and you can delete everything in Settings."
+  ],
+  [
+   "Does this app apply for me?",
+   "No. We find programs, get your answers ready and walk you through the real state site. You submit it yourself, so nothing happens without you."
+  ],
+  [
+   "What if I get paid in cash or tips?",
+   "Cash and tips count as income. A signed note from whoever pays you, or your own written estimate, is usually accepted as proof."
+  ],
+  [
+   "Will applying affect my immigration case?",
+   "For most families, using programs like WIC, SNAP for your kids, or health coverage does not count against you. Rules can be complicated, so ask a free legal aid group if you're worried."
+  ],
+  [
+   "I was denied. What now?",
+   "Use \u201cExplain my letter\u201d in My applications. Most programs let you appeal by a date on the letter, and you can reapply if things change. You can also call 2-1-1."
+  ],
+  [
+   "Is this the government?",
+   "No. Benefits Agent is a student project. The programs decide who qualifies; our estimates come from their published rules, with links to each source."
+  ]
+ ],
+ "track_kind": {
+  "approved": "good",
+  "need_more_info": "warn",
+  "on_waitlist": "info",
+  "not_approved": "bad",
+  "submitted": "info",
+  "in_person": "warn",
+  "started": "muted",
+  "not_started": "muted"
  }
 }

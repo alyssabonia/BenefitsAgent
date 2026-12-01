@@ -22,8 +22,13 @@ PAY_TYPES = [
 ]
 ACTIVITIES = [("working", "Working"), ("school", "In school"), ("training", "In job training"),
               ("looking", "Looking for work"), ("none", "None of these right now")]
-CURRENT = [("snap", "SNAP (food money)"), ("wic", "WIC"), ("masshealth", "MassHealth"),
-           ("childcare", "Child care help"), ("heating", "Heating help"), ("tafdc", "TAFDC (cash help)")]
+CURRENT = [("snap", "SNAP"), ("masshealth", "MassHealth"), ("wic", "WIC"), ("tafdc", "Cash assistance (TAFDC)"),
+           ("childcare", "Child care help"), ("heating", "Heating help"), ("none", "None of these")]
+# Second line under an option, as in Figma ("Health insurance through the state").
+OPTION_SUB = {"snap": "Money for groceries on an EBT card", "masshealth": "Health insurance through the state",
+              "wic": "Food for moms and kids under 5", "tafdc": "Monthly cash help from DTA",
+              "childcare": "Help paying for daycare or after-school", "heating": "Help with winter heating bills",
+              "dependent_care_fsa": "Pay for child care with money before taxes"}
 JOB = [("dependent_care_fsa", "Dependent care account (FSA)"), ("health_insurance", "Health insurance"),
        ("none", "None / not sure")]
 
@@ -70,7 +75,7 @@ def to_answers(d: dict[str, Any]) -> Answers:
         monthly_income=income_range(d),
         activities={Activity(a) for a in d.get("activities", [])},
         filing=Filing.MARRIED if married == "yes" else Filing.SINGLE if married == "no" else Filing.NOT_SURE,
-        current_benefits=set(d.get("current_benefits", [])),
+        current_benefits=set(d.get("current_benefits", [])) - {"none"},
         job_benefits=set(d.get("job_benefits", [])) - {"none"},
         monthly_child_care_cost=_int(d.get("child_care_cost")),
         monthly_shelter_cost=_int(d.get("rent")),
@@ -124,11 +129,9 @@ class Detail:
     you_get: str = ""
     your_time: str = ""
     wait: str = ""
+    why_title: str = ""
     reasons: list[Line] = field(default_factory=list)
     notes: list[str] = field(default_factory=list)
-    documents: list[str] = field(default_factory=list)
-    site_steps: list[str] = field(default_factory=list)
-    after: list[str] = field(default_factory=list)
     sources: list[str] = field(default_factory=list)
     site_name: str = ""
     site_url: str = ""
@@ -153,8 +156,7 @@ def card_for(r: ProgramResult, start_here: bool = False) -> Card:
     return Card(
         id=p.id, name=p.name, blurb=p.blurb, status=r.status.value,
         status_text=C.STATUS[r.status.value], status_kind=STATUS_KIND[r.status.value],
-        you_get=est or p.you_get, you_get_sub=("Estimate. The office decides the final amount." if est and
-                                               p.group == "monthly" else "Estimate" if est else p.you_get_sub),
+        you_get=est or p.you_get, you_get_sub=p.estimate_note if est else p.you_get_sub,
         your_time=p.your_time, apply_by=p.apply_by, still_do=p.still_do,
         start_here=start_here, href=f"/program/{p.id}",
     )
@@ -237,15 +239,15 @@ def _cap(s: str) -> str:
 def detail(s: Screening, pid: str) -> Detail:
     r = s.get(pid)
     p = PROGRAMS[pid]
-    reasons = [Line(C.reason_text(x.code, x.params), C.REASON_PILL[x.ok],
-                    {True: "good", False: "muted", None: "info"}[x.ok]) for x in r.reasons]
+    reasons = [Line(C.reason_text(x.code, x.params), "" if x.code in C.INFO_ONLY else C.REASON_PILL[x.ok],
+                    "" if x.code in C.INFO_ONLY else {True: "good", False: "muted", None: "info"}[x.ok])
+               for x in r.reasons]
     return Detail(
         id=pid, name=p.name, agency=p.agency, blurb=p.blurb,
         status_text=C.STATUS[r.status.value], status_kind=STATUS_KIND[r.status.value],
         you_get=estimate_text(r) or p.you_get, your_time=p.your_time, wait=p.wait,
-        reasons=[x for x in reasons if x.text],
+        why_title=C.WHY_TITLE[r.status.value], reasons=[x for x in reasons if x.text],
         notes=[t for t in (C.reason_text(n.code, n.params, note=True) for n in r.notes) if t],
-        documents=list(p.documents), site_steps=list(p.site_steps), after=list(p.after),
         sources=list(r.sources), site_name=p.site_name, site_url=p.site_url, phone=p.phone,
         can_apply=r.status != Status.ALREADY_HAVE, out_of_date=r.rules_out_of_date,
     )
@@ -313,3 +315,43 @@ def tracked(rows: list[dict]) -> list[Tracked]:
 
 def as_dicts(items: list[Any]) -> list[dict]:
     return [asdict(x) for x in items]
+
+
+# ---------- "Your answers, ready to copy" grouped as in Figma 09 ----------
+
+# (section title, the quick-question step that edits it, the rows it holds)
+ANSWER_GROUPS = [
+    ("Household", 1, ["People in your household", "Children's ages", "Pregnant"]),
+    ("Income", 3, ["Monthly income before taxes", "How you're paid"]),
+    ("Work or school", 6, ["Work or school"]),
+    ("Costs", 7, ["Rent and utilities a month", "Child care cost a month"]),
+    ("Benefits", 4, ["Benefits you get now"]),
+]
+
+
+@dataclass
+class AnswerRow:
+    kind: str = ""        # "head" or "row"
+    text: str = ""
+    value: str = ""
+    step: int = 0
+    highlight: bool = False
+
+
+def answer_rows(d: dict[str, Any], pid: str, income_ok: bool = False) -> list[AnswerRow]:
+    rows = {r.text: r.pill for r in prefill(d, pid)}
+    out: list[AnswerRow] = []
+    for title, step, keys in ANSWER_GROUPS:
+        present_keys = [k for k in keys if k in rows]
+        if not present_keys:
+            continue
+        out.append(AnswerRow("head", title, "", step))
+        out += [AnswerRow("row", k, rows[k], step, k.startswith("Monthly income") and not income_ok)
+                for k in present_keys]
+    return out
+
+
+def next_up(s: Screening, exclude: set[str]) -> Card | None:
+    """The next program worth applying for: likely first, monthly help before tax time."""
+    r = results(s)
+    return next((c for c in r.monthly + r.tax if c.id not in exclude), None)

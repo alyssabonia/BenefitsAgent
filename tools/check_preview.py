@@ -9,7 +9,6 @@ import json
 import subprocess
 import sys
 import tempfile
-from dataclasses import asdict
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -51,8 +50,8 @@ def python_view(d, today):
            "hints": [[h.text, h.pill] for h in r.job_hints], "detail": {}, "prefill": {}}
     for pid in ORDER:
         dd = P.detail(s, pid)
-        out["detail"][pid] = [dd.status_text, dd.you_get, [[x.text, x.pill] for x in dd.reasons], dd.notes,
-                              dd.can_apply, dd.out_of_date]
+        out["detail"][pid] = [dd.status_text, dd.you_get, dd.why_title, [[x.text, x.pill, x.kind] for x in dd.reasons],
+                              dd.notes, dd.can_apply, dd.out_of_date]
         out["prefill"][pid] = [[x.text, x.pill] for x in P.prefill(d, pid)]
     return out
 
@@ -68,7 +67,7 @@ const out = cases.map(([d, today]) => {
              hints: r.job_hints, detail: {}, prefill: {}};
   for (const pid of BA.ORDER) {
     const dd = BA.detail(s, pid);
-    v.detail[pid] = [dd.status_text, dd.you_get, dd.reasons.map((x) => [x.text, x.pill]), dd.notes, dd.can_apply, dd.out_of_date];
+    v.detail[pid] = [dd.status_text, dd.you_get, dd.why_title, dd.reasons.map((x) => [x.text, x.pill, x.kind]), dd.notes, dd.can_apply, dd.out_of_date];
     v.prefill[pid] = BA.prefill(d, pid);
   }
   return v;

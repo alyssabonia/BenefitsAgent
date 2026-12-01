@@ -19,11 +19,20 @@ echo "GEMINI_API_KEY=your-key" > .env     # optional: only the letter explainer 
 reflex run                                # http://localhost:3000
 ```
 
+Screens (from the team's Figma): Start with the agent filling a sample form, six quick questions plus
+optional extras, Programs, Program detail, a three-step apply helper (Documents, Your answers, Submit),
+Submitted, My applications with a page per application, Explain my letter, Help, Settings.
+
+In-chat preview: `preview/index.html` is a one-file version of the same screens that runs without a
+server. `python tools/build_preview.py` rebuilds it from the real rules, program text and stylesheet,
+and `python tools/check_preview.py` checks its JavaScript against the Python app on 50,688 households.
+
 Layout:
 - `engine/`: eligibility rules and math. No UI and no AI.
 - `benefits/`: plain-language copy (`copy_en.py`), program pages (`content.py`), what screens show
   (`present.py`), storage (`store.py`) and the letter explainer (`letters.py`).
 - `benefits_app/`: the Reflex screens. They only display what `benefits/` builds.
+- `assets/styles.css` and `assets/demo.js`: one stylesheet and the start-screen animation, shared with the preview.
 
 Deploying: see `docs/DEPLOY.md`.
 
